@@ -73,14 +73,14 @@
             "relativeDuration": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "1D"
                 }
               }
             },
             "relativePeriod": {
               "expr": {
                 "Literal": {
-                  "Value": "'Months'"
+                  "Value": "'Calendar Months'"
                 }
               }
             }
@@ -132,27 +132,27 @@
                             "Expression": {
                               "DateAdd": {
                                 "Expression": {
-                                  "DateAdd": {
-                                    "Expression": {
-                                      "Now": {}
-                                    },
-                                    "Amount": 1,
-                                    "TimeUnit": 0
-                                  }
+                                  "Now": {}
                                 },
-                                "Amount": -3,
+                                "Amount": -1,
                                 "TimeUnit": 2
                               }
                             },
-                            "TimeUnit": 0
+                            "TimeUnit": 2
                           }
                         },
                         "UpperBound": {
                           "DateSpan": {
                             "Expression": {
-                              "Now": {}
+                              "DateAdd": {
+                                "Expression": {
+                                  "Now": {}
+                                },
+                                "Amount": -1,
+                                "TimeUnit": 2
+                              }
                             },
-                            "TimeUnit": 0
+                            "TimeUnit": 2
                           }
                         }
                       }
@@ -170,7 +170,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "99ac249dc02cd200a4a0",
+        "name": "c70153cb23e2ab3044a7",
         "field": {
           "Column": {
             "Expression": {

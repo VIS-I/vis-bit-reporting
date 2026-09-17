@@ -23,11 +23,11 @@
                       "Entity": "Features"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Features.AreaPath",
-              "nativeQueryRef": "AreaPath"
+              "queryRef": "Features.Area",
+              "nativeQueryRef": "Area"
             }
           ]
         },
@@ -157,84 +157,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "08b14fb7484d296870c9",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "AreaPath"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8e54f13c57169b0eea60",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Title"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "367da4e522a11c02a598",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "ActivatedDate"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "b90c94e06da501a10272",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Features"
-                  }
-                },
-                "Property": "Planned End Date"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3d05e8b01a46ca94d946",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Completion %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

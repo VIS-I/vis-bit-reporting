@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "bbdefef2f542b47359ba",
   "position": {
     "x": 15,
@@ -208,11 +208,6 @@
             "metadata": "Backlog.Link"
           }
         }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {}
-        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -287,7 +282,7 @@
         }
       },
       {
-        "name": "5964a786d536da96a08e",
+        "name": "af5c61b4221510858b05",
         "field": {
           "Column": {
             "Expression": {
@@ -301,7 +296,7 @@
         "type": "Advanced"
       },
       {
-        "name": "5d2d7797cc309a8e5396",
+        "name": "a40478602197e5a0c43d",
         "field": {
           "Column": {
             "Expression": {
@@ -315,7 +310,7 @@
         "type": "Categorical"
       },
       {
-        "name": "896744e19777283a9d89",
+        "name": "a50fb4e0857e9d3662ce",
         "field": {
           "Column": {
             "Expression": {
@@ -329,7 +324,7 @@
         "type": "Categorical"
       },
       {
-        "name": "be81b9e16002abe1a390",
+        "name": "d9525699a26929994744",
         "field": {
           "Column": {
             "Expression": {
@@ -343,7 +338,7 @@
         "type": "Categorical"
       },
       {
-        "name": "8e477a232ca218738ad9",
+        "name": "705255b5a4946e926bb6",
         "field": {
           "Column": {
             "Expression": {
@@ -357,7 +352,7 @@
         "type": "Advanced"
       },
       {
-        "name": "3b32b86c8c60b117c8b1",
+        "name": "fe2faa9b71c02c28b0c4",
         "field": {
           "Column": {
             "Expression": {
@@ -371,7 +366,7 @@
         "type": "Advanced"
       },
       {
-        "name": "5f374c3d762c4b31913d",
+        "name": "03abdd79ecd367b17703",
         "field": {
           "Column": {
             "Expression": {
@@ -385,7 +380,7 @@
         "type": "Advanced"
       },
       {
-        "name": "c205d7d01b5d9d86a12a",
+        "name": "779c75d23ae94d9e869b",
         "field": {
           "Column": {
             "Expression": {

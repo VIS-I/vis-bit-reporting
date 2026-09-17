@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "9d285637305e2bd9470e",
   "position": {
     "x": 747,
@@ -55,37 +55,5 @@
       }
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0a215ce4eed42a408131",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Done Work"
-              }
-            },
-            "Property": "Estimated Effort Dev"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "185002030153b97b70e0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Done Work"
-              }
-            },
-            "Property": "Actual Effort Dev"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

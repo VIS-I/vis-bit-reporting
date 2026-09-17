@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "01ef8b4e5f88d951f037",
   "position": {
     "x": 15,
@@ -66,22 +66,18 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Features"
-                        }
-                      },
-                      "Property": "AreaPath"
+                    "SourceRef": {
+                      "Entity": "Features"
                     }
                   },
-                  "Function": 3
+                  "Property": "Feature Matrix Area"
                 }
               },
-              "queryRef": "Min(Features.AreaPath)",
-              "nativeQueryRef": "First AreaPath"
+              "queryRef": "Features.Feature Matrix Area",
+              "nativeQueryRef": "Area",
+              "displayName": "Area"
             },
             {
               "field": {
@@ -175,21 +171,16 @@
             },
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Features"
-                        }
-                      },
-                      "Property": "Planned End Date"
+                    "SourceRef": {
+                      "Entity": "Features"
                     }
                   },
-                  "Function": 3
+                  "Property": "Feature Matrix Target"
                 }
               },
-              "queryRef": "Min(Features.Planned End Date)",
+              "queryRef": "Features.Feature Matrix Target",
               "nativeQueryRef": "Target",
               "displayName": "Target"
             },
@@ -340,7 +331,7 @@
             }
           },
           "selector": {
-            "metadata": "Min(Features.Planned End Date)"
+            "metadata": "Features.Feature Matrix Target"
           }
         },
         {
@@ -354,7 +345,7 @@
             }
           },
           "selector": {
-            "metadata": "Min(Features.AreaPath)"
+            "metadata": "Features.Feature Matrix Area"
           }
         }
       ],
@@ -588,11 +579,6 @@
             }
           }
         }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {}
-        }
       ]
     },
     "drillFilterOtherVisuals": true
@@ -612,6 +598,45 @@
           }
         },
         "type": "Categorical",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "Features",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "In": {
+                  "Expressions": [
+                    {
+                      "Column": {
+                        "Expression": {
+                          "SourceRef": {
+                            "Source": "f"
+                          }
+                        },
+                        "Property": "StateCategory"
+                      }
+                    }
+                  ],
+                  "Values": [
+                    [
+                      {
+                        "Literal": {
+                          "Value": "'InProgress'"
+                        }
+                      }
+                    ]
+                  ]
+                }
+              }
+            }
+          ]
+        },
         "howCreated": "User"
       },
       {
@@ -658,212 +683,6 @@
         },
         "type": "Advanced",
         "howCreated": "User"
-      },
-      {
-        "name": "e4dfb31abc90a55be3d3",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Title"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "f328797baaab8c1883c0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Feature User Stories"
-              }
-            },
-            "Property": "User Story"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e72404b4d406289973a0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "P0 Release Tag"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5fdc75cee8e897833a0c",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Features"
-                  }
-                },
-                "Property": "AreaPath"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6422c547921d5cee0a12",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Story Count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "64603092a61ada50e943",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Open Story Count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "3ed8ead5209b7465c791",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Completed Story Count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "4df7672fd571a00c5d15",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Completed Estimated Effort"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5c5d90b1aa3b28070008",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Open Estimated Effort"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b678ea0a4e58c58e5ab6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Total Estimated Effort"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "2c2d9b812888c0082cd0",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Features"
-                  }
-                },
-                "Property": "Planned End Date"
-              }
-            },
-            "Function": 3
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6fce7dce0e680b6088d8",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Estimated Effort Progress %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "5dd624d90ad0b941e15c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Matrix Actual vs Estimated Effort %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "92958ba6cb9acabe1b8c",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Feature Link"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

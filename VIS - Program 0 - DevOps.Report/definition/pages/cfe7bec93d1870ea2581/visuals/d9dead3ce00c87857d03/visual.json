@@ -111,6 +111,28 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Pull Requests Review Turnaround"
+                      }
+                    },
+                    "Property": "reviewTurnaroundDays"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
       }
     },
     "objects": {
@@ -129,5 +151,103 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3cea89fdb285c0b18510",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pull Requests Review Turnaround"
+              }
+            },
+            "Property": "pullRequestId"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "882e0bb30c34a782b860",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pull Requests Review Turnaround"
+              }
+            },
+            "Property": "repoName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ffe2a15557c0c3c49b7a",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pull Requests Review Turnaround"
+              }
+            },
+            "Property": "creationDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5cd3926ed7149b0ae075",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pull Requests Review Turnaround"
+                  }
+                },
+                "Property": "waitingReviewerCount"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "7b2902d3000166b358ba",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pull Requests Review Turnaround"
+                  }
+                },
+                "Property": "reviewTurnaroundDays"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "690e7d81da8b0be4e617",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Pull Requests Review Turnaround"
+              }
+            },
+            "Property": "isUnreviewedStalePr"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

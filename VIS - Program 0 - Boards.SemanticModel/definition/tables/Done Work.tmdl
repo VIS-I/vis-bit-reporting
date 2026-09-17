@@ -46,7 +46,7 @@ table 'Done Work'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Done Work'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Done Work'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -63,7 +63,7 @@ table 'Done Work'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Done Work'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Done Work'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -94,7 +94,7 @@ table 'Done Work'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Done Work'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Done Work'[AreaPath] IN SelectedAreas
 			    )
 			VAR CompletedBugs =
@@ -315,7 +315,7 @@ table 'Done Work'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Done Work'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Done Work'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -591,6 +591,7 @@ table 'Done Work'
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: 3d027850-4da3-4d0b-890c-87b72d52c84c
 		summarizeBy: none
 		sourceColumn: AreaPath
@@ -697,6 +698,23 @@ table 'Done Work'
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Area =
+			VAR AreaPath = 'Done Work'[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: f42f9175-4a8c-4c6f-b75d-07970f62bf6c
+		summarizeBy: none
 
 	partition 'Done Work' = m
 		mode: import

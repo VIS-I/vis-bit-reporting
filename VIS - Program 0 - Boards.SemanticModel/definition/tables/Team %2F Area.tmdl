@@ -3,6 +3,7 @@ table 'Team / Area'
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: d3437de9-e93b-4fef-b57e-d08c935c607f
 		summarizeBy: none
 		isNameInferred
@@ -20,6 +21,25 @@ table 'Team / Area'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Area =
+			VAR AreaPath = 'Team / Area'[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: 5c22f4d5-8fc1-4a03-a677-881ec3e8a112
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Team / Area' = calculated
 		mode: import
 		source =
@@ -29,7 +49,8 @@ table 'Team / Area'
 				            SELECTCOLUMNS ( Backlog, "AreaPath", Backlog[AreaPath] ),
 				            SELECTCOLUMNS ( 'Done Work', "AreaPath", 'Done Work'[AreaPath] ),
 				            SELECTCOLUMNS ( 'Work Item Snapshot', "AreaPath", 'Work Item Snapshot'[AreaPath] ),
-				            SELECTCOLUMNS ( 'Cumulative Flow Diagram', "AreaPath", 'Cumulative Flow Diagram'[AreaPath] )
+				            SELECTCOLUMNS ( 'Cumulative Flow Diagram', "AreaPath", 'Cumulative Flow Diagram'[AreaPath] ),
+				            SELECTCOLUMNS ( Features, "AreaPath", Features[AreaPath] )
 				        ),
 				        NOT ISBLANK ( [AreaPath] )
 				    )

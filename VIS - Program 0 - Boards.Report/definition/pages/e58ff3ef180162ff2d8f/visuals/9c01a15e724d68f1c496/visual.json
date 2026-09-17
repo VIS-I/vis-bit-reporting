@@ -1,8 +1,8 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "9c01a15e724d68f1c496",
   "position": {
-    "x": 363.76899696048633,
+    "x": 663.35524822601485,
     "y": 0,
     "z": 2000,
     "height": 71.00303951367782,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Backlog"
+                      "Entity": "Team / Area"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Backlog.AreaPath",
-              "nativeQueryRef": "AreaPath",
+              "queryRef": "Team / Area.Area",
+              "nativeQueryRef": "Area",
               "active": true
             }
           ]
@@ -54,24 +54,11 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "BoardsArea",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "c7d8803577c50177e6c8",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Backlog"
-              }
-            },
-            "Property": "AreaPath"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

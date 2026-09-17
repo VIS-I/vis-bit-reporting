@@ -23,13 +23,13 @@
                       "Entity": "Team / Area"
                     }
                   },
-                  "Property": "Team"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Team / Area.Team",
-              "nativeQueryRef": "Team",
+              "queryRef": "Team / Area.Area",
+              "nativeQueryRef": "Area",
               "active": true,
-              "displayName": "Team"
+              "displayName": "Area"
             }
           ]
         }
@@ -44,7 +44,7 @@
                     "Entity": "Team / Area"
                   }
                 },
-                "Property": "Team"
+                "Property": "Area"
               }
             },
             "direction": "Ascending"
@@ -73,6 +73,29 @@
         }
       ]
     },
+    "syncGroup": {
+      "groupName": "BoardsArea",
+      "fieldChanges": true,
+      "filterChanges": true
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9893f3400bb8a0e79411",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Team / Area"
+              }
+            },
+            "Property": "Area"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

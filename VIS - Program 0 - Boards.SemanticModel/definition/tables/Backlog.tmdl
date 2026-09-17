@@ -6,7 +6,7 @@ table Backlog
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( Backlog[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        Backlog[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -24,7 +24,7 @@ table Backlog
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( Backlog[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        Backlog[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -47,7 +47,7 @@ table Backlog
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( Backlog[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        Backlog[AreaPath] IN SelectedAreas
 			    )
 			VAR OpenStories =
@@ -191,7 +191,7 @@ table Backlog
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( Backlog[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        Backlog[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -224,7 +224,7 @@ table Backlog
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( Backlog[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        Backlog[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -415,6 +415,7 @@ table Backlog
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: 41ea01de-e1fd-433b-80d8-1a9c5e9b929b
 		summarizeBy: none
 		sourceColumn: AreaPath
@@ -617,6 +618,23 @@ table Backlog
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+	column Area =
+			VAR AreaPath = Backlog[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: 6d13b37c-793d-4d28-b7a7-e8b98f4edf3a
+		summarizeBy: none
 
 	partition Backlog = m
 		mode: import

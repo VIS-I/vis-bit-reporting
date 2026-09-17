@@ -23,11 +23,11 @@
                       "Entity": "Backlog"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Backlog.AreaPath",
-              "nativeQueryRef": "AreaPath",
+              "queryRef": "Backlog.Area",
+              "nativeQueryRef": "Area",
               "active": true
             }
           ]
@@ -129,7 +129,7 @@
                 "Entity": "Backlog"
               }
             },
-            "Property": "AreaPath"
+            "Property": "Area"
           }
         },
         "type": "TopN",
@@ -157,7 +157,7 @@
                               "Source": "b"
                             }
                           },
-                          "Property": "AreaPath"
+                          "Property": "Area"
                         },
                         "Name": "field"
                       }
@@ -206,7 +206,7 @@
                             "Source": "b"
                           }
                         },
-                        "Property": "AreaPath"
+                        "Property": "Area"
                       }
                     }
                   ],

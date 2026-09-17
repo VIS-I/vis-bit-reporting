@@ -133,7 +133,7 @@ relationship 13eea73c-6634-0760-c6c4-45c58bb037fd
 	crossFilteringBehavior: bothDirections
 	toCardinality: many
 	fromColumn: 'Done Work'.WorkItemId
-	toColumn: Tags.WorkItemId
+	toColumn: 'Done Work Tags'.WorkItemId
 
 relationship 91ad593b-e657-440c-8542-2226b322a9af
 	joinOnDateBehavior: datePartOnly
@@ -148,4 +148,24 @@ relationship a53b5064-e1d3-46bb-adaf-7981d4bdfe26
 relationship 04cab194-9851-4a43-9da5-2396e6e752c5
 	fromColumn: 'Feature User Stories'.'Feature Work Item Id'
 	toColumn: Features.WorkItemId
+
+relationship 436cd77b-4a6a-4d11-9df7-1d28cc8c3948
+	fromColumn: Backlog.AreaPath
+	toColumn: 'Team / Area'.AreaPath
+
+relationship 7fd7f48c-8b3a-42b5-98ee-9c1b71c74509
+	fromColumn: 'Done Work'.AreaPath
+	toColumn: 'Team / Area'.AreaPath
+
+relationship d8b6a7e4-0bc8-4490-b021-7b11cc223efa
+	fromColumn: 'Work Item Snapshot'.AreaPath
+	toColumn: 'Team / Area'.AreaPath
+
+relationship 4e0325da-9a45-4ace-8916-b4837159435a
+	fromColumn: 'Cumulative Flow Diagram'.AreaPath
+	toColumn: 'Team / Area'.AreaPath
+
+relationship 852ab69c-09a8-49ce-a0cf-30a5fb6d054c
+	fromColumn: Features.AreaPath
+	toColumn: 'Team / Area'.AreaPath
 

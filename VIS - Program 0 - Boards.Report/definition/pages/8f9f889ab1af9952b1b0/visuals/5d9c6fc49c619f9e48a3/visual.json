@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "5d9c6fc49c619f9e48a3",
   "position": {
     "x": 857.75793467972289,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Features"
+                      "Entity": "Team / Area"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Features.AreaPath",
-              "nativeQueryRef": "AreaPath",
+              "queryRef": "Team / Area.Area",
+              "nativeQueryRef": "Area",
               "active": true
             }
           ]
@@ -50,66 +50,29 @@
       ],
       "general": [
         {
-          "properties": {
-            "filter": {
-              "filter": {
-                "Version": 2,
-                "From": [
-                  {
-                    "Name": "f",
-                    "Entity": "Features",
-                    "Type": 0
-                  }
-                ],
-                "Where": [
-                  {
-                    "Condition": {
-                      "In": {
-                        "Expressions": [
-                          {
-                            "Column": {
-                              "Expression": {
-                                "SourceRef": {
-                                  "Source": "f"
-                                }
-                              },
-                              "Property": "AreaPath"
-                            }
-                          }
-                        ],
-                        "Values": [
-                          [
-                            {
-                              "Literal": {
-                                "Value": "'VIS - Program 0\\OCT'"
-                              }
-                            }
-                          ]
-                        ]
-                      }
-                    }
-                  }
-                ]
-              }
-            }
-          }
+          "properties": {}
         }
       ]
+    },
+    "syncGroup": {
+      "groupName": "BoardsArea",
+      "fieldChanges": true,
+      "filterChanges": true
     },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "2ece9e8c5b8a1ad637b2",
+        "name": "8f3b4bcc099a03d46b0a",
         "field": {
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Features"
+                "Entity": "Team / Area"
               }
             },
-            "Property": "AreaPath"
+            "Property": "Area"
           }
         },
         "type": "Categorical"

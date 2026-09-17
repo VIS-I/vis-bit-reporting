@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "d5bfa01d477a27e102aa",
   "position": {
     "x": 848,
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Done Work"
+                      "Entity": "Team / Area"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Done Work.AreaPath",
-              "nativeQueryRef": "AreaPath1",
+              "queryRef": "Team / Area.Area",
+              "nativeQueryRef": "Area",
               "active": true
             }
           ]
@@ -55,10 +55,28 @@
       ]
     },
     "syncGroup": {
-      "groupName": "AreaPath",
+      "groupName": "BoardsArea",
       "fieldChanges": true,
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a9c24940d0eeaa33e7e3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Team / Area"
+              }
+            },
+            "Property": "Area"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

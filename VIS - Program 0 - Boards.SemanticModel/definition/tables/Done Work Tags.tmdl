@@ -1,0 +1,26 @@
+table 'Done Work Tags'
+	lineageTag: 83e80a27-4e5c-49d3-972e-0598c82060aa
+
+	column WorkItemId
+		formatString: 0
+		lineageTag: 9f9796ba-aee0-4a82-9a80-82e605c0a77d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WorkItemId]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tag
+		lineageTag: 076094bf-06c9-4f92-a465-44f12648088a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tag]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Done Work Tags' = calculated
+		mode: import
+		source = DISTINCT( SELECTCOLUMNS( GENERATE( 'Done Work', ADDCOLUMNS( FILTER( GENERATESERIES(1, PATHLENGTH(SUBSTITUTE('Done Work'[Tags], ",", "|"))), TRUE() ), "Tag", TRIM(PATHITEM(SUBSTITUTE('Done Work'[Tags], ",", "|"), [Value], TEXT)) ) ), "WorkItemId", 'Done Work'[WorkItemId], "Tag", [Tag] ) )
+
+	annotation PBI_Id = 4e5c8f45277b49329a22e512e8898c44
+

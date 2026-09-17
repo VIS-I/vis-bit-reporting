@@ -11,7 +11,7 @@ table 'Executive KPI'
 			VAR PreviousSnapshot =
 			    CALCULATE ( MAX ( 'Work Item Snapshot'[DateValue] ), FILTER ( ALL ( 'Work Item Snapshot'[DateValue] ), 'Work Item Snapshot'[DateValue] >= PreviousMonthStart && 'Work Item Snapshot'[DateValue] < CurrentMonthStart ) )
 			VAR SelectedAreas = VALUES ( 'Team / Area'[AreaPath] )
-			VAR SnapshotAreaFilter = FILTER ( VALUES ( 'Work Item Snapshot'[AreaPath] ), NOT ISFILTERED ( 'Team / Area'[Team] ) || 'Work Item Snapshot'[AreaPath] IN SelectedAreas )
+			VAR SnapshotAreaFilter = FILTER ( VALUES ( 'Work Item Snapshot'[AreaPath] ), NOT ISFILTERED ( 'Team / Area'[Area] ) || 'Work Item Snapshot'[AreaPath] IN SelectedAreas )
 			VAR SelectedKpi = SELECTEDVALUE ( 'Executive KPI'[KPI] )
 			VAR CurrentValue =
 			    SWITCH (
@@ -63,7 +63,7 @@ table 'Executive KPI'
 			VAR SnapshotAreaFilter =
 			    FILTER (
 			        VALUES ( 'Work Item Snapshot'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Work Item Snapshot'[AreaPath] IN SelectedAreas
 			    )
 			VAR SelectedKpi = SELECTEDVALUE ( 'Executive KPI'[KPI] )

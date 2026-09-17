@@ -6,7 +6,7 @@ table 'Work Item Snapshot'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Work Item Snapshot'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Work Item Snapshot'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -26,7 +26,7 @@ table 'Work Item Snapshot'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Cumulative Flow Diagram'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Cumulative Flow Diagram'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -56,7 +56,7 @@ table 'Work Item Snapshot'
 			VAR TeamAreaFilter =
 			    FILTER (
 			        VALUES ( 'Work Item Snapshot'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
+			        NOT ISFILTERED ( 'Team / Area'[Area] ) ||
 			        'Work Item Snapshot'[AreaPath] IN SelectedAreas
 			    )
 			RETURN
@@ -340,6 +340,7 @@ table 'Work Item Snapshot'
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: da850595-6f90-4f1a-a240-50a24e630799
 		summarizeBy: none
 		sourceColumn: AreaPath
@@ -384,6 +385,23 @@ table 'Work Item Snapshot'
 		sourceColumn: Link
 
 		annotation SummarizationSetBy = Automatic
+
+	column Area =
+			VAR AreaPath = 'Work Item Snapshot'[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: 3fa66d4c-a4b9-46b2-8cda-e9d4cbfbd719
+		summarizeBy: none
 
 	partition 'Work Item Snapshot' = m
 		mode: import

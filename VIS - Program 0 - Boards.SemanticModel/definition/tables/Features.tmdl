@@ -40,92 +40,125 @@ table Features
 	measure 'Feature Link' =
 			IF (
 			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    SELECTEDVALUE ( 'Feature User Stories'[Link] ),
+			    CALCULATE (
+			        SELECTEDVALUE ( 'Feature User Stories'[Link] ),
+			        KEEPFILTERS (
+			            TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			        )
+			    ),
 			    SELECTEDVALUE ( Features[Link] )
 			)
 		lineageTag: 5747fa54-a5d7-4b06-8051-23e657af867a
 		dataCategory: WebUrl
 
 	measure 'Feature Matrix Story Count' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
+			CALCULATE (
 			    COUNTROWS ( 'Feature User Stories' ),
-			    SUM ( Features[Descendant Count] )
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0
 		lineageTag: 6a9a6d50-8657-4ef6-baf5-7e4a8b6f013f
 
 	measure 'Feature Matrix Open Story Count' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", 0, 1 ),
-			    SUM ( Features[Open Story Count] )
+			CALCULATE (
+			    COUNTROWS ( 'Feature User Stories' ),
+			    'Feature User Stories'[State Category] <> "Completed",
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0
 		lineageTag: e72186df-0688-4ea5-a608-c3c47b343aa7
 
 	measure 'Feature Matrix Completed Story Count' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", 1, 0 ),
-			    SUM ( Features[Completed Story Count] )
+			CALCULATE (
+			    COUNTROWS ( 'Feature User Stories' ),
+			    'Feature User Stories'[State Category] = "Completed",
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0
 		lineageTag: ce43f94b-645a-44e8-8ec0-4a563d5ed6aa
 
 	measure 'Feature Matrix Completed Estimated Effort' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", SELECTEDVALUE ( 'Feature User Stories'[Estimated Effort Dev] ), 0 ),
-			    SUM ( Features[Completed Estimated Effort Dev] )
+			CALCULATE (
+			    SUM ( 'Feature User Stories'[Estimated Effort Dev] ),
+			    'Feature User Stories'[State Category] = "Completed",
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0.0
 		lineageTag: 566df3dc-b9b3-4c8f-81ec-f3e4d3f1ffd3
 
 	measure 'Feature Matrix Open Estimated Effort' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", 0, SELECTEDVALUE ( 'Feature User Stories'[Estimated Effort Dev] ) ),
-			    SUM ( Features[Open Estimated Effort Dev] )
+			CALCULATE (
+			    SUM ( 'Feature User Stories'[Estimated Effort Dev] ),
+			    'Feature User Stories'[State Category] <> "Completed",
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0.0
 		lineageTag: b5e8f22d-c71b-4923-a0a5-974927f8ad57
 
 	measure 'Feature Matrix Total Estimated Effort' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    SELECTEDVALUE ( 'Feature User Stories'[Estimated Effort Dev] ),
-			    SUM ( Features[Descendant Estimated Effort Dev] )
+			CALCULATE (
+			    SUM ( 'Feature User Stories'[Estimated Effort Dev] ),
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0.0
 		lineageTag: 4d208c1f-8d47-476e-960b-5b955c9be640
 
 	measure 'Feature Matrix Completed Actual Effort' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", SELECTEDVALUE ( 'Feature User Stories'[Actual Effort Dev] ), 0 ),
-			    SUM ( Features[Completed Actual Effort Dev] )
+			CALCULATE (
+			    SUM ( 'Feature User Stories'[Actual Effort Dev] ),
+			    'Feature User Stories'[State Category] = "Completed",
+			    KEEPFILTERS (
+			        TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			    )
 			)
 		formatString: #,0.0
 		lineageTag: fdc31b47-cf5d-42c8-948c-48bb66045b6d
 
-	measure 'Feature Matrix Estimated Effort Progress %' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    IF ( SELECTEDVALUE ( 'Feature User Stories'[State Category] ) = "Completed", 1, 0 ),
-			    DIVIDE ( SUM ( Features[Completed Estimated Effort Dev] ), SUM ( Features[Descendant Estimated Effort Dev] ) )
-			)
+	measure 'Feature Matrix Estimated Effort Progress %' = DIVIDE ( [Feature Matrix Completed Estimated Effort], [Feature Matrix Total Estimated Effort] )
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 0edff0e4-3b52-4e13-a249-aea8e17e9c6d
 
 	measure 'Feature Matrix Actual vs Estimated Effort %' =
-			IF (
-			    ISINSCOPE ( 'Feature User Stories'[User Story] ),
-			    DIVIDE ( SELECTEDVALUE ( 'Feature User Stories'[Actual Effort Dev] ), SELECTEDVALUE ( 'Feature User Stories'[Estimated Effort Dev] ) ),
-			    DIVIDE ( SUM ( Features[Descendant Actual Effort Dev] ), SUM ( Features[Descendant Estimated Effort Dev] ) )
+			DIVIDE (
+			    CALCULATE (
+			        SUM ( 'Feature User Stories'[Actual Effort Dev] ),
+			        KEEPFILTERS (
+			            TREATAS ( VALUES ( Features[WorkItemId] ), 'Feature User Stories'[Feature Work Item Id] )
+			        )
+			    ),
+			    [Feature Matrix Total Estimated Effort]
 			)
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 52603080-606e-425f-9fa8-eb23c5dc29a7
+
+	measure 'Feature Matrix Area' =
+			IF (
+			    ISINSCOPE ( 'Feature User Stories'[User Story] ) && ISBLANK ( [Feature Matrix Story Count] ),
+			    BLANK (),
+			    SELECTEDVALUE ( Features[Area] )
+			)
+		lineageTag: 5ff85981-6aeb-479d-ae71-c022995930de
+
+	measure 'Feature Matrix Target' =
+			IF (
+			    ISINSCOPE ( 'Feature User Stories'[User Story] ) && ISBLANK ( [Feature Matrix Story Count] ),
+			    BLANK (),
+			    SELECTEDVALUE ( Features[Planned End Date] )
+			)
+		formatString: Short Date
+		lineageTag: b9ea7f79-8c8d-4d3c-8a19-0c7df587a2f5
 
 	column WorkItemId
 		dataType: int64
@@ -341,6 +374,7 @@ table Features
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: 027cdf78-6b44-47cb-bf38-5fed751835f9
 		summarizeBy: none
 		sourceColumn: AreaPath
@@ -538,6 +572,23 @@ table Features
 		sourceColumn: Link
 
 		annotation SummarizationSetBy = Automatic
+
+	column Area =
+			VAR AreaPath = Features[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: 2a6ea2ce-8ad3-46e7-8257-4b266694ef8e
+		summarizeBy: none
 
 	partition Features = m
 		mode: import

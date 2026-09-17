@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Tags"
+                      "Entity": "Done Work Tags"
                     }
                   },
                   "Property": "Tag"
                 }
               },
-              "queryRef": "Tags.Tag",
+              "queryRef": "Done Work Tags.Tag",
               "nativeQueryRef": "Tag",
               "active": true
             }

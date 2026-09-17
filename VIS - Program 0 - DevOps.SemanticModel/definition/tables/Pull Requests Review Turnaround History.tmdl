@@ -207,6 +207,14 @@ table 'Pull Requests Review Turnaround History'
 
 		annotation SummarizationSetBy = Automatic
 
+	column createdByType
+		dataType: string
+		lineageTag: d6c3a42e-d44f-4c96-82da-189b1297fcae
+		summarizeBy: none
+		sourceColumn: createdByType
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Pull Requests Review Turnaround History' = m
 		mode: import
 		source =

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "9d50c2875da40395cff8",
   "position": {
     "x": 15,
@@ -54,22 +54,17 @@
           "projections": [
             {
               "field": {
-                "Aggregation": {
+                "Measure": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Cumulative Flow Diagram"
-                        }
-                      },
-                      "Property": "Count"
+                    "SourceRef": {
+                      "Entity": "Cumulative Flow Diagram"
                     }
                   },
-                  "Function": 0
+                  "Property": "CFD Count"
                 }
               },
-              "queryRef": "Sum(Cumulative Flow Diagram.Count)",
-              "nativeQueryRef": "Sum of Count"
+              "queryRef": "Cumulative Flow Diagram.CFD Count",
+              "nativeQueryRef": "CFD Count"
             }
           ]
         }
@@ -98,7 +93,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "62329e804a38c4270cd0",
+        "name": "12e557f5d0068a4c30a0",
         "field": {
           "Column": {
             "Expression": {
@@ -112,7 +107,7 @@
         "type": "Categorical"
       },
       {
-        "name": "bc82af9856d0ab09140a",
+        "name": "b84496d211a66980bca2",
         "field": {
           "Column": {
             "Expression": {
@@ -123,81 +118,18 @@
             "Property": "State"
           }
         },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "c",
-              "Entity": "Cumulative Flow Diagram",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Not": {
-                  "Expression": {
-                    "In": {
-                      "Expressions": [
-                        {
-                          "Column": {
-                            "Expression": {
-                              "SourceRef": {
-                                "Source": "c"
-                              }
-                            },
-                            "Property": "State"
-                          }
-                        }
-                      ],
-                      "Values": [
-                        [
-                          {
-                            "Literal": {
-                              "Value": "'Closed'"
-                            }
-                          }
-                        ]
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "objects": {
-          "general": [
-            {
-              "properties": {
-                "isInvertedSelectionMode": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "true"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        }
+        "type": "Categorical"
       },
       {
-        "name": "b57c3978bc6408000087",
+        "name": "bafd9e25144a78eb6a00",
         "field": {
-          "Aggregation": {
+          "Measure": {
             "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Cumulative Flow Diagram"
-                  }
-                },
-                "Property": "Count"
+              "SourceRef": {
+                "Entity": "Cumulative Flow Diagram"
               }
             },
-            "Function": 0
+            "Property": "CFD Count"
           }
         },
         "type": "Advanced"

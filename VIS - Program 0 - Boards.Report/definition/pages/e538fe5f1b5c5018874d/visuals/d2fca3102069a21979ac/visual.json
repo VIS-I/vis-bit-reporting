@@ -82,11 +82,11 @@
                       "Entity": "Features"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Features.AreaPath",
-              "nativeQueryRef": "AreaPath"
+              "queryRef": "Features.Area",
+              "nativeQueryRef": "Area"
             }
           ]
         }
@@ -205,67 +205,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "e21907ca458005ae0035",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "Title"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8f12041c00a85e7e0a65",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "ActivatedDate"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "2382a9ddc560716d7318",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Features"
-              }
-            },
-            "Property": "AreaPath"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "62fc328c70db9b030269",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Features"
-                  }
-                },
-                "Property": "Planned End Date"
-              }
-            },
-            "Function": 4
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

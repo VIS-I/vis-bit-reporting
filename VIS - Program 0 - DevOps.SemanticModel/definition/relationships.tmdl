@@ -195,3 +195,13 @@ relationship AutoDetected_93705990-e114-414c-809e-31735393a650
 	fromColumn: 'Pull Request Work Items History'.pullRequestId
 	toColumn: 'Pull Requests'.pullRequestId
 
+relationship ebf0ec8b-0d6e-4c83-9717-771a4d7769f9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pull Request Work Items History'.creationDate
+	toColumn: LocalDateTable_67ef4dc7-ad36-45b9-b9b7-a3cb9ddd9fbd.Date
+
+relationship 1011e844-9c01-4417-8638-673d279dbc19
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Pull Request Work Items History'.closedDate
+	toColumn: LocalDateTable_7199fcec-bf43-49a3-86e5-182e64aadec4.Date
+

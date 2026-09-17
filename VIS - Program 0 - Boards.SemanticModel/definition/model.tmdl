@@ -51,6 +51,7 @@ ref table 'Executive KPI'
 ref table 'Executive Period'
 ref table 'Executive Age Band'
 ref table 'Feature User Stories'
+ref table 'Done Work Tags'
 
 ref cultureInfo de-DE
 

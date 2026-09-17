@@ -1875,7 +1875,11 @@ cultureInfo de-DE
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -5179,7 +5183,11 @@ cultureInfo de-DE
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -11248,7 +11256,11 @@ cultureInfo de-DE
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -16664,7 +16676,11 @@ cultureInfo de-DE
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -18071,7 +18087,11 @@ cultureInfo de-DE
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -26949,19 +26969,7 @@ cultureInfo de-DE
 			          "ConceptualProperty": "Team"
 			        }
 			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "Team": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
+			      "State": "Generated"
 			    },
 			    "executive_kpi.kpi": {
 			      "Definition": {
@@ -27293,6 +27301,69 @@ cultureInfo de-DE
 			      "Terms": [
 			        {
 			          "Actual Effort": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "team___area.area": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Team / Area",
+			          "ConceptualProperty": "Area"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Area": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "features.feature_matrix_area": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Feature Matrix Area"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Area": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "features.feature_matrix_target": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Feature Matrix Target"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Target": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",

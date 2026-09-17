@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "5703b49d311e1f0f6ea3",
   "position": {
     "x": 15,
@@ -23,11 +23,11 @@
                       "Entity": "Done Work"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Done Work.AreaPath",
-              "nativeQueryRef": "AreaPath"
+              "queryRef": "Done Work.Area",
+              "nativeQueryRef": "Area"
             }
           ]
         },
@@ -159,117 +159,14 @@
           "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "Backlog"
+                "Entity": "Done Work"
               }
             },
-            "Property": "AreaPath"
+            "Property": "Area"
           }
         },
         "type": "TopN",
         "howCreated": "User"
-      },
-      {
-        "name": "fafb4e8722090314ae7a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Done Work"
-              }
-            },
-            "Property": "AreaPath"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "eff5a8e0c0231eb3022a",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Done Work"
-                      }
-                    },
-                    "Name": "Variation",
-                    "Property": "ClosedDate"
-                  }
-                },
-                "Hierarchy": "Datumshierarchie"
-              }
-            },
-            "Level": "Jahr"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "bed3359154da640cd7e4",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Done Work"
-                      }
-                    },
-                    "Name": "Variation",
-                    "Property": "ClosedDate"
-                  }
-                },
-                "Hierarchy": "Datumshierarchie"
-              }
-            },
-            "Level": "Monat"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "6a8a162108628130dc76",
-        "field": {
-          "HierarchyLevel": {
-            "Expression": {
-              "Hierarchy": {
-                "Expression": {
-                  "PropertyVariationSource": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Done Work"
-                      }
-                    },
-                    "Name": "Variation",
-                    "Property": "ClosedDate"
-                  }
-                },
-                "Hierarchy": "Datumshierarchie"
-              }
-            },
-            "Level": "Tag"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "055ea9c378cbb6dc3c57",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Done Work"
-              }
-            },
-            "Property": "Completed Actual Effort Dev"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

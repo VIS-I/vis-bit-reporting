@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "2150089528795884abb0",
   "position": {
     "x": 15,
@@ -37,11 +37,11 @@
                       "Entity": "Backlog"
                     }
                   },
-                  "Property": "AreaPath"
+                  "Property": "Area"
                 }
               },
-              "queryRef": "Backlog.AreaPath",
-              "nativeQueryRef": "AreaPath"
+              "queryRef": "Backlog.Area",
+              "nativeQueryRef": "Area"
             },
             {
               "field": {
@@ -97,21 +97,16 @@
         "sort": [
           {
             "field": {
-              "Aggregation": {
+              "Column": {
                 "Expression": {
-                  "Column": {
-                    "Expression": {
-                      "SourceRef": {
-                        "Entity": "Backlog"
-                      }
-                    },
-                    "Property": "Estimated Effort Dev"
+                  "SourceRef": {
+                    "Entity": "Backlog"
                   }
                 },
-                "Function": 0
+                "Property": "ActivatedDate"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
         ]
       }
@@ -129,7 +124,7 @@
             }
           },
           "selector": {
-            "metadata": "Backlog.AreaPath"
+            "metadata": "Backlog.Area"
           }
         },
         {
@@ -145,11 +140,6 @@
           "selector": {
             "metadata": "Backlog.Title"
           }
-        }
-      ],
-      "columnHeaders": [
-        {
-          "properties": {}
         }
       ]
     },
@@ -209,83 +199,7 @@
             }
           ]
         },
-        "howCreated": "User",
-        "isLockedInViewMode": true
-      },
-      {
-        "name": "0ed3a3953a2b9204a997",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Backlog"
-              }
-            },
-            "Property": "Title"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1c2695046079ba08b267",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Backlog"
-              }
-            },
-            "Property": "AreaPath"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "04bf2771c640cc285898",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Backlog"
-              }
-            },
-            "Property": "State"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0e91cc400ee81d9e768a",
-        "field": {
-          "Aggregation": {
-            "Expression": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Backlog"
-                  }
-                },
-                "Property": "Estimated Effort Dev"
-              }
-            },
-            "Function": 0
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0c8a5b95a9561b05d443",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Backlog"
-              }
-            },
-            "Property": "ActivatedDate"
-          }
-        },
-        "type": "Categorical"
+        "howCreated": "User"
       }
     ]
   }

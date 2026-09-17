@@ -249,34 +249,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "b79fcb13273a4a6cc970",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Executive KPI"
-              }
-            },
-            "Property": "KPI"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "99c87fc6c24a127030e6",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Executive KPI"
-              }
-            },
-            "Property": "Scorecard Value"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

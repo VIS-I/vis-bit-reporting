@@ -361,6 +361,25 @@
           ]
         },
         "howCreated": "User"
+      },
+      {
+        "name": "7ba445d90acb0795922b",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Backlog"
+                  }
+                },
+                "Property": "Missing Estimate"
+              }
+            },
+            "Function": 5
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

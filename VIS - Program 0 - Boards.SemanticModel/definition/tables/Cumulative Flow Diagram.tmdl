@@ -3,17 +3,10 @@ table 'Cumulative Flow Diagram'
 
 	measure 'Current WIP' =
 			VAR SnapshotDate = MAX ( 'Cumulative Flow Diagram'[DateValue] )
-			VAR SelectedAreas = VALUES ( 'Team / Area'[AreaPath] )
-			VAR TeamAreaFilter =
-			    FILTER (
-			        VALUES ( 'Cumulative Flow Diagram'[AreaPath] ),
-			        NOT ISFILTERED ( 'Team / Area'[Team] ) ||
-			        'Cumulative Flow Diagram'[AreaPath] IN SelectedAreas
-			    )
 			RETURN
 			    CALCULATE (
 			        SUM ( 'Cumulative Flow Diagram'[Count] ),
-			        TeamAreaFilter,
+			        TREATAS ( VALUES ( 'Team / Area'[AreaPath] ), 'Cumulative Flow Diagram'[AreaPath] ),
 			        FILTER (
 			            'Cumulative Flow Diagram',
 			            'Cumulative Flow Diagram'[DateValue] = SnapshotDate &&
@@ -49,6 +42,14 @@ table 'Cumulative Flow Diagram'
 			        "#C62828"
 			    )
 		lineageTag: b03d70f6-f32c-40d3-9073-cf500822af92
+
+	measure 'CFD Count' =
+			CALCULATE (
+			    SUM ( 'Cumulative Flow Diagram'[Count] ),
+			    TREATAS ( VALUES ( 'Team / Area'[AreaPath] ), 'Cumulative Flow Diagram'[AreaPath] )
+			)
+		formatString: #,0
+		lineageTag: 5ae83357-99fa-4bb5-91e8-95e4ab38cc8c
 
 	column DateValue
 		dataType: dateTime
@@ -109,6 +110,7 @@ table 'Cumulative Flow Diagram'
 
 	column AreaPath
 		dataType: string
+		isHidden
 		lineageTag: 3075ec14-d3bc-404b-8309-146abd1365a8
 		summarizeBy: none
 		sourceColumn: AreaPath
@@ -122,6 +124,23 @@ table 'Cumulative Flow Diagram'
 		sourceColumn: AssignedTo.UserName
 
 		annotation SummarizationSetBy = Automatic
+
+	column Area =
+			VAR AreaPath = 'Cumulative Flow Diagram'[AreaPath]
+			VAR FirstSeparatorPosition = SEARCH ( "\", AreaPath, 1, 0 )
+			RETURN
+			    IF (
+			        ISBLANK ( AreaPath ),
+			        BLANK (),
+			        IF (
+			            FirstSeparatorPosition = 0,
+			            AreaPath,
+			            RIGHT ( AreaPath, LEN ( AreaPath ) - FirstSeparatorPosition )
+			        )
+			    )
+		dataType: string
+		lineageTag: 1b8bdd5a-4693-428c-a8b2-626a37c9c02a
+		summarizeBy: none
 
 	partition 'Cumulative Flow Diagram' = m
 		mode: import

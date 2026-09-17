@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "1f1c863e60858c11d44e",
   "position": {
     "x": 983.34346504559278,
@@ -73,14 +73,14 @@
             "relativeDuration": {
               "expr": {
                 "Literal": {
-                  "Value": "2D"
+                  "Value": "1D"
                 }
               }
             },
             "relativePeriod": {
               "expr": {
                 "Literal": {
-                  "Value": "'Months'"
+                  "Value": "'Calendar Months'"
                 }
               }
             }
@@ -132,27 +132,27 @@
                             "Expression": {
                               "DateAdd": {
                                 "Expression": {
-                                  "DateAdd": {
-                                    "Expression": {
-                                      "Now": {}
-                                    },
-                                    "Amount": 1,
-                                    "TimeUnit": 0
-                                  }
+                                  "Now": {}
                                 },
-                                "Amount": -2,
+                                "Amount": -1,
                                 "TimeUnit": 2
                               }
                             },
-                            "TimeUnit": 0
+                            "TimeUnit": 2
                           }
                         },
                         "UpperBound": {
                           "DateSpan": {
                             "Expression": {
-                              "Now": {}
+                              "DateAdd": {
+                                "Expression": {
+                                  "Now": {}
+                                },
+                                "Amount": -1,
+                                "TimeUnit": 2
+                              }
                             },
-                            "TimeUnit": 0
+                            "TimeUnit": 2
                           }
                         }
                       }
@@ -170,7 +170,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1ba30e98cdc14d5e4b4e",
+        "name": "30857c2836d895227397",
         "field": {
           "Column": {
             "Expression": {
