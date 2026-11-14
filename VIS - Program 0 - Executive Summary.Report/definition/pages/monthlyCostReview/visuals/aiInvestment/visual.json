@@ -28,7 +28,7 @@
               },
               "queryRef": "Executive Costs.Executive AI Investments with Change (Selected Month)",
               "nativeQueryRef": "AI investments with month change",
-              "displayName": "Curated AI services effective cost for the reporting month"
+              "displayName": "Curated AI services actual billed cost for the reporting month"
             }
           ]
         }

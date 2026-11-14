@@ -25,6 +25,11 @@ table 'Work Item State Transitions'
 		summarizeBy: none
 		sourceColumn: TransitionDate
 
+		variation Variation
+			isDefault
+			relationship: ca36ea0e-217b-4ca9-8835-07823d8ebad2
+			defaultHierarchy: LocalDateTable_6ca85bd2-1aed-4ea0-a0ec-a99a19d971d7.'Date Hierarchy'
+
 		annotation SummarizationSetBy = Automatic
 
 	column WorkItemId

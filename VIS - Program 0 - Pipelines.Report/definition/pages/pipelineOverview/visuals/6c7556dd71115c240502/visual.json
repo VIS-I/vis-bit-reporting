@@ -17,17 +17,18 @@
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Pipeline Run History"
                     }
                   },
-                  "Property": "runId"
+                  "Property": "Distinct Pipeline Runs"
                 }
               },
-              "queryRef": "CountNonNull(Pipeline Run History.runId)",
-              "nativeQueryRef": "runId"
+              "queryRef": "Pipeline Run History.Distinct Pipeline Runs",
+              "nativeQueryRef": "runId",
+              "displayName": "Runs"
             },
             {
               "field": {

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "d2fca3102069a21979ac",
   "position": {
-    "x": 15,
-    "y": 195,
+    "x": 14.589665653495441,
+    "y": 194.52887537993922,
     "z": 9000,
-    "height": 250,
-    "width": 800,
+    "height": 326.80851063829789,
+    "width": 800.48632218844989,
     "tabOrder": 9000
   },
   "visual": {
@@ -205,6 +205,67 @@
             }
           ]
         }
+      },
+      {
+        "name": "0fb81df4be0704c8290e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8cb5af59a42ca8a47f95",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "ActivatedDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "52737d2a6300b3ddeb78",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Features"
+                  }
+                },
+                "Property": "Planned End Date"
+              }
+            },
+            "Function": 4
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b824151e8753e7a16c3c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Area"
+          }
+        },
+        "type": "Categorical"
       }
     ]
   }

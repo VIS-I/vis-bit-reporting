@@ -140,6 +140,51 @@ table Costs
 		formatString: 0
 		lineageTag: 902eb4c9-763a-4b55-952d-5f8321aebbe2
 
+	measure WeeklyEffectiveCost =
+			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
+			VAR LastLoadedDate = CALCULATE(MAX(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR WeekEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			RETURN
+				IF(NOT ISBLANK(WeekStart),
+					CALCULATE(SUM(Costs[EffectiveCost]),
+						REMOVEFILTERS(Costs[x_ChargeWeek], Costs[x_ChargeMonth], Costs[x_ReportingDate], Costs[ChargePeriodEnd]),
+						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= WeekStart && Costs[ChargePeriodStart] < WeekEnd)))
+		formatString: #,0.00
+		displayFolder: Weekly comparison
+		lineageTag: 8855cee2-99f8-4753-8d2e-4e01467d3f50
+
+	measure PreviousWeekEffectiveCost =
+			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
+			VAR FirstLoadedDate = CALCULATE(MIN(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR LastLoadedDate = CALCULATE(MAX(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR WeekEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			RETURN
+				IF(NOT ISBLANK(WeekStart) && WeekStart - 7 >= INT(FirstLoadedDate),
+					CALCULATE(SUM(Costs[EffectiveCost]),
+						REMOVEFILTERS(Costs[x_ChargeWeek], Costs[x_ChargeMonth], Costs[x_ReportingDate], Costs[ChargePeriodEnd]),
+						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= WeekStart - 7 && Costs[ChargePeriodStart] < WeekEnd - 7)))
+		formatString: #,0.00
+		displayFolder: Weekly comparison
+		lineageTag: 2799d19c-ad0e-45b2-95f5-09a986b3a964
+
+	measure WeeklyEffectiveCostChange =
+			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
+			VAR FirstLoadedDate = CALCULATE(MIN(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR CurrentCost = [WeeklyEffectiveCost]
+			VAR PreviousCost = [PreviousWeekEffectiveCost]
+			RETURN
+				IF(NOT ISBLANK(WeekStart) && WeekStart - 7 >= INT(FirstLoadedDate)
+					&& (NOT ISBLANK(CurrentCost) || NOT ISBLANK(PreviousCost)),
+					COALESCE(CurrentCost, 0) - COALESCE(PreviousCost, 0))
+		formatString: +#,0.00;-#,0.00;0.00
+		displayFolder: Weekly comparison
+		lineageTag: f5e91fbb-7949-477f-9eb3-8dcb7c8ca089
+
+	measure WeeklyEffectiveCostChangePercent = DIVIDE([WeeklyEffectiveCostChange], [PreviousWeekEffectiveCost])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Weekly comparison
+		lineageTag: 97285b2b-eb08-4d28-b45a-8220545450d1
+
 	column ResourceId
 		dataType: string
 		lineageTag: 62265a48-5fe0-4b5c-8440-16f5b641adc8
@@ -1370,6 +1415,12 @@ table Costs
 		sourceColumn: SkuMeter
 
 		annotation SummarizationSetBy = Automatic
+
+	column x_ChargeWeek = INT(Costs[ChargePeriodStart]) - WEEKDAY(Costs[ChargePeriodStart], 2) + 1
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 95fa5e07-16e7-47e3-bc20-ca65b1d7d76d
+		summarizeBy: none
 
 	hierarchy 'Service Hierarchy'
 		lineageTag: 039a7b6d-f19d-4a79-91b3-a05fbc778704

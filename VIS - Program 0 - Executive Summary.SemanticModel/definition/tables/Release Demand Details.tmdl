@@ -1,0 +1,121 @@
+/// Demand work items attached directly to a Release, with ownership, state, area and tags.
+table 'Release Demand Details'
+	lineageTag: a4bf863d-930f-42e5-ba6f-b436cf9188ab
+
+	column ReleaseId
+		dataType: int64
+		isNullable: false
+		lineageTag: 8498ee70-4802-4d26-94d8-b214122f4c5b
+		summarizeBy: none
+		sourceColumn: ReleaseId
+
+	column DemandId
+		dataType: int64
+		isUnique
+		isNullable: false
+		lineageTag: 9641c1de-65c6-4757-813f-214753924b37
+		summarizeBy: none
+		sourceColumn: DemandId
+
+	column DemandTitle
+		dataType: string
+		lineageTag: f29ba792-1f3b-44bc-a9c8-9c3e34878f7a
+		summarizeBy: none
+		sourceColumn: DemandTitle
+
+	column State
+		dataType: string
+		lineageTag: 0c34de54-59bc-4e4f-adfb-20c0595fc70e
+		summarizeBy: none
+		sourceColumn: State
+
+	column StateCategory
+		dataType: string
+		lineageTag: a1cd2249-71e7-44fa-b299-8ffc8e7ebcf1
+		summarizeBy: none
+		sourceColumn: StateCategory
+
+	column CreatedDate
+		dataType: dateTime
+		lineageTag: 6a7c476f-00ce-4194-a2ca-61f467da85ac
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+	column ChangedDate
+		dataType: dateTime
+		lineageTag: 79e82dd7-5311-451f-b327-b87421ffc329
+		summarizeBy: none
+		sourceColumn: ChangedDate
+
+	column ActivatedDate
+		dataType: dateTime
+		lineageTag: 138bac6b-0a64-4bf0-9946-0776039692f0
+		summarizeBy: none
+		sourceColumn: ActivatedDate
+
+	column ClosedDate
+		dataType: dateTime
+		lineageTag: 501ad9b4-b699-43f0-8c73-18119b17b617
+		summarizeBy: none
+		sourceColumn: ClosedDate
+
+	column CompletedDate
+		dataType: dateTime
+		lineageTag: 640411a4-431a-40a1-be27-69a2745ffcd6
+		summarizeBy: none
+		sourceColumn: CompletedDate
+
+	column DueDate
+		dataType: dateTime
+		lineageTag: 7b51749e-d226-4b06-b63b-9d5a50d632c2
+		summarizeBy: none
+		sourceColumn: DueDate
+
+	column FinishDate
+		dataType: dateTime
+		lineageTag: c40116e4-13ad-4c0c-a7dd-a10dbcdc7df2
+		summarizeBy: none
+		sourceColumn: FinishDate
+
+	column DemandOwnerEmail
+		dataType: string
+		lineageTag: 4032d785-6e02-496b-ae03-abb40f807860
+		summarizeBy: none
+		sourceColumn: DemandOwnerEmail
+
+	column DemandOwnerName
+		dataType: string
+		lineageTag: 0c238307-5764-4fe8-a3ad-d2deaa82551b
+		summarizeBy: none
+		sourceColumn: DemandOwnerName
+
+	column DemandAreaPath
+		dataType: string
+		lineageTag: 11cc36f5-6d82-4ed1-b162-ee0594972aa8
+		summarizeBy: none
+		sourceColumn: DemandAreaPath
+
+	column DemandTags
+		dataType: string
+		lineageTag: fb230258-3dd0-4d25-bbdb-5f8589bb4e37
+		summarizeBy: none
+		sourceColumn: DemandTags
+
+	column DemandLink
+		dataType: string
+		lineageTag: 9d4eb4a2-42c9-4b5f-be9e-924456d81199
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: DemandLink
+
+	partition 'Release Demand Details' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    Dataflow = Workspace{[dataflowId="1d72647c-62cb-46ba-91f9-0eb5c71bb512"]}[Data],
+				    DemandDetails = Dataflow{[entity="Release Demand Details"]}[Data]
+				in
+				    DemandDetails
+

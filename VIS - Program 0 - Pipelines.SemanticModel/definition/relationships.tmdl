@@ -43,16 +43,6 @@ relationship f16d5c7b-e3b2-45c6-bb58-da8b446daa6c
 	fromColumn: 'Deployment Snapshot'.deploymentDate
 	toColumn: LocalDateTable_446ead61-7893-4bd8-aa81-07d74c6f7755.Date
 
-relationship bcf8e17c-fccf-4479-8dbb-516b1a8ae992
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Pipeline Run History'.'Date accessed'
-	toColumn: LocalDateTable_c253d84f-db59-417a-a2e0-399b95594a45.Date
-
-relationship 9ce94ccc-f654-4728-a770-0dd8e531533d
-	joinOnDateBehavior: datePartOnly
-	fromColumn: 'Pipeline Run History'.'Date created'
-	toColumn: LocalDateTable_aa1ee7f0-5be4-49a5-acfb-94799137ffd5.Date
-
 relationship a2cb84aa-fdee-4b28-9f7f-60c4bf8d88ad
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'Pipeline Run History'.collectedAt
@@ -95,4 +85,9 @@ relationship 87ae0c18-1c2f-494d-99f8-59d38c4b960f
 relationship AutoDetected_89a5b950-6146-4785-b343-600f0f071936
 	fromColumn: 'Deployment Snapshot'.pipelineName
 	toColumn: 'Pipeline Outcome Summary'.PipelineName
+
+relationship 4fc2de05-53d1-45cc-9eda-95e665f0785e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Deployment Snapshot'.snapshotDate
+	toColumn: LocalDateTable_553f86cd-d19d-4001-9cdb-6bc4c724dd32.Date
 

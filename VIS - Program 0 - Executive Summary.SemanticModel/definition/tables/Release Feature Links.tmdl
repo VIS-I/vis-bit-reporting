@@ -1,0 +1,32 @@
+table 'Release Feature Links'
+	lineageTag: 3cbbb01b-a5fe-4dec-856a-716b00536431
+
+	column ReleaseId
+		dataType: int64
+		formatString: 0
+		lineageTag: e6ae9a03-9528-4a77-a11f-c154765ceb48
+		summarizeBy: none
+		sourceColumn: ReleaseId
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeatureId
+		dataType: int64
+		formatString: 0
+		lineageTag: b5674e9a-cfa0-483a-8811-f989312c4bb0
+		summarizeBy: count
+		sourceColumn: FeatureId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Release Feature Links' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"1d7f83bd-9b20-42de-9fc3-0f113e2024b2" = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    #"1d72647c-62cb-46ba-91f9-0eb5c71bb512" = #"1d7f83bd-9b20-42de-9fc3-0f113e2024b2"{[dataflowId="1d72647c-62cb-46ba-91f9-0eb5c71bb512"]}[Data],
+				    #"Release Feature Links1" = #"1d72647c-62cb-46ba-91f9-0eb5c71bb512"{[entity="Release Feature Links"]}[Data]
+				in
+				    #"Release Feature Links1"
+

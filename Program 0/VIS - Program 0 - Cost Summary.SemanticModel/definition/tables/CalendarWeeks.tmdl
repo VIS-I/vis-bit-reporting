@@ -1,0 +1,35 @@
+table CalendarWeeks
+	lineageTag: da7c2676-9244-45c7-8821-ba5d67ab4375
+
+	measure ComparisonPeriod =
+			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
+			VAR PreviousStart = WeekStart - 7
+			RETURN FORMAT(YEAR(WeekStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(WeekStart, 21), "00")
+				& " vs " & FORMAT(YEAR(PreviousStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(PreviousStart, 21), "00")
+		lineageTag: 2b0554e1-c388-433b-a7c8-33ff34ca4cac
+
+	column WeekStart
+		dataType: dateTime
+		formatString: dd MMM yyyy
+		lineageTag: 2e634a5c-d4ef-4f7c-8821-6049f89ed4b6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [WeekStart]
+
+	column CalendarWeek
+		dataType: string
+		lineageTag: f3f67f47-8f25-413e-834e-072655b1f361
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [CalendarWeek]
+		sortByColumn: WeekStart
+
+	partition CalendarWeeks = calculated
+		mode: import
+		source =
+				VAR ChargeDates = CALENDAR(INT(MIN(Costs[ChargePeriodStart])), INT(MAX(Costs[ChargePeriodStart])))
+				VAR Weeks = DISTINCT(SELECTCOLUMNS(ChargeDates, "WeekStart", [Date] - WEEKDAY([Date], 2) + 1))
+				RETURN ADDCOLUMNS(Weeks, "CalendarWeek",
+					FORMAT(YEAR([WeekStart] + 3), "0000") & "-W" & FORMAT(WEEKNUM([WeekStart], 21), "00")
+					& " | " & FORMAT([WeekStart], "dd MMM") & " - " & FORMAT([WeekStart] + 6, "dd MMM"))
+

@@ -55,6 +55,83 @@ table Features
 		formatString: #,0
 		lineageTag: f9d11c6d-1219-4cf9-9baa-d694476b9a21
 
+	measure 'Feature Icon' =
+			IF (
+			    [Executive Release Feature Count] > 0,
+			    LOOKUPVALUE (
+			        'Work Item Type Icons'[WorkItemTypeIconUrl],
+			        'Work Item Type Icons'[WorkItemType], "Feature"
+			    )
+			)
+		lineageTag: 6daac4bd-9d8d-4a4a-a6d8-0e9412151e48
+		dataCategory: ImageUrl
+
+	measure 'Release Delivery Work Item Icon' =
+			IF (
+			    [Executive Release User Story Count] > 0,
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( 'Release Feature User Stories'[User Story] ), [Story Icon],
+			        ISINSCOPE ( Features[Title] ), [Feature Icon]
+			    )
+			)
+		displayFolder: Release Delivery
+		lineageTag: 6c18a600-40a1-4789-be6a-258d79853184
+		dataCategory: ImageUrl
+
+	measure 'Release Delivery Work Item Link' =
+			IF (
+			    [Executive Release User Story Count] > 0,
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( 'Release Feature User Stories'[User Story] ), SELECTEDVALUE ( 'Release Feature User Stories'[Work Item Link] ),
+			        ISINSCOPE ( Features[Title] ), SELECTEDVALUE ( Features[Work Item Link] )
+			    )
+			)
+		displayFolder: Release Delivery
+		lineageTag: 4e56ae50-3fe5-49b0-9b67-2d177a9ad496
+		dataCategory: WebUrl
+
+	measure 'Release Delivery Work Item State' =
+			IF (
+			    [Executive Release User Story Count] > 0,
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( 'Release Feature User Stories'[User Story] ), SELECTEDVALUE ( 'Release Feature User Stories'[State] ),
+			        ISINSCOPE ( Features[Title] ), SELECTEDVALUE ( Features[State] )
+			    )
+			)
+		displayFolder: Release Delivery
+		lineageTag: 363ab8d3-7769-42ac-baf6-636271eb960e
+
+	measure 'Release Delivery Work Item Type' =
+			IF (
+			    [Executive Release User Story Count] > 0,
+			    SWITCH (
+			        TRUE (),
+			        ISINSCOPE ( 'Release Feature User Stories'[User Story] ), "User Story",
+			        ISINSCOPE ( Features[Title] ), "Feature"
+			    )
+			)
+		displayFolder: Release Delivery
+		lineageTag: 81a60f2a-5b26-40a4-b76c-162239ffac25
+
+	measure 'Release Delivery Completion Bar' =
+			VAR Completion = [Story Completion %]
+			VAR BarWidth = ROUND ( MAX ( 0, MIN ( 1, Completion ) ) * 100, 0 )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Completion ),
+			        "data:image/svg+xml;utf8," &
+			        "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='22' viewBox='0 0 100 22'>" &
+			        "<rect y='5' width='100' height='12' rx='3' fill='%23E5E7E9'/>" &
+			        "<rect y='5' width='" & FORMAT ( BarWidth, "0", "en-US" ) & "' height='12' rx='3' fill='%23218A79'/>" &
+			        "</svg>"
+			    )
+		displayFolder: Release Delivery
+		lineageTag: 354bff54-0f57-439f-9425-8d1e271b0085
+		dataCategory: ImageUrl
+
 	column WorkItemId
 		dataType: int64
 		formatString: 0
@@ -457,6 +534,21 @@ table Features
 		sourceColumn: Days Overdue
 
 		annotation SummarizationSetBy = Automatic
+
+	column Link
+		dataType: string
+		lineageTag: 2ad5c3d1-5ce5-4907-bd2d-ec4b68c72b98
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Work Item Link' = SUBSTITUTE ( Features[Link], "/_queries/edit/", "/_workitems/edit/" )
+		dataType: string
+		lineageTag: 917e3a79-ebc4-44fd-bdac-3c2fb476d075
+		dataCategory: WebUrl
+		summarizeBy: none
 
 	partition Features = m
 		mode: import

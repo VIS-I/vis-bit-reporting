@@ -17,7 +17,7 @@ table 'Executive Costs'
 			    IF (
 			        CurrencyCount = 1,
 			        CALCULATE (
-			            SUM ( 'Executive Costs'[EffectiveCost] ),
+			            SUM ( 'Executive Costs'[BilledCost] ),
 			            FILTER (
 			                ALL ( 'Executive Costs'[ChargePeriodStart] ),
 			                'Executive Costs'[ChargePeriodStart] >= LatestCompletedMonthStart &&
@@ -82,7 +82,7 @@ table 'Executive Costs'
 			VAR LatestCost = [Executive Effective Cost (Latest Completed Month)]
 			VAR PreviousCost =
 			    CALCULATE (
-			        SUM ( 'Executive Costs'[EffectiveCost] ),
+			        SUM ( 'Executive Costs'[BilledCost] ),
 			        FILTER (
 			            ALL ( 'Executive Costs'[ChargePeriodStart] ),
 			            'Executive Costs'[ChargePeriodStart] >= PreviousCompletedMonthStart &&
@@ -114,7 +114,7 @@ table 'Executive Costs'
 			    IF (
 			        CurrencyCount = 1,
 			        CALCULATE (
-			            SUM ( 'Executive Costs'[EffectiveCost] ),
+			            SUM ( 'Executive Costs'[BilledCost] ),
 			            FILTER (
 			                ALL ( 'Executive Costs'[ChargePeriodStart] ),
 			                'Executive Costs'[ChargePeriodStart] >= LatestCompletedMonthStart &&
@@ -142,7 +142,7 @@ table 'Executive Costs'
 			VAR LatestAIInvestment = [Executive AI Investments (Latest Completed Month)]
 			VAR PreviousAIInvestment =
 			    CALCULATE (
-			        SUM ( 'Executive Costs'[EffectiveCost] ),
+			        SUM ( 'Executive Costs'[BilledCost] ),
 			        FILTER (
 			            ALL ( 'Executive Costs'[ChargePeriodStart] ),
 			            'Executive Costs'[ChargePeriodStart] >= PreviousCompletedMonthStart &&
@@ -253,22 +253,6 @@ table 'Executive Costs'
 
 		annotation SummarizationSetBy = Automatic
 
-	column ResourceName
-		dataType: string
-		lineageTag: 25029701-07f1-4692-b986-7d12b53f7e88
-		summarizeBy: none
-		sourceColumn: ResourceName
-
-		annotation SummarizationSetBy = Automatic
-
-	column ResourceId
-		dataType: string
-		lineageTag: f40aa8cf-5a51-47fa-bb2e-264ac1e58b3b
-		summarizeBy: none
-		sourceColumn: ResourceId
-
-		annotation SummarizationSetBy = Automatic
-
 	column x_SkuTier
 		dataType: string
 		lineageTag: 89b7c245-4f06-44e5-bd66-e96692e41781
@@ -333,6 +317,16 @@ table 'Executive Costs'
 
 		annotation SummarizationSetBy = Automatic
 
+	column BilledCost
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: d846ae6e-7a63-4a1e-9c40-1848d73ab839
+		summarizeBy: sum
+		sourceColumn: BilledCost
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Executive Costs' = m
 		mode: import
 		source =
@@ -369,13 +363,13 @@ table 'Executive Costs'
 					    RecentCostFiles = Table.SelectRows ( CostFilesWithMonth, each [FileMonth] = null or [FileMonth] >= FirstIncludedMonth ),
 					    RawCosts =
 					        if Table.IsEmpty ( RecentCostFiles ) then
-					            #table ( { "ChargePeriodStart", "EffectiveCost", "BillingCurrency", "SubAccountName", "ServiceCategory", "ServiceName", "ResourceName", "ResourceId", "x_SkuTier", "x_SkuMeterCategory", "x_SkuMeterSubcategory" }, {} )
+					            #table ( { "ChargePeriodStart", "EffectiveCost", "BilledCost", "BillingCurrency", "SubAccountName", "ServiceCategory", "ServiceName", "x_SkuTier", "x_SkuMeterCategory", "x_SkuMeterSubcategory" }, {} )
 					        else
 					            Table.Combine ( List.Transform ( RecentCostFiles[Content], each Parquet.Document ( _ ) ) ),
 					    SelectedColumns =
 					        Table.SelectColumns (
 					            RawCosts,
-					            { "ChargePeriodStart", "EffectiveCost", "BillingCurrency", "SubAccountName", "ServiceCategory", "ServiceName", "ResourceName", "ResourceId", "x_SkuTier", "x_SkuMeterCategory", "x_SkuMeterSubcategory" },
+					            { "ChargePeriodStart", "EffectiveCost", "BilledCost", "BillingCurrency", "SubAccountName", "ServiceCategory", "ServiceName", "x_SkuTier", "x_SkuMeterCategory", "x_SkuMeterSubcategory" },
 					            MissingField.UseNull
 					        ),
 					    TypedColumns =
@@ -384,12 +378,11 @@ table 'Executive Costs'
 					            {
 					                { "ChargePeriodStart", type datetime },
 					                { "EffectiveCost", type number },
+					                { "BilledCost", type number },
 					                { "BillingCurrency", type text },
 					                { "SubAccountName", type text },
 					                { "ServiceCategory", type text },
 					                { "ServiceName", type text },
-					                { "ResourceName", type text },
-					                { "ResourceId", type text },
 					                { "x_SkuTier", type text },
 					                { "x_SkuMeterCategory", type text },
 					                { "x_SkuMeterSubcategory", type text }

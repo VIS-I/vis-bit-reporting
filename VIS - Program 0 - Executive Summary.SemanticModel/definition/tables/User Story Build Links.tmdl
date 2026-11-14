@@ -1,0 +1,64 @@
+/// Explicit User Story Integrated in build artifact relations collected independently of build history and tags, hosted in the DevOps dataflow. runKey is organization URL plus build ID.
+table 'User Story Build Links'
+	lineageTag: a6fddcc2-15e6-411b-9ffd-cfaddac4134a
+
+	/// Stories with an Integrated in Build relation. This relation is the authoritative proof of PROD deployment for Release Delivery reporting.
+	measure 'Release Stories With Integrated Build Links' = DISTINCTCOUNT ( 'User Story Build Links'[userStoryId] )
+		formatString: #,0
+		lineageTag: 62c2ba91-ce25-45f9-86f8-617ff8f8f9e2
+
+	column userStoryId
+		dataType: int64
+		lineageTag: 42484a7b-cbd0-4b15-a79c-c7499c64ab8a
+		summarizeBy: none
+		sourceColumn: userStoryId
+
+	column buildProjectId
+		dataType: string
+		lineageTag: 16eee624-c123-4115-b40b-03cbb91c62f8
+		summarizeBy: none
+		sourceColumn: buildProjectId
+
+	column runId
+		dataType: int64
+		lineageTag: 64ae0c24-da6e-4906-a7df-42b84a912c2d
+		summarizeBy: none
+		sourceColumn: runId
+
+	column linkType
+		dataType: string
+		lineageTag: b806fcd1-4123-4750-a944-ad0a9e42d3f7
+		summarizeBy: none
+		sourceColumn: linkType
+
+	column artifactUri
+		dataType: string
+		lineageTag: 5d1f1266-5f7e-4a07-a129-e6d0f7790864
+		summarizeBy: none
+		sourceColumn: artifactUri
+
+	column runKey
+		dataType: string
+		lineageTag: a9adefb8-5c2b-4c0c-8220-7ff41c533419
+		summarizeBy: none
+		sourceColumn: runKey
+
+	/// Browser URL from an exact runKey match in Pipeline Runs History. Null when execution metadata is unavailable; the work-item relation is retained.
+	column buildUrl
+		dataType: string
+		lineageTag: d69c77fd-7223-4f96-bf1c-890bee9b36dd
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: buildUrl
+
+	partition 'User Story Build Links' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    Dataflow = Workspace{[dataflowId="b4231eab-5517-456d-8f37-6d807330f9c9"]}[Data],
+				    Links = Dataflow{[entity="User Story Build Links"]}[Data]
+				in
+				    Links
+

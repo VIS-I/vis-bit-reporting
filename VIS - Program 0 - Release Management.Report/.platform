@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "VIS - Program 0 - Release Management"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9951c409-5a2f-9766-4fc2-15c2d2c1fbd4"
+  }
+}

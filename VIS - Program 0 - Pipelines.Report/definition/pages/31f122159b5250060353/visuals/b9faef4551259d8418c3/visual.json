@@ -166,5 +166,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "e18979c936ace5f6d1e6",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Deployment Snapshot"
+              }
+            },
+            "Property": "deploymentDate"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
   }
 }

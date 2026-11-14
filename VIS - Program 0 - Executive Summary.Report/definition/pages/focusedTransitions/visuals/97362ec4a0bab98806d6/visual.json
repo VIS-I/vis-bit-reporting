@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "97362ec4a0bab98806d6",
   "position": {
-    "x": 39.878419452887542,
-    "y": 426.99088145896661,
-    "z": 7001,
+    "x": 660.42553191489367,
+    "y": 135.19756838905775,
+    "z": 7000,
     "height": 259.69604863221883,
     "width": 579.69604863221889,
-    "tabOrder": 7001
+    "tabOrder": 7000
   },
   "visual": {
     "visualType": "sankey02300D1BE6F5427989F3DE31CCA9E0F32020",
@@ -111,7 +111,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'TESTING'"
+                  "Value": "'COMPLETION'"
                 }
               }
             },
@@ -172,7 +172,7 @@
                     [
                       {
                         "Literal": {
-                          "Value": "'Ready for Testing'"
+                          "Value": "'Closed'"
                         }
                       }
                     ]
@@ -182,34 +182,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "b5daa4b9d6cae030e7b0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Work Item State Transitions"
-              }
-            },
-            "Property": "Delivery Flow Source"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "7c656cfd94b05a0c9ec3",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Work Item State Transitions"
-              }
-            },
-            "Property": "Executive Delivery State Changes (Selected Month)"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

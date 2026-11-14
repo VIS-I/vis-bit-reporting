@@ -285,7 +285,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "COST AND AI INVESTMENTS | Effective Cost is amortized cost for the selected reporting month. Service Tier uses FOCUS SKU tier, then meter category, then service category when a tier is unavailable. AI Investments classify Azure AI, OpenAI, Cognitive Services, Machine Learning, AI Search, Content Safety, and Bot Service using service and meter metadata. Effective Cost and AI Investments include month-over-month movement only; no cost red-amber-green status is shown until an approved budget or forecast exists.",
+                    "value": "COST AND AI INVESTMENTS | Actual Cost uses FOCUS BilledCost for the selected reporting month and subscription, matching Azure Cost Management Actual Cost for the same scope and currency. Service Tier uses FOCUS SKU tier, then meter category, then service category when a tier is unavailable. AI Investments classify Azure AI, OpenAI, Cognitive Services, Machine Learning, AI Search, Content Safety, and Bot Service using service and meter metadata. Actual Cost and AI Investments include month-over-month movement only; no cost red-amber-green status is shown until an approved budget or forecast exists.",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "10pt",

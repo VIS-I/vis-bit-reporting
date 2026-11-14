@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "e8f56624ad37414e701a",
   "position": {
-    "x": 15,
-    "y": 195,
+    "x": 14.589665653495441,
+    "y": 194.52887537993922,
     "z": 7000,
-    "height": 250,
-    "width": 1249,
+    "height": 332.64437689969606,
+    "width": 1249.8480243161096,
     "tabOrder": 7000
   },
   "visual": {
@@ -176,6 +176,81 @@
             }
           ]
         }
+      },
+      {
+        "name": "3305fc1fddb61723be79",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "8e7b9f31b7adfb067258",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "StateCategory"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "3ab8564a7c402acd7e16",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "ActivatedDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "83c8f82e46b857177584",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Features"
+                  }
+                },
+                "Property": "Planned End Date"
+              }
+            },
+            "Function": 3
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cab6ececec422fc003d3",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Completion %"
+          }
+        },
+        "type": "Advanced"
       }
     ]
   }

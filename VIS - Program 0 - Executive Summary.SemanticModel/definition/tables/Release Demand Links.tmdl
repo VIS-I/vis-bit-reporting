@@ -1,0 +1,32 @@
+table 'Release Demand Links'
+	lineageTag: e1028a75-8ee9-467c-b6db-844077e0cea7
+
+	column ReleaseId
+		dataType: int64
+		formatString: 0
+		lineageTag: ccebedfd-ce76-4d0a-86bf-6a882d0a77e7
+		summarizeBy: none
+		sourceColumn: ReleaseId
+
+		annotation SummarizationSetBy = Automatic
+
+	column DemandId
+		dataType: int64
+		formatString: 0
+		lineageTag: 72d1ba9a-1915-4367-8667-b54176fc541d
+		summarizeBy: count
+		sourceColumn: DemandId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Release Demand Links' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    #"1d7f83bd-9b20-42de-9fc3-0f113e2024b2" = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    #"1d72647c-62cb-46ba-91f9-0eb5c71bb512" = #"1d7f83bd-9b20-42de-9fc3-0f113e2024b2"{[dataflowId="1d72647c-62cb-46ba-91f9-0eb5c71bb512"]}[Data],
+				    #"Release Demand Links1" = #"1d72647c-62cb-46ba-91f9-0eb5c71bb512"{[entity="Release Demand Links"]}[Data]
+				in
+				    #"Release Demand Links1"
+

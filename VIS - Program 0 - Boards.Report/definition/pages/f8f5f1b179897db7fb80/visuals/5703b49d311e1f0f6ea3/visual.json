@@ -13,7 +13,7 @@
     "visualType": "waterfallChart",
     "query": {
       "queryState": {
-        "Breakdown": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -27,89 +27,8 @@
                 }
               },
               "queryRef": "Done Work.Area",
-              "nativeQueryRef": "Area"
-            }
-          ]
-        },
-        "Category": {
-          "projections": [
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Done Work"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "ClosedDate"
-                        }
-                      },
-                      "Hierarchy": "Datumshierarchie"
-                    }
-                  },
-                  "Level": "Jahr"
-                }
-              },
-              "queryRef": "Done Work.ClosedDate.Variation.Datumshierarchie.Jahr",
-              "nativeQueryRef": "ClosedDate Jahr",
+              "nativeQueryRef": "Area",
               "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Done Work"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "ClosedDate"
-                        }
-                      },
-                      "Hierarchy": "Datumshierarchie"
-                    }
-                  },
-                  "Level": "Monat"
-                }
-              },
-              "queryRef": "Done Work.ClosedDate.Variation.Datumshierarchie.Monat",
-              "nativeQueryRef": "ClosedDate Monat",
-              "active": true
-            },
-            {
-              "field": {
-                "HierarchyLevel": {
-                  "Expression": {
-                    "Hierarchy": {
-                      "Expression": {
-                        "PropertyVariationSource": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "Done Work"
-                            }
-                          },
-                          "Name": "Variation",
-                          "Property": "ClosedDate"
-                        }
-                      },
-                      "Hierarchy": "Datumshierarchie"
-                    }
-                  },
-                  "Level": "Tag"
-                }
-              },
-              "queryRef": "Done Work.ClosedDate.Variation.Datumshierarchie.Tag",
-              "nativeQueryRef": "ClosedDate Tag",
-              "active": false
             }
           ]
         },
@@ -132,6 +51,24 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Done Work"
+                  }
+                },
+                "Property": "Completed Actual Effort Dev"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "visualContainerObjects": {
@@ -154,7 +91,21 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "dc8d9c1daad683322ad5",
+        "name": "b0c716f78a94f097b23f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Done Work"
+              }
+            },
+            "Property": "Completed Actual Effort Dev"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "5abdba67b8aca111d9f6",
         "field": {
           "Column": {
             "Expression": {
@@ -165,8 +116,7 @@
             "Property": "Area"
           }
         },
-        "type": "TopN",
-        "howCreated": "User"
+        "type": "Categorical"
       }
     ]
   }

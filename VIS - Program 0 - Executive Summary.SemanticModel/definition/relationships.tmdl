@@ -225,18 +225,6 @@ relationship AutoDetected_8e58a57a-7f96-4255-9ee4-cc341c609250
 	fromColumn: 'Deployment Snapshot'.pipelineName
 	toColumn: 'Pipeline Outcome Summary'.PipelineName
 
-relationship AutoDetected_67d223ff-9d82-44df-8d61-300b93e92a9f
-	fromColumn: 'Pipeline Duration Trend'.PipelineName
-	toColumn: 'Pipeline Outcome Summary'.PipelineName
-
-relationship AutoDetected_8662c680-974f-4bee-8b64-d222e77d99e9
-	fromColumn: 'Pipeline Task Failures'.PipelineName
-	toColumn: 'Pipeline Outcome Summary'.PipelineName
-
-relationship AutoDetected_c3ea4a4a-f031-4b17-9c46-eb097902d7fa
-	fromColumn: 'Pipeline Jobs Failures'.PipelineName
-	toColumn: 'Pipeline Outcome Summary'.PipelineName
-
 relationship AutoDetected_e0d5995b-16b8-4c46-9dab-fb9fbff728c0
 	crossFilteringBehavior: bothDirections
 	fromCardinality: one
@@ -286,4 +274,90 @@ relationship c51fa245-d90d-4f8c-be15-5ad4b1ff0621
 	joinOnDateBehavior: datePartOnly
 	fromColumn: 'Requirement Churn'.'Snapshot Date'
 	toColumn: LocalDateTable_333c4484-faaa-4358-8a16-e327274438bc.Date
+
+relationship ca36ea0e-217b-4ca9-8835-07823d8ebad2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Work Item State Transitions'.'Transition Date'
+	toColumn: LocalDateTable_6ca85bd2-1aed-4ea0-a0ec-a99a19d971d7.Date
+
+relationship 96d90496-8af8-4872-a0a0-84fa6bdc3131
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.CompletedDate
+	toColumn: LocalDateTable_edcd7dfe-223c-403c-8970-f0e554405b86.Date
+
+relationship 8cc07ca4-2f29-4613-8997-20627f8c0430
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.ChangedDate
+	toColumn: LocalDateTable_ee82960d-f1cf-41e3-900e-abc946e33c6a.Date
+
+relationship 7c4e0bd3-d93b-4dd8-bb10-b636d6ed12ea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.CreatedDate
+	toColumn: LocalDateTable_7789c6ad-0550-40ac-bc4d-eacff6878398.Date
+
+relationship 0ce9e249-8b3a-4fc0-b061-b18ae2405405
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.ActivatedDate
+	toColumn: LocalDateTable_a17e0ab8-2a5b-49a2-9986-084ea5e5a36f.Date
+
+relationship 970c43dd-396f-48db-9637-6bfe4293ef9e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.ClosedDate
+	toColumn: LocalDateTable_15741faa-5071-4d84-b4a4-181597c07b65.Date
+
+relationship 4949a6e7-d426-497c-9833-6e18999d3697
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.DueDate
+	toColumn: LocalDateTable_5a8157fe-5ace-42d7-85ce-b71f4731bea2.Date
+
+relationship 2c0b1d68-58c3-4962-9a05-0a0b034ebe7e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.FinishDate
+	toColumn: LocalDateTable_4ce481e5-1e13-49e2-96e4-e02b6a1ea3bc.Date
+
+relationship 4f546943-7cf7-4821-86a4-7c0581eccd41
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.ApprovalDate
+	toColumn: LocalDateTable_16a57075-5449-4990-93f9-3aec548f1d8e.Date
+
+relationship 68370c32-8e4f-44f0-a803-fd8efd92ee73
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.DeploymentStartDate
+	toColumn: LocalDateTable_066f7619-05c0-4aa3-a4f5-e515d9f525b1.Date
+
+relationship f7ab1665-1b70-4a4e-95ed-51e5f23d4c58
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.DeploymentTargetDate
+	toColumn: LocalDateTable_7ace4c66-c02a-4a4c-aae8-d18a5ee2aa2d.Date
+
+relationship f2a65eff-61d6-4ca1-ad90-e9c94ffd487f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.PlannedEndDate
+	toColumn: LocalDateTable_7fab979e-0e24-40d5-9c96-3a48e48eae1a.Date
+
+relationship da5cb772-cb61-4890-abb0-fa7f8aedfb04
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Releases.TargetDate
+	toColumn: LocalDateTable_c75ace1d-9743-42ae-8ed9-fa6482c34f50.Date
+
+relationship AutoDetected_efd6179a-3778-42ec-8d74-d8093638171f
+	fromColumn: 'Release Feature Links'.ReleaseId
+	toColumn: Releases.ReleaseId
+
+relationship ReleaseDemandDetailsToReleases
+	fromColumn: 'Release Demand Details'.ReleaseId
+	toColumn: Releases.ReleaseId
+
+relationship ReleaseFeatureLinksToFeatures
+	crossFilteringBehavior: bothDirections
+	fromColumn: 'Release Feature Links'.FeatureId
+	toColumn: Features.WorkItemId
+
+relationship ReleaseFeatureStoriesToFeatures
+	fromColumn: 'Release Feature User Stories'.'Feature Work Item Id'
+	toColumn: Features.WorkItemId
+
+relationship UserStoryBuildLinksToReleaseStories
+	fromColumn: 'User Story Build Links'.userStoryId
+	toColumn: 'Release Feature User Stories'.'User Story Id'
 

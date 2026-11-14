@@ -1,0 +1,351 @@
+/// Required Service.* pipelines per User Story and linked PR (latest PR manifest). One row per story + PR + required pipeline.
+table 'User Story Pipeline Requirements'
+	lineageTag: fc24b284-34b3-4578-bfa2-7f294f11778b
+
+	/// Status of DEV for the requirements in scope: Deployed, Partial, Unverified, Not included, Not deployed, N/A or None.
+	measure 'DEV Status' =
+			VAR Required = SUMMARIZE(FILTER('User Story Pipeline Requirements', NOT ISBLANK('User Story Pipeline Requirements'[buildDefinitionId])), 'User Story Pipeline Requirements'[requirementKey])
+			VAR PerRequirement = ADDCOLUMNS(Required, "@n", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "DEV"), "@ok", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "DEV", 'User Story Deployment Status'[inclusion] = "Included", 'User Story Deployment Status'[outcome] = "SUCCEEDED"), "@no", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "DEV", 'User Story Deployment Status'[inclusion] = "NotIncluded"))
+			VAR Classified = ADDCOLUMNS(PerRequirement, "@c", SWITCH(TRUE(), [@n] = 0, "Missing", [@ok] = [@n], "Covered", [@ok] > 0, "Partial", [@no] = [@n], "NotIncluded", "Unknown"))
+			VAR Total = COUNTROWS(Classified)
+			VAR Covered = COUNTROWS(FILTER(Classified, [@c] = "Covered"))
+			VAR Partial = COUNTROWS(FILTER(Classified, [@c] = "Partial"))
+			VAR Unverified = COUNTROWS(FILTER(Classified, [@c] = "Unknown"))
+			VAR NotIncluded = COUNTROWS(FILTER(Classified, [@c] = "NotIncluded"))
+			VAR AnyRequirement = COUNTROWS('User Story Pipeline Requirements') > 0
+			VAR AnyUnresolved = COUNTROWS(FILTER('User Story Pipeline Requirements', 'User Story Pipeline Requirements'[resolutionStatus] <> "Resolved")) > 0
+			RETURN SWITCH(TRUE(), NOT AnyRequirement, "None", Total = 0, IF(AnyUnresolved, "Unverified", "N/A"), Covered = Total, "Deployed", Covered + Partial > 0, "Partial", Unverified > 0, "Unverified", NotIncluded > 0, "Not included", "Not deployed")
+		isHidden
+		lineageTag: d7555242-fca2-40d8-9c3f-160cd3fb5cd8
+
+	measure DEV =
+			VAR EnvStatus = [DEV Status]
+			VAR Versions = CONCATENATEX(CALCULATETABLE(VALUES('User Story Deployment Status'[deployedVersion]), 'User Story Deployment Status'[environment] = "DEV"), 'User Story Deployment Status'[deployedVersion], " | ", 'User Story Deployment Status'[deployedVersion], ASC)
+			VAR Detail = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && LEN(Versions) > 0, " " & Versions, "")
+			VAR Needed = [DEV Needed]
+			VAR Next = IF(LEN(Needed) > 0, " " & UNICHAR(8594) & " " & Needed, "")
+			RETURN SWITCH(EnvStatus, "None", IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), BLANK(), "No requirements recorded"), "N/A", "N/A", "Deployed", UNICHAR(10004) & Detail, "Partial", UNICHAR(9680) & Detail & Next, "Unverified", "?" & Detail, "Not included", UNICHAR(10006) & Detail & Next, UNICHAR(9675) & Next)
+		lineageTag: 2cbac919-be50-41f7-bbcd-7ae40bfc4bb6
+
+	/// Status color for DEV cells: green Deployed, amber Partial, grey Unverified, red Not included, orange Not deployed.
+	measure 'DEV Color' = SWITCH([DEV Status], "Deployed", "#BFE3C6", "Partial", "#FFE699", "Unverified", "#D5DAE1", "Not included", "#F4A9A8", "Not deployed", "#F8CBA2", "#FFFFFF")
+		isHidden
+		lineageTag: 32aeb190-65ec-4606-b228-712e546a3eb9
+
+	/// Status of TEST for the requirements in scope: Deployed, Partial, Unverified, Not included, Not deployed, N/A or None.
+	measure 'TEST Status' =
+			VAR Required = SUMMARIZE(FILTER('User Story Pipeline Requirements', NOT ISBLANK('User Story Pipeline Requirements'[buildDefinitionId])), 'User Story Pipeline Requirements'[requirementKey])
+			VAR PerRequirement = ADDCOLUMNS(Required, "@n", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "TEST"), "@ok", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "TEST", 'User Story Deployment Status'[inclusion] = "Included", 'User Story Deployment Status'[outcome] = "SUCCEEDED"), "@no", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "TEST", 'User Story Deployment Status'[inclusion] = "NotIncluded"))
+			VAR Classified = ADDCOLUMNS(PerRequirement, "@c", SWITCH(TRUE(), [@n] = 0, "Missing", [@ok] = [@n], "Covered", [@ok] > 0, "Partial", [@no] = [@n], "NotIncluded", "Unknown"))
+			VAR Total = COUNTROWS(Classified)
+			VAR Covered = COUNTROWS(FILTER(Classified, [@c] = "Covered"))
+			VAR Partial = COUNTROWS(FILTER(Classified, [@c] = "Partial"))
+			VAR Unverified = COUNTROWS(FILTER(Classified, [@c] = "Unknown"))
+			VAR NotIncluded = COUNTROWS(FILTER(Classified, [@c] = "NotIncluded"))
+			VAR AnyRequirement = COUNTROWS('User Story Pipeline Requirements') > 0
+			VAR AnyUnresolved = COUNTROWS(FILTER('User Story Pipeline Requirements', 'User Story Pipeline Requirements'[resolutionStatus] <> "Resolved")) > 0
+			RETURN SWITCH(TRUE(), NOT AnyRequirement, "None", Total = 0, IF(AnyUnresolved, "Unverified", "N/A"), Covered = Total, "Deployed", Covered + Partial > 0, "Partial", Unverified > 0, "Unverified", NotIncluded > 0, "Not included", "Not deployed")
+		isHidden
+		lineageTag: aa26ff66-c62a-4e56-be01-85f02142d914
+
+	measure TEST =
+			VAR EnvStatus = [TEST Status]
+			VAR Versions = CONCATENATEX(CALCULATETABLE(VALUES('User Story Deployment Status'[deployedVersion]), 'User Story Deployment Status'[environment] = "TEST"), 'User Story Deployment Status'[deployedVersion], " | ", 'User Story Deployment Status'[deployedVersion], ASC)
+			VAR Detail = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && LEN(Versions) > 0, " " & Versions, "")
+			VAR Needed = [TEST Needed]
+			VAR Next = IF(LEN(Needed) > 0, " " & UNICHAR(8594) & " " & Needed, "")
+			RETURN SWITCH(EnvStatus, "None", IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), BLANK(), "No requirements recorded"), "N/A", "N/A", "Deployed", UNICHAR(10004) & Detail, "Partial", UNICHAR(9680) & Detail & Next, "Unverified", "?" & Detail, "Not included", UNICHAR(10006) & Detail & Next, UNICHAR(9675) & Next)
+		lineageTag: 524c5734-8178-41ce-abc6-1575c6b3c6c8
+
+	/// Status color for TEST cells: green Deployed, amber Partial, grey Unverified, red Not included, orange Not deployed.
+	measure 'TEST Color' = SWITCH([TEST Status], "Deployed", "#BFE3C6", "Partial", "#FFE699", "Unverified", "#D5DAE1", "Not included", "#F4A9A8", "Not deployed", "#F8CBA2", "#FFFFFF")
+		isHidden
+		lineageTag: 77ab82c7-ba31-4a4e-93b7-f9bbf43396e1
+
+	/// Status of STAGE for the requirements in scope: Deployed, Partial, Unverified, Not included, Not deployed, N/A or None.
+	measure 'STAGE Status' =
+			VAR Required = SUMMARIZE(FILTER('User Story Pipeline Requirements', NOT ISBLANK('User Story Pipeline Requirements'[buildDefinitionId])), 'User Story Pipeline Requirements'[requirementKey])
+			VAR PerRequirement = ADDCOLUMNS(Required, "@n", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "STAGE"), "@ok", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "STAGE", 'User Story Deployment Status'[inclusion] = "Included", 'User Story Deployment Status'[outcome] = "SUCCEEDED"), "@no", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "STAGE", 'User Story Deployment Status'[inclusion] = "NotIncluded"))
+			VAR Classified = ADDCOLUMNS(PerRequirement, "@c", SWITCH(TRUE(), [@n] = 0, "Missing", [@ok] = [@n], "Covered", [@ok] > 0, "Partial", [@no] = [@n], "NotIncluded", "Unknown"))
+			VAR Total = COUNTROWS(Classified)
+			VAR Covered = COUNTROWS(FILTER(Classified, [@c] = "Covered"))
+			VAR Partial = COUNTROWS(FILTER(Classified, [@c] = "Partial"))
+			VAR Unverified = COUNTROWS(FILTER(Classified, [@c] = "Unknown"))
+			VAR NotIncluded = COUNTROWS(FILTER(Classified, [@c] = "NotIncluded"))
+			VAR AnyRequirement = COUNTROWS('User Story Pipeline Requirements') > 0
+			VAR AnyUnresolved = COUNTROWS(FILTER('User Story Pipeline Requirements', 'User Story Pipeline Requirements'[resolutionStatus] <> "Resolved")) > 0
+			RETURN SWITCH(TRUE(), NOT AnyRequirement, "None", Total = 0, IF(AnyUnresolved, "Unverified", "N/A"), Covered = Total, "Deployed", Covered + Partial > 0, "Partial", Unverified > 0, "Unverified", NotIncluded > 0, "Not included", "Not deployed")
+		isHidden
+		lineageTag: 7fff5986-1b2a-4d53-98bc-e8660b2b5b14
+
+	measure STAGE =
+			VAR EnvStatus = [STAGE Status]
+			VAR Versions = CONCATENATEX(CALCULATETABLE(VALUES('User Story Deployment Status'[deployedVersion]), 'User Story Deployment Status'[environment] = "STAGE"), 'User Story Deployment Status'[deployedVersion], " | ", 'User Story Deployment Status'[deployedVersion], ASC)
+			VAR Detail = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && LEN(Versions) > 0, " " & Versions, "")
+			VAR Needed = [STAGE Needed]
+			VAR Next = IF(LEN(Needed) > 0, " " & UNICHAR(8594) & " " & Needed, "")
+			RETURN SWITCH(EnvStatus, "None", IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), BLANK(), "No requirements recorded"), "N/A", "N/A", "Deployed", UNICHAR(10004) & Detail, "Partial", UNICHAR(9680) & Detail & Next, "Unverified", "?" & Detail, "Not included", UNICHAR(10006) & Detail & Next, UNICHAR(9675) & Next)
+		lineageTag: 8c120b80-2132-45f5-aab4-4ee4073c39ba
+
+	/// Status color for STAGE cells: green Deployed, amber Partial, grey Unverified, red Not included, orange Not deployed.
+	measure 'STAGE Color' = SWITCH([STAGE Status], "Deployed", "#BFE3C6", "Partial", "#FFE699", "Unverified", "#D5DAE1", "Not included", "#F4A9A8", "Not deployed", "#F8CBA2", "#FFFFFF")
+		isHidden
+		lineageTag: 10de06eb-f17a-458f-a80e-a8db8403d614
+
+	/// Status of PROD for the requirements in scope: Deployed, Partial, Unverified, Not included, Not deployed, N/A or None.
+	measure 'PROD Status' =
+			VAR Required = SUMMARIZE(FILTER('User Story Pipeline Requirements', NOT ISBLANK('User Story Pipeline Requirements'[buildDefinitionId])), 'User Story Pipeline Requirements'[requirementKey])
+			VAR PerRequirement = ADDCOLUMNS(Required, "@n", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "PROD"), "@ok", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "PROD", 'User Story Deployment Status'[inclusion] = "Included", 'User Story Deployment Status'[outcome] = "SUCCEEDED"), "@no", CALCULATE(COUNTROWS('User Story Deployment Status'), 'User Story Deployment Status'[environment] = "PROD", 'User Story Deployment Status'[inclusion] = "NotIncluded"))
+			VAR Classified = ADDCOLUMNS(PerRequirement, "@c", SWITCH(TRUE(), [@n] = 0, "Missing", [@ok] = [@n], "Covered", [@ok] > 0, "Partial", [@no] = [@n], "NotIncluded", "Unknown"))
+			VAR Total = COUNTROWS(Classified)
+			VAR Covered = COUNTROWS(FILTER(Classified, [@c] = "Covered"))
+			VAR Partial = COUNTROWS(FILTER(Classified, [@c] = "Partial"))
+			VAR Unverified = COUNTROWS(FILTER(Classified, [@c] = "Unknown"))
+			VAR NotIncluded = COUNTROWS(FILTER(Classified, [@c] = "NotIncluded"))
+			VAR AnyRequirement = COUNTROWS('User Story Pipeline Requirements') > 0
+			VAR AnyUnresolved = COUNTROWS(FILTER('User Story Pipeline Requirements', 'User Story Pipeline Requirements'[resolutionStatus] <> "Resolved")) > 0
+			RETURN SWITCH(TRUE(), NOT AnyRequirement, "None", Total = 0, IF(AnyUnresolved, "Unverified", "N/A"), Covered = Total, "Deployed", Covered + Partial > 0, "Partial", Unverified > 0, "Unverified", NotIncluded > 0, "Not included", "Not deployed")
+		isHidden
+		lineageTag: 0a91fb84-e418-4568-8c80-2678ec475a7c
+
+	measure PROD =
+			VAR EnvStatus = [PROD Status]
+			VAR Versions = CONCATENATEX(CALCULATETABLE(VALUES('User Story Deployment Status'[deployedVersion]), 'User Story Deployment Status'[environment] = "PROD"), 'User Story Deployment Status'[deployedVersion], " | ", 'User Story Deployment Status'[deployedVersion], ASC)
+			VAR Detail = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && LEN(Versions) > 0, " " & Versions, "")
+			VAR Needed = [PROD Needed]
+			VAR Next = IF(LEN(Needed) > 0, " " & UNICHAR(8594) & " " & Needed, "")
+			RETURN SWITCH(EnvStatus, "None", IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), BLANK(), "No requirements recorded"), "N/A", "N/A", "Deployed", UNICHAR(10004) & Detail, "Partial", UNICHAR(9680) & Detail & Next, "Unverified", "?" & Detail, "Not included", UNICHAR(10006) & Detail & Next, UNICHAR(9675) & Next)
+		lineageTag: b03a8984-486a-4276-9387-20c14ac860b6
+
+	/// Status color for PROD cells: green Deployed, amber Partial, grey Unverified, red Not included, orange Not deployed.
+	measure 'PROD Color' = SWITCH([PROD Status], "Deployed", "#BFE3C6", "Partial", "#FFE699", "Unverified", "#D5DAE1", "Not included", "#F4A9A8", "Not deployed", "#F8CBA2", "#FFFFFF")
+		isHidden
+		lineageTag: 30bc294f-114a-4783-8118-1d547201e0ff
+
+	measure 'Deployment Row In Scope' =
+			VAR Stories = VALUES('Release Feature User Stories'[User Story Id])
+			VAR Requirements = CALCULATETABLE('User Story Pipeline Requirements', TREATAS(Stories, 'User Story Pipeline Requirements'[userStoryId]))
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), COUNTROWS(Requirements), [Executive Release User Story Count])
+		isHidden
+		lineageTag: 10fc346e-99ce-4789-9a8b-00017dcf4c1c
+
+	measure 'Deployment Item Link' = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), BLANK(), [Release Delivery Work Item Link])
+		lineageTag: 9c867a5d-b279-48b2-836d-4f36e5574484
+		dataCategory: WebUrl
+
+	/// Closed / total pull requests behind the row: closed = merged (completed), total = active and completed (abandoned PRs are not loaded).
+	measure 'PRs Closed / Total' =
+			VAR TotalPRs = DISTINCTCOUNT('User Story Pipeline Requirements'[prKey])
+			VAR ClosedPRs = COALESCE(CALCULATE(DISTINCTCOUNT('User Story Pipeline Requirements'[prKey]), 'User Story Pipeline Requirements'[prStatus] = "completed"), 0)
+			RETURN IF(TotalPRs = 0, BLANK(), ClosedPRs & " / " & TotalPRs)
+		lineageTag: 6f0a4c8e-2b61-4d3a-9c57-1e8d5b7a2f93
+
+	/// Build URL of the latest DEV deployment recorded for the requirement (any outcome); blank when none. Used as the link behind the DEV cell.
+	measure 'DEV Link' =
+			VAR LatestBuild = CALCULATE(MAX('User Story Deployment Status'[buildId]), 'User Story Deployment Status'[environment] = "DEV", NOT ISBLANK('User Story Deployment Status'[buildUrl]))
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(LatestBuild), CALCULATE(MAXX(VALUES('User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[environment] = "DEV", 'User Story Deployment Status'[buildId] = LatestBuild))
+		isHidden
+		lineageTag: 7014efc8-e77b-4ba9-8869-534a833ddfde
+		dataCategory: WebUrl
+
+	/// Build URL of the latest TEST deployment recorded for the requirement (any outcome); blank when none. Used as the link behind the TEST cell.
+	measure 'TEST Link' =
+			VAR LatestBuild = CALCULATE(MAX('User Story Deployment Status'[buildId]), 'User Story Deployment Status'[environment] = "TEST", NOT ISBLANK('User Story Deployment Status'[buildUrl]))
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(LatestBuild), CALCULATE(MAXX(VALUES('User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[environment] = "TEST", 'User Story Deployment Status'[buildId] = LatestBuild))
+		isHidden
+		lineageTag: f863eb9d-fa0e-4968-b40c-c4b4228f4b45
+		dataCategory: WebUrl
+
+	/// Build URL of the latest STAGE deployment recorded for the requirement (any outcome); blank when none. Used as the link behind the STAGE cell.
+	measure 'STAGE Link' =
+			VAR LatestBuild = CALCULATE(MAX('User Story Deployment Status'[buildId]), 'User Story Deployment Status'[environment] = "STAGE", NOT ISBLANK('User Story Deployment Status'[buildUrl]))
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(LatestBuild), CALCULATE(MAXX(VALUES('User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[environment] = "STAGE", 'User Story Deployment Status'[buildId] = LatestBuild))
+		isHidden
+		lineageTag: 382ab588-7c17-448b-b673-58e022978e6c
+		dataCategory: WebUrl
+
+	/// Build URL of the latest PROD deployment recorded for the requirement (any outcome); blank when none. Used as the link behind the PROD cell.
+	measure 'PROD Link' =
+			VAR LatestBuild = CALCULATE(MAX('User Story Deployment Status'[buildId]), 'User Story Deployment Status'[environment] = "PROD", NOT ISBLANK('User Story Deployment Status'[buildUrl]))
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(LatestBuild), CALCULATE(MAXX(VALUES('User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[buildUrl]), 'User Story Deployment Status'[environment] = "PROD", 'User Story Deployment Status'[buildId] = LatestBuild))
+		isHidden
+		lineageTag: b6752c4e-a797-49f0-8f30-7906077baab6
+		dataCategory: WebUrl
+
+	/// Lowest release tag that would make the requirement complete in DEV (highest requiredVersion of its not-included PRs); blank when none or not released yet.
+	measure 'DEV Needed' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "DEV")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[environment] = "DEV", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: c0c6ae54-0d0f-4e91-8819-6254506666b8
+
+	/// Azure DevOps compare page from the DEV deployment to the tag it needs; blank when none.
+	measure 'DEV Diff' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "DEV")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[environment] = "DEV", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: e859cec5-bd96-4f41-a592-618eb20c418e
+		dataCategory: WebUrl
+
+	/// Lowest release tag that would make the requirement complete in TEST (highest requiredVersion of its not-included PRs); blank when none or not released yet.
+	measure 'TEST Needed' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "TEST")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[environment] = "TEST", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: 6daa2ed0-0ec2-40d4-b50e-d483eb76306a
+
+	/// Azure DevOps compare page from the TEST deployment to the tag it needs; blank when none.
+	measure 'TEST Diff' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "TEST")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[environment] = "TEST", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: bc09a88c-83e7-492a-9994-006dd971c192
+		dataCategory: WebUrl
+
+	/// Lowest release tag that would make the requirement complete in STAGE (highest requiredVersion of its not-included PRs); blank when none or not released yet.
+	measure 'STAGE Needed' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "STAGE")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[environment] = "STAGE", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: c9ab46dd-78e5-44fa-81d5-2d30bed1468f
+
+	/// Azure DevOps compare page from the STAGE deployment to the tag it needs; blank when none.
+	measure 'STAGE Diff' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "STAGE")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[environment] = "STAGE", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: c91afc5f-0b8c-4b71-bb76-49d71d3f8d26
+		dataCategory: WebUrl
+
+	/// Lowest release tag that would make the requirement complete in PROD (highest requiredVersion of its not-included PRs); blank when none or not released yet.
+	measure 'PROD Needed' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "PROD")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[requiredVersion]), 'User Story Deployment Status'[environment] = "PROD", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: cb8606ab-0eb7-4957-9034-566151d941cd
+
+	/// Azure DevOps compare page from the PROD deployment to the tag it needs; blank when none.
+	measure 'PROD Diff' =
+			VAR HighestRank = CALCULATE(MAX('User Story Deployment Status'[requiredRank]), 'User Story Deployment Status'[environment] = "PROD")
+			RETURN IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]) && NOT ISBLANK(HighestRank), CALCULATE(MAXX(VALUES('User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[compareUrl]), 'User Story Deployment Status'[environment] = "PROD", 'User Story Deployment Status'[requiredRank] = HighestRank))
+		isHidden
+		lineageTag: f8ebd895-d9ed-45fb-b73d-59fbfbece311
+		dataCategory: WebUrl
+
+	/// Compare page for the right-most environment that is behind (PROD first, then STAGE, TEST, DEV): deployed build -> the tag it needs. Compare page of the right-most environment that is behind.
+	measure 'Deployment Diff Link' = IF(ISINSCOPE('User Story Pipeline Requirements'[Required Deployment]), SWITCH(TRUE(), NOT ISBLANK([PROD Diff]), [PROD Diff], NOT ISBLANK([STAGE Diff]), [STAGE Diff], NOT ISBLANK([TEST Diff]), [TEST Diff], [DEV Diff]))
+		isHidden
+		lineageTag: c80459fd-4ed6-4c77-b6ee-b7ed465dc76b
+
+	/// Click target of the DEV cell: compare page (deployed build -> required tag) when behind, otherwise the build; blank when none.
+	measure 'DEV Open' = IF(ISBLANK([DEV Diff]), [DEV Link], [DEV Diff])
+		isHidden
+		lineageTag: 7a1e00c2-4b6d-4f38-9e51-3c8d2a6b9f40
+
+	/// Click target of the TEST cell: compare page (deployed build -> required tag) when behind, otherwise the build; blank when none.
+	measure 'TEST Open' = IF(ISBLANK([TEST Diff]), [TEST Link], [TEST Diff])
+		isHidden
+		lineageTag: 7a1e10c2-4b6d-4f38-9e51-3c8d2a6b9f41
+
+	/// Click target of the STAGE cell: compare page (deployed build -> required tag) when behind, otherwise the build; blank when none.
+	measure 'STAGE Open' = IF(ISBLANK([STAGE Diff]), [STAGE Link], [STAGE Diff])
+		isHidden
+		lineageTag: 7a1e20c2-4b6d-4f38-9e51-3c8d2a6b9f42
+
+	/// Click target of the PROD cell: compare page (deployed build -> required tag) when behind, otherwise the build; blank when none.
+	measure 'PROD Open' = IF(ISBLANK([PROD Diff]), [PROD Link], [PROD Diff])
+		isHidden
+		lineageTag: 7a1e30c2-4b6d-4f38-9e51-3c8d2a6b9f43
+
+	column 'Required Deployment' = IF(LEN(TRIM([pipelineName])) > 0, [pipelineName], IF([resolutionStatus] = "Resolved" && ISBLANK([buildDefinitionId]), "No deployment required", "Deployment requirements unknown"))
+		dataType: string
+		lineageTag: 335c2763-5ffc-4463-b705-d36970ecac18
+		summarizeBy: none
+
+	column userStoryId
+		dataType: int64
+		lineageTag: d0b90478-88ed-4a2b-b3f1-c3ae44459565
+		summarizeBy: none
+		sourceColumn: userStoryId
+
+	column requirementKey
+		dataType: string
+		isHidden
+		lineageTag: 1b538d48-bd6a-409d-a214-ae22b63ee82c
+		summarizeBy: none
+		sourceColumn: requirementKey
+
+	column prKey
+		dataType: string
+		isHidden
+		lineageTag: eb81484f-db18-498f-93fa-24b7a4fed9ac
+		summarizeBy: none
+		sourceColumn: prKey
+
+	column pullRequestId
+		dataType: int64
+		lineageTag: b1710b1c-ccb0-41d3-9f0a-80f1ad768381
+		summarizeBy: none
+		sourceColumn: pullRequestId
+
+	column buildProjectId
+		dataType: string
+		isHidden
+		lineageTag: 55b01a35-3d17-41fa-a2bd-b283ebb41111
+		summarizeBy: none
+		sourceColumn: buildProjectId
+
+	column buildDefinitionId
+		dataType: int64
+		lineageTag: 9a8d048e-da0c-43f2-836e-34fa9b4e5489
+		summarizeBy: none
+		sourceColumn: buildDefinitionId
+
+	column pipelineName
+		dataType: string
+		lineageTag: 77b3c53f-bad8-4ade-b369-967bdeb91c72
+		summarizeBy: none
+		sourceColumn: pipelineName
+
+	column resolutionStatus
+		dataType: string
+		lineageTag: e743a511-d0cd-446f-a0da-0a2790a368aa
+		summarizeBy: none
+		sourceColumn: resolutionStatus
+
+	column storyDefinitionKey
+		dataType: string
+		isHidden
+		lineageTag: e839e15e-da38-4ef3-adf5-51bbd3718932
+		summarizeBy: none
+		sourceColumn: storyDefinitionKey
+
+	column repositoryId
+		dataType: string
+		isHidden
+		lineageTag: af79982c-05be-49bc-818c-82890c7d9481
+		summarizeBy: none
+		sourceColumn: repositoryId
+
+	column repositoryName
+		dataType: string
+		lineageTag: 72c4aaaf-7043-476d-89cb-72cd71b7e9f9
+		summarizeBy: none
+		sourceColumn: repositoryName
+
+	column mergeCommit
+		dataType: string
+		lineageTag: 66a16d03-f0d5-4ad9-9b3e-460f1a4fa00c
+		summarizeBy: none
+		sourceColumn: mergeCommit
+
+	column prStatus
+		dataType: string
+		lineageTag: 7c36d884-8c6b-45d3-a477-1848e7ef20db
+		summarizeBy: none
+		sourceColumn: prStatus
+
+	partition 'User Story Pipeline Requirements' = m
+		mode: import
+		source = let Source = PowerBI.Dataflows(null), Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data], Dataflow = Workspace{[dataflowId="b4231eab-5517-456d-8f37-6d807330f9c9"]}[Data], Rows = Dataflow{[entity="User Story Pipeline Requirements"]}[Data] in Rows
+

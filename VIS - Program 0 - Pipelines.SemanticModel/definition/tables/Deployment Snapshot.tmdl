@@ -231,6 +231,22 @@ table 'Deployment Snapshot'
 
 		annotation SummarizationSetBy = Automatic
 
+	column snapshotDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 453f7084-44ee-48bc-9f7c-1a407e7b9662
+		summarizeBy: none
+		sourceColumn: snapshotDate
+
+		variation Variation
+			isDefault
+			relationship: 4fc2de05-53d1-45cc-9eda-95e665f0785e
+			defaultHierarchy: LocalDateTable_553f86cd-d19d-4001-9cdb-6bc4c724dd32.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	partition 'Deployment Snapshot' = m
 		mode: import
 		source =

@@ -6,11 +6,16 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+/// Errors in queries that were loaded on 12.10.2026 15:12:14.
+queryGroup 'Query Errors - 12 10 2026 15:12:14'
+
+	annotation PBI_QueryGroupOrder = 0
+
 annotation __PBI_TimeIntelligenceEnabled = 1
 
 annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]
 
-annotation PBI_QueryOrder = ["Features","Done Work","Requirement Churn","Work Item State Transitions","Backlog","Cumulative Flow Diagram","Deployment Snapshot","Pipeline Outcome Summary","Pull Requests Review Turnaround","Pull Requests","SonarQube","Work Item Snapshot","Commits","Pipeline Duration Trend","Pipeline Task Failures","Pipeline Jobs Failures","Executive Costs","Pull Requests Review Turnaround History"]
+annotation PBI_QueryOrder = ["Features","Done Work","Requirement Churn","Work Item State Transitions","Backlog","Cumulative Flow Diagram","Deployment Snapshot","Pipeline Outcome Summary","Pull Requests Review Turnaround","Pull Requests","SonarQube","Work Item Snapshot","Commits","Pipeline Duration Trend","Pipeline Task Failures","Pipeline Jobs Failures","Executive Costs","Pull Requests Review Turnaround History","Release Demand Links","Release Feature Links","Releases","Release Demand Details","Release Feature User Stories","User Story Build Links","Work Item Type Icons","Errors in Work Item Type Icons"]
 
 ref table Features
 ref table DateTableTemplate_deef6b84-acc7-439e-b175-b4a02092f6f3
@@ -83,6 +88,26 @@ ref table 'Requirement Churn'
 ref table LocalDateTable_b93945fc-bf14-42ca-941d-04f6d0d73855
 ref table LocalDateTable_333c4484-faaa-4358-8a16-e327274438bc
 ref table 'Work Item State Transitions'
+ref table 'Release Demand Links'
+ref table LocalDateTable_6ca85bd2-1aed-4ea0-a0ec-a99a19d971d7
+ref table 'Release Feature Links'
+ref table Releases
+ref table LocalDateTable_edcd7dfe-223c-403c-8970-f0e554405b86
+ref table LocalDateTable_ee82960d-f1cf-41e3-900e-abc946e33c6a
+ref table LocalDateTable_7789c6ad-0550-40ac-bc4d-eacff6878398
+ref table LocalDateTable_a17e0ab8-2a5b-49a2-9986-084ea5e5a36f
+ref table LocalDateTable_15741faa-5071-4d84-b4a4-181597c07b65
+ref table LocalDateTable_5a8157fe-5ace-42d7-85ce-b71f4731bea2
+ref table LocalDateTable_4ce481e5-1e13-49e2-96e4-e02b6a1ea3bc
+ref table LocalDateTable_16a57075-5449-4990-93f9-3aec548f1d8e
+ref table LocalDateTable_066f7619-05c0-4aa3-a4f5-e515d9f525b1
+ref table LocalDateTable_7ace4c66-c02a-4a4c-aae8-d18a5ee2aa2d
+ref table LocalDateTable_7fab979e-0e24-40d5-9c96-3a48e48eae1a
+ref table LocalDateTable_c75ace1d-9743-42ae-8ed9-fa6482c34f50
+ref table 'Release Demand Details'
+ref table 'Release Feature User Stories'
+ref table 'User Story Build Links'
+ref table 'Work Item Type Icons'
 
 ref cultureInfo en-US
 

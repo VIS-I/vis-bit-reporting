@@ -359,9 +359,10 @@ table 'Pull Requests'
 		annotation SummarizationSetBy = Automatic
 
 	column linkedWorkItemCount
-		dataType: string
+		dataType: int64
+		formatString: 0
 		lineageTag: 2b15178c-a094-4261-aaef-ecec77b2d982
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: linkedWorkItemCount
 
 		annotation SummarizationSetBy = Automatic

@@ -180,51 +180,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "0b826f894a5b75347a01",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Cumulative Flow Diagram"
-              }
-            },
-            "Property": "DateValue"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0a7b47e60752810896ce",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Cumulative Flow Diagram"
-              }
-            },
-            "Property": "State"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "bba7e653148003aa0d5d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Cumulative Flow Diagram"
-              }
-            },
-            "Property": "Executive Delivery Flow Items (Six Complete Months)"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

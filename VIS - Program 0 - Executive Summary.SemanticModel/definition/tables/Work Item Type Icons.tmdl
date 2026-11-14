@@ -1,0 +1,79 @@
+table 'Work Item Type Icons'
+	lineageTag: 478ebc94-bc60-465e-842a-89d9e2798083
+
+	column WorkItemType
+		dataType: string
+		lineageTag: fb465489-d738-4e1f-8fd5-4546f9c4b70c
+		summarizeBy: none
+		sourceColumn: WorkItemType
+
+	column WorkItemTypeIconUrl
+		dataType: string
+		lineageTag: dcdd3355-035e-42f2-8112-34913576567c
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: WorkItemTypeIconUrl
+
+	partition 'Work Item Type Icons' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    Dataflow = Workspace{[dataflowId="1d72647c-62cb-46ba-91f9-0eb5c71bb512"]}[Data],
+				    Icons = Dataflow{[entity="Work Item Type Icons"]}[Data],
+				    Selected = Table.SelectColumns(Icons, {"WorkItemType", "WorkItemTypeIconUrl"}),
+				    FallbackIcons = [
+				        Feature = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='#773B93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 21h8M12 17v4M7 4h10v7a5 5 0 0 1-10 0V4ZM7 4H4v3a4 4 0 0 0 4 4M17 4h3v3a4 4 0 0 1-4 4'/></svg>",
+				        #"User Story" = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='#009CCC' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 7v14M3 18a2 2 0 0 1 2-2h7V4H5a2 2 0 0 0-2 2ZM21 18a2 2 0 0 0-2-2h-7V4h7a2 2 0 0 1 2 2Z'/></svg>",
+				        Release = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='24' height='24' fill='none' stroke='#F58B1F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m2 8 5 4 5-9 5 9 5-4-3 12H5L2 8Z'/></svg>"
+				    ],
+				    RequiredTypes = #table(
+				        type table [WorkItemType = text, WorkItemTypeIconUrl = nullable text],
+				        {{"Feature", null}, {"User Story", null}, {"Release", null}}
+				    ),
+				    MissingTypes = Table.SelectRows(RequiredTypes, each not List.Contains(Selected[WorkItemType], [WorkItemType])),
+				    Mappings = Table.Combine({Selected, MissingTypes}),
+				    RenderedIcons = Table.AddColumn(
+				        Mappings,
+				        "RenderedIcon",
+				        each
+				            let
+				                IconUrl = [WorkItemTypeIconUrl],
+				                FallbackSvg = Record.FieldOrDefault(FallbackIcons, [WorkItemType], null),
+				                FallbackIcon = if FallbackSvg = null then IconUrl else
+				                    "data:image/svg+xml;base64," & Binary.ToText(Text.ToBinary(FallbackSvg, TextEncoding.Utf8), BinaryEncoding.Base64),
+				                CachedIcon = try
+				                    if IconUrl = null then
+				                        FallbackIcon
+				                    else
+				                        let
+				                            UrlParts = Uri.Parts(IconUrl),
+				                            Image = Web.Contents(
+				                                "https://dev.azure.com/",
+				                                [
+				                                    RelativePath = Text.TrimStart(UrlParts[Path], "/"),
+				                                    Query = UrlParts[Query],
+				                                    Headers = [Accept = "image/svg+xml"]
+				                                ]
+				                            ),
+				                            Svg = Xml.Document(Image),
+				                            ImageUri = "data:image/svg+xml;base64," & Binary.ToText(Image, BinaryEncoding.Base64)
+				                        in
+				                            if Table.IsEmpty(Table.SelectRows(Svg, each [Name] = "svg")) then
+				                                error "The Azure DevOps icon response is not an SVG image."
+				                            else if Text.Length(ImageUri) > 32766 then
+				                                error "The Azure DevOps icon exceeds the model image size limit."
+				                            else
+				                                ImageUri
+				            in
+				                if CachedIcon[HasError] then FallbackIcon else CachedIcon[Value],
+				        type nullable text
+				    ),
+				    Result = Table.RenameColumns(
+				        Table.SelectColumns(RenderedIcons, {"WorkItemType", "RenderedIcon"}),
+				        {{"RenderedIcon", "WorkItemTypeIconUrl"}}
+				    )
+				in
+				    Result
+

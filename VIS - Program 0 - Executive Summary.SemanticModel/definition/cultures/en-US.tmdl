@@ -1446,7 +1446,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Amortized effective cost for the reporting month": {
+			          "Actual billed cost for the reporting month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2218,7 +2218,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Curated AI services effective cost for the reporting month": {
+			          "Curated AI services actual billed cost for the reporting month": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2250,7 +2250,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "Effective, amortized cost": {
+			          "Actual billed cost": {
 			            "State": "Suggested",
 			            "Source": {
 			              "Type": "External",
@@ -2955,6 +2955,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.714
 			          }
+			        },
+			        {
+			          "Feature / User Story": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -3102,7 +3112,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -7201,6 +7215,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.582
 			          }
+			        },
+			        {
+			          "Feature area": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -9791,7 +9815,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -16975,7 +17003,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -23677,7 +23709,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -40905,7 +40941,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -55032,7 +55072,11 @@ cultureInfo en-US
 			      },
 			      "State": "Generated",
 			      "Terms": [
-			        {},
+			        {
+			          "state": {
+			            "State": "Generated"
+			          }
+			        },
 			        {
 			          "location": {
 			            "Type": "Noun",
@@ -57060,6 +57104,648 @@ cultureInfo en-US
 			          "executive on hold disruptions (selected month)": {
 			            "State": "Generated",
 			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "releases.releasename": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "ReleaseName"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Release": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "releases.targetdate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "TargetDate"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.ownername": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "OwnerName"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_scope_items": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release Scope Items"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_scope_completion_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release Scope Completion %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_open_deployments": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release Open Deployments"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_open_e2e_tests": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release Open E2E Tests"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_scope_status": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release Scope Status"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandareapath": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandAreaPath"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandId"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandtitle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandTitle"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "State"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandownername": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandOwnerName"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandtags": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandTags"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.duedate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DueDate"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_demand_details.demandlink": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Demand Details",
+			          "ConceptualProperty": "DemandLink"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemareapath": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemAreaPath"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemId"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemtitle": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemTitle"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemstate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemState"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemimpactedenvironment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemImpactedEnvironment"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemapprovaldate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemApprovalDate"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemdeploymentstartdate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemDeploymentStartDate"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemdeploymenttargetdate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemDeploymentTargetDate"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemtags": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemTags"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_scope_items.scopeitemlink": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Scope Items",
+			          "ConceptualProperty": "ScopeItemLink"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.user_story": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "User Story"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "User Story": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "release_feature_user_stories.state_category": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "State Category"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.actual_effort_dev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "Actual Effort Dev"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.estimated_effort_dev": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "Estimated Effort Dev"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "user_story_build_links.userstoryid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "User Story Build Links",
+			          "ConceptualProperty": "userStoryId"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "user_story_build_links.runid": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "User Story Build Links",
+			          "ConceptualProperty": "runId"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "user_story_build_links.linktype": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "User Story Build Links",
+			          "ConceptualProperty": "linkType"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "user_story_build_links.buildurl": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "User Story Build Links",
+			          "ConceptualProperty": "buildUrl"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.executive_release_user_story_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Executive Release User Story Count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Stories": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "releases.release_delivery_development_summary": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Development Summary"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.release_delivery_testing_summary": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Testing Summary"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.release_delivery_integrated_summary": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Integrated Summary"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.release_delivery_prod_story_summary": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery PROD Story Summary"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Release state": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "release_feature_user_stories.state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "State"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "features.feature_icon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Feature Icon"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "features.work_item_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Work Item Link"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.release_delivery_completed_stories_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Completed Stories %"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.release_delivery_testing_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Testing %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Testing": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "releases.release_delivery_closed_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Closed %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Closed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "releases.release_delivery_deployed_to_prod_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Release Delivery Deployed to PROD %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Deployed to PROD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "releases.selected_release_icon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Selected Release Icon"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.selected_release": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Selected Release"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "releases.selected_release_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Releases",
+			          "ConceptualProperty": "Selected Release Link"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.story_icon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "Story Icon"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.work_item_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "Work Item Link"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.story_completion_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "Story Completion %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Story completion": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "release_feature_user_stories.prod_build_ids": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "PROD Build IDs"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "release_feature_user_stories.prod_build_evidence": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Release Feature User Stories",
+			          "ConceptualProperty": "PROD Build Evidence"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "features.release_delivery_work_item_icon": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Release Delivery Work Item Icon"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "features.release_delivery_work_item_link": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Release Delivery Work Item Link"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Open": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "features.release_delivery_work_item_state": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Features",
+			          "ConceptualProperty": "Release Delivery Work Item State"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "State": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]

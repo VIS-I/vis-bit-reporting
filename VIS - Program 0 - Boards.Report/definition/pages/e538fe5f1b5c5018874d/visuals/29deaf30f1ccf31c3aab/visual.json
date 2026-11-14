@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "29deaf30f1ccf31c3aab",
   "position": {
-    "x": 15,
-    "y": 457,
+    "x": 14.589665653495441,
+    "y": 521.33738601823711,
     "z": 0,
-    "height": 247,
-    "width": 1249,
+    "height": 182.85714285714286,
+    "width": 1249.8480243161096,
     "tabOrder": 0
   },
   "visual": {
@@ -464,5 +464,121 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "39c4636968a8fef26fd8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Title"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "23cd8ac0dc1dbf11473f",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Feature User Stories"
+              }
+            },
+            "Property": "User Story"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2d7a6a56e10e6ebb1d3c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "P0 Release Tag"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a06b3fd2fb8603b10f9b",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Matrix Story Count"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2365ae87c07d7779f104",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Matrix Completed Estimated Effort"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0dbdcac896d1ad7006de",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Matrix Completed Actual Effort"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "51cad158a702f7b0aed6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Matrix Actual vs Estimated Effort %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3ca8a0f9252794e23edc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "Feature Link"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

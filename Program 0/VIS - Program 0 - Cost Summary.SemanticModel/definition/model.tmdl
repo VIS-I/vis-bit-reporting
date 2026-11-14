@@ -31,11 +31,12 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["Costs","Prices","PricingUnits","Storage URL","RangeStart","RangeEnd","▶️  START HERE","Number of Months","ftk_Storage","ftk_ParseResourceId","ftk_ParseResourceName","ftk_ParseResourceType","ftk_DatetimeToJulianDate","ftk_ImpalaToJulianDate","ftk_Metadata","Experimental: Add Missing Prices","Deprecated: Perform Extra Query Optimizations","Default Granularity"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","TMDL-Extension"]
 
 ref table Costs
 ref table Prices
 ref table PricingUnits
+ref table CalendarWeeks
 
 ref cultureInfo en-US
 

@@ -27,8 +27,8 @@
                 }
               },
               "queryRef": "Executive Costs.Executive Effective Cost with Change (Selected Month)",
-              "nativeQueryRef": "Effective cost with month change",
-              "displayName": "Effective, amortized cost"
+              "nativeQueryRef": "Actual cost with month change",
+              "displayName": "Actual billed cost"
             }
           ]
         }
@@ -53,7 +53,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'EFFECTIVE COST'"
+                  "Value": "'ACTUAL COST'"
                 }
               }
             },

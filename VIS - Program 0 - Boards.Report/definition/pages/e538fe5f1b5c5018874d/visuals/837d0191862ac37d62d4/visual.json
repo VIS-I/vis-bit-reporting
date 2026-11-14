@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "837d0191862ac37d62d4",
   "position": {
-    "x": 827,
-    "y": 195,
+    "x": 826.74772036474167,
+    "y": 194.52887537993922,
     "z": 7000,
-    "height": 250,
-    "width": 437,
+    "height": 326.80851063829789,
+    "width": 437.68996960486322,
     "tabOrder": 7000
   },
   "visual": {
@@ -105,5 +105,80 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2698daf550af5c75e610",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Features"
+              }
+            },
+            "Property": "ClosedDate"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a5dea17bbcc7794b0685",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Features"
+                  }
+                },
+                "Property": "Actual vs Estimated Effort %"
+              }
+            },
+            "Function": 1
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f3109ce37792a22af0bf",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Features"
+                  }
+                },
+                "Property": "Completed Estimated Effort Dev"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "65b7662db33a29126d0f",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Features"
+                  }
+                },
+                "Property": "Completed Actual Effort Dev"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

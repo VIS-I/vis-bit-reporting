@@ -59,8 +59,6 @@ ref table LocalDateTable_ba0933f7-a786-47b8-88a2-114b8bd00e6c
 ref table SonarQube
 ref table LocalDateTable_81044172-6161-49f2-97d3-7a173eb7df57
 ref table LocalDateTable_037a6220-dbad-4482-acb1-e40dde948a14
-ref table LocalDateTable_67ef4dc7-ad36-45b9-b9b7-a3cb9ddd9fbd
-ref table LocalDateTable_7199fcec-bf43-49a3-86e5-182e64aadec4
 
 ref cultureInfo en-US
 

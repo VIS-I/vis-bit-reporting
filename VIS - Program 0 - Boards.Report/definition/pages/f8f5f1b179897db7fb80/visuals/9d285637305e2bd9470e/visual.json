@@ -55,5 +55,37 @@
       }
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ba75f3ad37f3e0a14a17",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Done Work"
+              }
+            },
+            "Property": "Estimated Effort Dev"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cfbbedae0d226af552e9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Done Work"
+              }
+            },
+            "Property": "Actual Effort Dev"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

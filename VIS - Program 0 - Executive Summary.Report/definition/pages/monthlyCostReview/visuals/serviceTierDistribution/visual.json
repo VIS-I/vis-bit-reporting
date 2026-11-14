@@ -46,8 +46,8 @@
                 }
               },
               "queryRef": "Executive Costs.Executive Effective Cost (Latest Completed Month)",
-              "nativeQueryRef": "Effective cost",
-              "displayName": "Amortized effective cost for the reporting month"
+              "nativeQueryRef": "Actual cost",
+              "displayName": "Actual billed cost for the reporting month"
             }
           ]
         }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'EFFECTIVE COST BY SERVICE TIER'"
+                  "Value": "'ACTUAL COST BY SERVICE TIER'"
                 }
               }
             },

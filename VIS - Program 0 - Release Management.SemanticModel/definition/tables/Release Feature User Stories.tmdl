@@ -1,0 +1,91 @@
+/// User Stories directly under Program 0 Features, for release-scoped flow detail.
+table 'Release Feature User Stories'
+	lineageTag: d9fd9bca-674f-4392-a0b8-bf38804e21c1
+
+	measure 'Release Delivery Story State' =
+			IF (
+			    ISINSCOPE ( 'Release Feature User Stories'[User Story] ),
+			    SELECTEDVALUE ( 'Release Feature User Stories'[State] )
+			)
+		lineageTag: 8c0cf430-54b0-48ca-94e2-109a31c197a0
+
+	measure 'Story Completion %' =
+			IF (
+			    [Executive Release User Story Count] > 0,
+			    COALESCE ( [Release Delivery Completed Stories %], 0 )
+			)
+		formatString: 0%
+		lineageTag: 98821e36-c2ae-425d-b0c6-d4f5af34fc8a
+
+	column 'Feature Work Item Id'
+		dataType: int64
+		isNullable: false
+		lineageTag: 495bfa8c-1a14-4b38-a8d5-df4dd913f7cb
+		summarizeBy: none
+		sourceColumn: Feature Work Item Id
+
+	column 'User Story'
+		dataType: string
+		lineageTag: f8f0ba5e-0553-4bfb-9ff0-c1f495face51
+		summarizeBy: none
+		sourceColumn: User Story
+
+	column 'User Story Id'
+		dataType: int64
+		isNullable: false
+		lineageTag: ff33e26a-0bc7-4ae8-9f90-5c3b3fc35275
+		summarizeBy: none
+		sourceColumn: User Story Id
+
+	column State
+		dataType: string
+		lineageTag: fa3bcb08-5bcb-4831-8567-1daadfd1c713
+		summarizeBy: none
+		sourceColumn: State
+
+	column 'State Category'
+		dataType: string
+		lineageTag: b8805ac2-54c1-4732-a326-31feac840ca4
+		summarizeBy: none
+		sourceColumn: State Category
+
+	column 'Actual Effort Dev'
+		dataType: double
+		lineageTag: 176443e0-14ff-4145-a4cc-2004db41c8e1
+		summarizeBy: sum
+		sourceColumn: Actual Effort Dev
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Estimated Effort Dev'
+		dataType: double
+		lineageTag: 0772de53-2384-4e4e-b706-80c20564fc36
+		summarizeBy: sum
+		sourceColumn: Estimated Effort Dev
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Link
+		dataType: string
+		lineageTag: 72019cec-6971-48db-a6d8-19bef5616ee4
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Link
+
+	column 'Work Item Link' = SUBSTITUTE ( 'Release Feature User Stories'[Link], "/_queries/edit/", "/_workitems/edit/" )
+		dataType: string
+		lineageTag: 1957aa03-63b7-4e4b-baf8-7cfe8a3d19c1
+		dataCategory: WebUrl
+		summarizeBy: none
+
+	partition 'Release Feature User Stories' = m
+		mode: import
+		source =
+				let
+				    Source = PowerBI.Dataflows(null),
+				    Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data],
+				    Dataflow = Workspace{[dataflowId="1d72647c-62cb-46ba-91f9-0eb5c71bb512"]}[Data],
+				    FeatureUserStories = Dataflow{[entity="Feature User Stories"]}[Data]
+				in
+				    FeatureUserStories
+

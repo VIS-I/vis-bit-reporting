@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Selected calendar month | Effective cost is amortized cost",
+                    "value": "Selected calendar month | Actual billed cost",
                     "textStyle": {
                       "fontFamily": "DIN",
                       "fontSize": "12pt",

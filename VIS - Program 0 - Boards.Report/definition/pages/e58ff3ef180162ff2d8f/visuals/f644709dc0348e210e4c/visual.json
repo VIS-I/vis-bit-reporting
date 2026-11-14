@@ -340,6 +340,20 @@
             }
           ]
         }
+      },
+      {
+        "name": "eb36d1c67d3f80758ac0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Backlog"
+              }
+            },
+            "Property": "Long Runner Days"
+          }
+        },
+        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

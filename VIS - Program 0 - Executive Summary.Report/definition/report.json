@@ -40,6 +40,22 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "release-crown.svg",
+          "path": "release-crown.svg",
+          "type": "Image"
+        },
+        {
+          "name": "release-external-link.svg",
+          "path": "release-external-link.svg",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {

@@ -1,0 +1,89 @@
+/// Latest successful release-tag deployment per pipeline, environment and location, one row per evaluated PR requirement. Inclusion is decided by the deployment publisher.
+table 'User Story Deployment Status'
+	lineageTag: 170e2538-2667-41f0-80cc-a4ba26197027
+
+	column requirementKey
+		dataType: string
+		isHidden
+		lineageTag: 2a00ba1a-3e9a-4b6a-9c1e-c167ae954a9b
+		summarizeBy: none
+		sourceColumn: requirementKey
+
+	column environment
+		dataType: string
+		lineageTag: ba23ce1b-b736-43ca-80e4-157dca3f8195
+		summarizeBy: none
+		sourceColumn: environment
+
+	column locationCode
+		dataType: string
+		lineageTag: 2e2abc2f-608c-4fa4-8da3-aa8789699d5f
+		summarizeBy: none
+		sourceColumn: locationCode
+
+	column deployedVersion
+		dataType: string
+		lineageTag: a5befd3c-73a2-4b97-9beb-78afef106656
+		summarizeBy: none
+		sourceColumn: deployedVersion
+
+	column buildId
+		dataType: int64
+		lineageTag: 03905d8d-e4d1-467b-af90-de92d4c5554f
+		summarizeBy: none
+		sourceColumn: buildId
+
+	column buildUrl
+		dataType: string
+		isHidden
+		lineageTag: 27b97fe5-4364-45cd-aaea-43403a2dcf5b
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: buildUrl
+
+	column outcome
+		dataType: string
+		lineageTag: 5b924117-0711-4778-9297-634884678764
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column deployedAt
+		dataType: string
+		lineageTag: 1110171c-b51f-4cc1-aed1-2b01004c2c5d
+		summarizeBy: none
+		sourceColumn: deployedAt
+
+	column inclusion
+		dataType: string
+		lineageTag: 59ae6670-e525-44c2-8eb6-5f5af4806fd3
+		summarizeBy: none
+		sourceColumn: inclusion
+
+	/// Lowest stable release tag whose history contains the PR merge commit; empty when included or not released yet.
+	column requiredVersion
+		dataType: string
+		lineageTag: 3995f0c1-4f1a-4815-9cbb-e1b59b1fe015
+		summarizeBy: none
+		sourceColumn: requiredVersion
+
+	column requiredRank
+		dataType: int64
+		isHidden
+		lineageTag: 20aaa03c-9965-4894-970b-559ce844d7e2
+		summarizeBy: none
+		sourceColumn: requiredRank
+
+	/// Azure DevOps branch compare page: deployed build -> required tag.
+	column compareUrl
+		dataType: string
+		isHidden
+		lineageTag: fbfef050-a2db-48c9-a030-b4d230d46772
+		summarizeBy: none
+		sourceColumn: compareUrl
+
+	partition 'User Story Deployment Status' = m
+		mode: import
+		source = let Source = PowerBI.Dataflows(null), Workspace = Source{[workspaceId="1d7f83bd-9b20-42de-9fc3-0f113e2024b2"]}[Data], Dataflow = Workspace{[dataflowId="b4231eab-5517-456d-8f37-6d807330f9c9"]}[Data], Rows = Dataflow{[entity="User Story Deployment Status"]}[Data], WithRequiredVersion = if Table.HasColumns(Rows, "requiredVersion") then Rows else Table.AddColumn(Rows, "requiredVersion", each null, type text), WithRequiredRank = if Table.HasColumns(WithRequiredVersion, "requiredRank") then WithRequiredVersion else Table.AddColumn(WithRequiredVersion, "requiredRank", each null, Int64.Type), WithCompareUrl = if Table.HasColumns(WithRequiredRank, "compareUrl") then WithRequiredRank else Table.AddColumn(WithRequiredRank, "compareUrl", each null, type text) in WithCompareUrl
+
+	annotation PBI_ResultType = Table
+

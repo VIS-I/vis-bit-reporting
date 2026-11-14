@@ -211,6 +211,14 @@ table 'Work Item Snapshot'
 
 		annotation SummarizationSetBy = Automatic
 
+	column Link
+		dataType: string
+		lineageTag: cd571d9c-7858-4b46-8cd8-1ff6ca088ab8
+		summarizeBy: none
+		sourceColumn: Link
+
+		annotation SummarizationSetBy = Automatic
+
 	partition 'Work Item Snapshot' = m
 		mode: import
 		source =

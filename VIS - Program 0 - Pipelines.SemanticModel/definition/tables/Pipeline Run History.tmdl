@@ -1,57 +1,9 @@
 table 'Pipeline Run History'
 	lineageTag: 3df8663c-d592-4f92-9abd-212efb3e510c
 
-	column Name
-		dataType: string
-		lineageTag: 56e86b04-0238-4cea-adc8-b7a369ec8936
-		summarizeBy: none
-		sourceColumn: Name
-
-		annotation SummarizationSetBy = Automatic
-
-	column Extension
-		dataType: string
-		lineageTag: 312f8c67-d338-4081-ae1c-5214d7754317
-		summarizeBy: none
-		sourceColumn: Extension
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Date accessed'
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: cf817c3f-99aa-42b2-8986-2269eddc27ee
-		summarizeBy: none
-		sourceColumn: Date accessed
-
-		variation Variation
-			isDefault
-			relationship: bcf8e17c-fccf-4479-8dbb-516b1a8ae992
-			defaultHierarchy: LocalDateTable_c253d84f-db59-417a-a2e0-399b95594a45.Datumshierarchie
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Date created'
-		dataType: dateTime
-		formatString: General Date
-		lineageTag: c45c8b2f-3bd9-4db3-b7aa-267c755d5f28
-		summarizeBy: none
-		sourceColumn: Date created
-
-		variation Variation
-			isDefault
-			relationship: 9ce94ccc-f654-4728-a770-0dd8e531533d
-			defaultHierarchy: LocalDateTable_aa1ee7f0-5be4-49a5-acfb-94799137ffd5.Datumshierarchie
-
-		annotation SummarizationSetBy = Automatic
-
-	column 'Folder Path'
-		dataType: string
-		lineageTag: 9d831d97-a54e-4d51-8637-5868c9ec8b1d
-		summarizeBy: none
-		sourceColumn: Folder Path
-
-		annotation SummarizationSetBy = Automatic
+	measure 'Distinct Pipeline Runs' = DISTINCTCOUNT('Pipeline Run History'[runId])
+		formatString: 0
+		lineageTag: 9f8f92df-2482-47bf-bec2-f9bc4dbd7ab6
 
 	column collectedAt
 		dataType: dateTime
@@ -240,6 +192,46 @@ table 'Pipeline Run History'
 		lineageTag: 8dbf5aef-9ee2-4350-9fca-24b8602fada1
 		summarizeBy: none
 		sourceColumn: tagsText
+
+		annotation SummarizationSetBy = Automatic
+
+	column buildProjectId
+		dataType: string
+		lineageTag: b521c84e-36a5-4d1b-b8ec-c7dbdc771e06
+		summarizeBy: none
+		sourceColumn: buildProjectId
+
+		annotation SummarizationSetBy = Automatic
+
+	column buildUrl
+		dataType: string
+		lineageTag: 51474f89-0f19-4ddd-ae15-716353848cb2
+		summarizeBy: none
+		sourceColumn: buildUrl
+
+		annotation SummarizationSetBy = Automatic
+
+	column sourceVersion
+		dataType: string
+		lineageTag: 8b1d496b-55c9-4193-bbd8-a94f61260b15
+		summarizeBy: none
+		sourceColumn: sourceVersion
+
+		annotation SummarizationSetBy = Automatic
+
+	column runKey
+		dataType: string
+		lineageTag: 477d8e31-2de8-4be5-9d90-2f5a40ecc24d
+		summarizeBy: none
+		sourceColumn: runKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column tagSources
+		dataType: string
+		lineageTag: 84efc211-dafb-4fd0-8ae7-f2e19563d3ce
+		summarizeBy: none
+		sourceColumn: tagSources
 
 		annotation SummarizationSetBy = Automatic
 
