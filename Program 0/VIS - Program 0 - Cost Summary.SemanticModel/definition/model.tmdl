@@ -37,6 +37,7 @@ ref table Costs
 ref table Prices
 ref table PricingUnits
 ref table CalendarWeeks
+ref table WeekSpan
 
 ref cultureInfo en-US
 

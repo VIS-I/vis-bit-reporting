@@ -2,10 +2,17 @@ table CalendarWeeks
 	lineageTag: da7c2676-9244-45c7-8821-ba5d67ab4375
 
 	measure ComparisonPeriod =
+			VAR Span = COALESCE(SELECTEDVALUE(WeekSpan[Weeks]), 1)
 			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
-			VAR PreviousStart = WeekStart - 7
-			RETURN FORMAT(YEAR(WeekStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(WeekStart, 21), "00")
-				& " vs " & FORMAT(YEAR(PreviousStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(PreviousStart, 21), "00")
+			VAR CurStart = WeekStart - 7 * (Span - 1)
+			VAR PrevEnd = CurStart - 7
+			VAR PrevStart = PrevEnd - 7 * (Span - 1)
+			VAR CurFirst = FORMAT(YEAR(CurStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(CurStart, 21), "00")
+			VAR CurLast = FORMAT(YEAR(WeekStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(WeekStart, 21), "00")
+			VAR PrevFirst = FORMAT(YEAR(PrevStart + 3), "0000") & "-W" & FORMAT(WEEKNUM(PrevStart, 21), "00")
+			VAR PrevLast = FORMAT(YEAR(PrevEnd + 3), "0000") & "-W" & FORMAT(WEEKNUM(PrevEnd, 21), "00")
+			RETURN IF(Span = 1, CurLast & " vs " & PrevLast,
+				CurFirst & " to " & CurLast & " vs " & PrevFirst & " to " & PrevLast)
 		lineageTag: 2b0554e1-c388-433b-a7c8-33ff34ca4cac
 
 	column WeekStart

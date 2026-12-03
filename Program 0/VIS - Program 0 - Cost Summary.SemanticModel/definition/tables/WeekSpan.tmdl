@@ -1,0 +1,14 @@
+table WeekSpan
+	lineageTag: 81eed0f9-9277-4c8f-8062-23cb39399628
+
+	column Weeks
+		dataType: int64
+		formatString: 0 "week(s)"
+		lineageTag: 01fac877-3114-452b-941e-bc9f9d885a72
+		summarizeBy: none
+		sourceColumn: [Weeks]
+
+	partition WeekSpan = calculated
+		mode: import
+		source = DATATABLE("Weeks", INTEGER, {{1}, {2}, {4}, {8}, {12}})
+
