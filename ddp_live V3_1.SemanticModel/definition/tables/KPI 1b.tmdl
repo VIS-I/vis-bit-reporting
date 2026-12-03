@@ -1,0 +1,129 @@
+table 'KPI 1b'
+
+	measure '1 change by 1 day' = calculate(Count('KPI 1b'[lodb_order]), 'KPI 1b'[del_date_changed_amount_of_days] <= 1, 'KPI 1b'[del_date_changes] <= 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure 'more changes or days' = calculate(Count('KPI 1b'[lodb_order]), 'KPI 1b'[del_date_changed_amount_of_days] > 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure sum_lodb_order = Count('KPI 1b'[lodb_order])
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure percent_1_change_day = [1 change by 1 day] / [sum_lodb_order]
+		formatString: 0 %;-0 %;0 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="0" />
+
+	measure percent_more_change_day = [more changes or days] / [sum_lodb_order]
+		formatString: 0.00 %;-0.00 %;0.00 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="2" />
+
+	measure 0_or_1_change = calculate(Count('KPI 1b'[lodb_order]), 'KPI 1b'[del_date_changes] <= 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure Measure
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 2_or_more_change = calculate(Count('KPI 1b'[lodb_order]), 'KPI 1b'[del_date_changes] > 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure percent_1_change = [0_or_1_change] / [sum_lodb_order]
+		formatString: 0 %;-0 %;0 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="0" />
+
+	measure percent_more_change = [2_or_more_change] / [sum_lodb_order]
+		formatString: 0 %;-0 %;0 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="0" />
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column del_date_changes
+		dataType: int64
+		formatString: 0
+		sourceProviderType: tinyint
+		summarizeBy: sum
+		sourceColumn: del_date_changes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = del_date_changes
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column del_date_changed_amount_of_days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: tinyint
+		summarizeBy: sum
+		sourceColumn: del_date_changed_amount_of_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = del_date_changed_amount_of_days
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'KPI 1b-b7a17e5f-c8cf-4bde-9a1f-be6241e217b5' = query
+		mode: import
+		source
+			query = SELECT * FROM [KPI 1b]
+			dataSource: 7ba63f53-48be-4ffa-8439-cdfb807d399a
+
+	annotation PBI_Id = 17fa6c60-a9f9-46ef-8e53-9ed1dd31ca6a
+
+	annotation LinkedQueryName = KPI 1b
+

@@ -1,0 +1,83 @@
+table 'count of orders by prediction on order_type'
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: ef0d159a-aa46-4980-a864-0ba1815517c1
+			defaultHierarchy: LocalDateTable_b6aaeedd-829d-40d0-aded-60ca262ec266.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = date
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column prediction
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: prediction
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = prediction
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'count of orders by prediction on order_type-2921bf1d-4005-40d6-8682-bc1cbac448e7' = query
+		mode: import
+		source
+			query = SELECT * FROM [count of orders by prediction on order_type]
+			dataSource: 0fbfb7a9-9a83-4a69-9d59-6508cad659b5
+
+	annotation PBI_Id = acce31cf-82cd-4e4b-be38-fd0e54114608
+
+	annotation LinkedQueryName = count of orders by prediction on order_type
+

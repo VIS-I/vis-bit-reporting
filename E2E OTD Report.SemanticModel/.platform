@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "E2E OTD Report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3f0ec659-7f39-85a4-42f2-0cd89c5e3642"
+  }
+}

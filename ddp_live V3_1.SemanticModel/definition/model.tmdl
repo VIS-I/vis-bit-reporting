@@ -1,0 +1,17 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.68.5432.841 (19.04)
+
+ref table 'cout of order by event 2'
+ref table 'KPI 2 (delta)'
+ref table DateTableTemplate_6e7fdbf1-91f8-4ed9-9af3-992f4b28de0c
+ref table LocalDateTable_a842a6a5-3b87-4f63-be71-646686e6596a
+ref table LocalDateTable_c685b0be-89cd-4cb2-acea-9a4718880c17
+ref table 'KPI 1b'
+
+ref cultureInfo en-US
+

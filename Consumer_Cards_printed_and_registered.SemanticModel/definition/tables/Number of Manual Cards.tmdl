@@ -1,0 +1,28 @@
+table 'Number of Manual Cards'
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = Column1
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Number of Manual Cards-8cfd2dc8-bb7d-4999-b37b-c8eb8fccae9e' = query
+		mode: import
+		source
+			query = SELECT * FROM [Number of Manual Cards]
+			dataSource: 0dec934d-cf46-479f-b5b8-07e3ef30b4fb
+
+	annotation PBI_Id = f800fb89-67fd-4190-8382-8a8db7074e6f
+
+	annotation LinkedQueryName = Number of Manual Cards
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "PRDConsumerCardsPrintedByPrinterV2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1b0048da-08c5-a447-4b6a-0221ff7f10ca"
+  }
+}

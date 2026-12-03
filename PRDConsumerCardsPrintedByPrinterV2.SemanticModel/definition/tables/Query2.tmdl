@@ -1,0 +1,81 @@
+table Query2
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime
+		dataType: dateTime
+		isNullable: false
+		formatString: dd-mmm-yy hh:nn
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: datetime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeCustom"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeShort" FormatString="dd-MMM-yy HH:mm" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column SD_order
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: SD_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = SD_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Link = ```
+			CONCATENATE("https://loi.lodb.org/#/order/detail/",Query2[lodb_order])  
+			```
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+	partition Query2-f45b7a67-4045-466d-adfe-303edc53bf80 = query
+		mode: directQuery
+		source
+			query =
+				select distinct(los.lodb_order), los.datetime, lodm.document as SD_order from lodb.lens_order_status los
+				join lodb.lens_order_document_map lodm
+				on los.lodb_order = lodm.lodb_order and lodm.document_type = 4
+				where los.status_local = 'CCDS' and los.lodb_order not in (select lodb_order from lodb.lens_order_status where status_local = 'CCP')
+			dataSource: 3d104057-4f25-4afa-b1a0-3f43241d1528
+
+	annotation PBI_Id = edfe497e-7b33-4c8a-b363-2504d13c09fc
+
+	annotation LinkedQueryName = Query2
+

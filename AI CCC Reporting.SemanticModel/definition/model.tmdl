@@ -1,0 +1,28 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Case","Account","Feedback","Voice Call","Experience","Last Updated"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Case
+ref table DateTableTemplate_c4cbbe35-00df-4735-9391-812c2a7ffa04
+ref table LocalDateTable_f83276c5-b4c9-4980-a276-36f2d3de61ba
+ref table Account
+ref table Feedback
+ref table LocalDateTable_45bc4ef0-a274-44e0-9c4c-5213873ed664
+ref table 'Voice Call'
+ref table LocalDateTable_b799babb-5de3-42d0-b219-19edf2e7fd42
+ref table Experience
+ref table LocalDateTable_680bca29-2b1f-4af3-add4-e208b2e7fd72
+ref table 'Last Updated'
+ref table LocalDateTable_9ff83696-deab-4455-af0d-94bcb2157fb4
+ref table 'Data Quality Check'
+
+ref cultureInfo de-DE
+

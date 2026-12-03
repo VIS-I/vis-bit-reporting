@@ -1,0 +1,180 @@
+{
+  "config": "{\"version\":\"3.14\",\"activeSectionIndex\":0,\"baseTheme\":\"CY18SU04\",\"defaultDrillFilterOtherVisuals\":true}",
+  "layoutOptimization": 0,
+  "pods": [
+    {
+      "boundSection": "ReportSection",
+      "name": "Pod"
+    },
+    {
+      "boundSection": "ReportSectionc01dcc46537bd1cad086",
+      "name": "Pod1"
+    }
+  ],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "CY18SU04",
+            "path": "BaseThemes/CY18SU04.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "LODB E2E IT Process Time General",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"12b6f707755ed76e4333\",\"layouts\":[{\"id\":0,\"position\":{\"x\":824,\"y\":136,\"z\":5,\"width\":248,\"height\":152}}],\"singleVisual\":{\"title\":{\"show\":true,\"alignment\":\"center\",\"fontFamily\":\"Arial\",\"text\":\"Step0 Endpoints\",\"fontColor\":\"#b3b3b3\",\"fontSize\":\"12\"},\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"LODB E2E Process.operationName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"operationName\"},\"Name\":\"LODB E2E Process.operationName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{}}],\"header\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 152.00,
+          "width": 248.00,
+          "x": 824.00,
+          "y": 136.00,
+          "z": 5.00
+        },
+        {
+          "config": "{\"name\":\"1493fea9c33db35b3ac5\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":56,\"z\":2,\"width\":104,\"height\":40}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"General\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Arial\",\"fontSize\":\"20px\"}}]}]}}]}}}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 104.00,
+          "x": 0.00,
+          "y": 56.00,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"5b647578789e43649d7e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":320,\"z\":1,\"width\":1280,\"height\":400}}],\"singleVisual\":{\"title\":{\"fontSize\":\"12\",\"show\":false,\"fontFamily\":\"Arial\"},\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"LODB E2E Process.Step0RequestTimestamp\",\"active\":true}],\"Y\":[{\"queryRef\":\"Sum(LODB E2E Process.Seconds)\"}],\"Series\":[{\"queryRef\":\"LODB E2E Process.operationName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"},\"Name\":\"LODB E2E Process.Step0RequestTimestamp\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep0ToStep2\"}},\"Function\":0},\"Name\":\"Sum(LODB E2E Process.Seconds)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"operationName\"},\"Name\":\"LODB E2E Process.operationName\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"legend\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 400.00,
+          "width": 1280.00,
+          "x": 0.00,
+          "y": 320.00,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"72be52174cbe270d1384\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":160,\"z\":6,\"width\":192,\"height\":88}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"LODB E2E Process.Step0RequestTimestamp\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"},\"Name\":\"LODB E2E Process.Step0RequestTimestamp\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Between'\"}}}}}],\"general\":[{\"properties\":{}}],\"header\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"slider\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 88.00,
+          "width": 192.00,
+          "x": 0.00,
+          "y": 160.00,
+          "z": 6.00
+        },
+        {
+          "config": "{\"name\":\"73ff0f48116e0e0870ab\",\"layouts\":[{\"id\":0,\"position\":{\"x\":584,\"y\":136,\"z\":3,\"width\":200,\"height\":144}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Unique MessageUUID\",\"fontColor\":\"#b3b3b3\",\"fontFamily\":\"Arial\",\"fontSize\":\"12\",\"alignment\":\"center\"},\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Min(LODB E2E Process.eventID)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"eventID\"}},\"Function\":2},\"Name\":\"Min(LODB E2E Process.eventID)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"eventID\"}},\"Function\":2}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"wordWrap\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 144.00,
+          "width": 200.00,
+          "x": 584.00,
+          "y": 136.00,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"906bb564342b60966425\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":2,\"width\":280,\"height\":40}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"LODB E2E IT Process Time\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Arial\",\"fontSize\":\"20px\"}}]}]}}]}}}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 280.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"9c7830c000e6e8dd743a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":232,\"y\":136,\"z\":3,\"width\":336,\"height\":136}}],\"singleVisual\":{\"title\":{\"show\":true,\"fontSize\":\"12\",\"fontFamily\":\"Arial\",\"text\":\"Average Seconds Step0 To Step2\",\"alignment\":\"center\"},\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Sum(LODB E2E Process.Seconds)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep0ToStep2\"}},\"Function\":1},\"Name\":\"Sum(LODB E2E Process.Seconds)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"eventID\"}},\"Function\":2}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"wordWrap\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 136.00,
+          "width": 336.00,
+          "x": 232.00,
+          "y": 136.00,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"f731a4a07e5ee0003094\",\"layouts\":[{\"id\":0,\"position\":{\"x\":888,\"y\":16,\"z\":8,\"width\":360,\"height\":80}}],\"singleVisual\":{\"title\":{\"show\":true,\"alignment\":\"center\",\"fontFamily\":\"Arial\",\"fontSize\":\"12\",\"text\":\"Last Refresh\"},\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Min(LODB E2E Process.CurrentTime)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"CurrentTime\"}},\"Function\":4},\"Name\":\"Min(LODB E2E Process.CurrentTime)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"CurrentTime\"}},\"Function\":4}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 80.00,
+          "width": 360.00,
+          "x": 888.00,
+          "y": 16.00,
+          "z": 8.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{\"acceptsAllFiltersWhenLinked\":true}",
+      "displayName": "LODB E2E IT Process Detailed",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionc01dcc46537bd1cad086",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"46edd6a0e2cd7b0d5830\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":416,\"z\":6,\"width\":1280,\"height\":304}}],\"singleVisual\":{\"title\":{\"show\":false},\"visualType\":\"clusteredBarChart\",\"projections\":{\"Y\":[{\"queryRef\":\"Sum(LODB E2E Process.SecondsStep0ToStep2)\"},{\"queryRef\":\"Sum(LODB E2E Process.SecondsStep0StartToStep0Finish)\"},{\"queryRef\":\"Sum(LODB E2E Process.SecondsStep2StartToStep2Finish)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep2StartToStep2Finish\"}},\"Function\":1},\"Name\":\"Sum(LODB E2E Process.SecondsStep2StartToStep2Finish)\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep0StartToStep0Finish\"}},\"Function\":1},\"Name\":\"Sum(LODB E2E Process.SecondsStep0StartToStep0Finish)\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep0ToStep2\"}},\"Function\":1},\"Name\":\"Sum(LODB E2E Process.SecondsStep0ToStep2)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"SecondsStep0ToStep2\"}},\"Function\":1}}}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 304.00,
+          "width": 1280.00,
+          "x": 0.00,
+          "y": 416.00,
+          "z": 6.00
+        },
+        {
+          "config": "{\"name\":\"5510826cb5e517ed6760\",\"layouts\":[{\"id\":0,\"position\":{\"x\":536,\"y\":0,\"z\":4,\"width\":384,\"height\":360}}],\"singleVisual\":{\"title\":{\"show\":true,\"alignment\":\"center\",\"fontSize\":\"12\",\"fontFamily\":\"Arial\",\"text\":\"Messages\"},\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"LODB E2E Process.eventID\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"eventID\"},\"Name\":\"LODB E2E Process.eventID\"}]},\"columnProperties\":{\"LODB E2E Process.eventID\":{\"displayName\":\"message\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{\"selfFilterEnabled\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"header\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 360.00,
+          "width": 384.00,
+          "x": 536.00,
+          "y": 0.00,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"6a5e443b1891364640c2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":280,\"y\":112,\"z\":6,\"width\":160,\"height\":112}}],\"singleVisual\":{\"title\":{\"show\":true,\"fontSize\":\"12\",\"fontFamily\":\"Arial\",\"text\":\"Step0 Endpoints\"},\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"LODB E2E Process.operationName\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"operationName\"},\"Name\":\"LODB E2E Process.operationName\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{}}],\"header\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 112.00,
+          "width": 160.00,
+          "x": 280.00,
+          "y": 112.00,
+          "z": 6.00
+        },
+        {
+          "config": "{\"name\":\"85015c01de1978b0c993\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":136,\"z\":3,\"width\":192,\"height\":104}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"LODB E2E Process.Step0RequestTimestamp\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"l\",\"Entity\":\"LODB E2E Process\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"},\"Name\":\"LODB E2E Process.Step0RequestTimestamp\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"l\"}},\"Property\":\"Step0RequestTimestamp\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Between'\"}}}}}],\"header\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 104.00,
+          "width": 192.00,
+          "x": 0.00,
+          "y": 136.00,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"a0094fb95904796be2c3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":56,\"z\":2,\"width\":104,\"height\":40}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Detailed\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Arial\",\"fontSize\":\"20px\"}}]}]}}]}}}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 104.00,
+          "x": 0.00,
+          "y": 56.00,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"c140193ac084b1163240\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":2,\"width\":280,\"height\":40}}],\"singleVisual\":{\"visualType\":\"textbox\",\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"LODB E2E IT Process Time\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Arial\",\"fontSize\":\"20px\"}}]}]}}]}}}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 280.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

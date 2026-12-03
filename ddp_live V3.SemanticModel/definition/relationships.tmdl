@@ -1,0 +1,130 @@
+relationship 1d441f67-81f5-487f-af4b-e588ba304abe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 2 (delta)'.orig_planned_end
+	toColumn: LocalDateTable_a842a6a5-3b87-4f63-be71-646686e6596a.Date
+
+relationship 4ef27604-81b5-4c48-8309-10a59bb65272
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 2 (delta)'.real_end
+	toColumn: LocalDateTable_c685b0be-89cd-4cb2-acea-9a4718880c17.Date
+
+relationship 72236be4-ad40-4a81-8b0b-614859910e2c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 1'.orig_planned_end
+	toColumn: LocalDateTable_65cb8d8e-fed1-4d79-a15e-024957052e9a.Date
+
+relationship b78908bb-1f3e-4ca1-90bf-3a6cdc612ee8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 1'.last_planned_end
+	toColumn: LocalDateTable_994a2af4-5ae3-484f-a05b-a4ae51e4bc92.Date
+
+relationship a30bdf9e-971e-4580-a249-22ef3fdc2309
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'KPI 1'.lodb_order
+	toColumn: 'KPI 2 (delta)'.lodb_order
+
+relationship bc2847e3-c704-457e-bc1f-cf57279714e0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 3'.real_end
+	toColumn: LocalDateTable_7622d810-e151-4c25-8294-865d687e11da.Date
+
+relationship a4873579-648d-4112-b875-36bd74557fb7
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'KPI 3'.lodb_order
+	toColumn: 'KPI 2 (delta)'.lodb_order
+
+relationship c1e21130-f14b-4f05-8310-58ab39c19ed9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 3'.last_planned_end
+	toColumn: LocalDateTable_ae691ba7-c3f5-479e-93db-6b3862e53986.Date
+
+relationship 55873f26-3fa2-4ce7-8a4b-5ad88fefe321
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'status in order_type which triggers new pred'.date
+	toColumn: LocalDateTable_b9a0453f-7f50-409b-9285-b8d41a535128.Date
+
+relationship de8ed972-8c74-4f06-b9b0-3502a2eaea55
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'list of orders without order_type'.date
+	toColumn: LocalDateTable_88265ad8-3e22-402f-8219-aaeb8bdfb6cb.Date
+
+relationship d2c397c6-287d-4428-9988-deffad1180db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'cout of order by event 2'.date
+	toColumn: LocalDateTable_eca908db-1e19-468d-a4e4-dca8526c05ca.Date
+
+relationship ef0d159a-aa46-4980-a864-0ba1815517c1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'count of orders by prediction on order_type'.date
+	toColumn: LocalDateTable_b6aaeedd-829d-40d0-aded-60ca262ec266.Date
+
+relationship ce1fa741-7f2f-4c5a-9b28-5e49d2c4359c
+	fromColumn: 'list of orders without Z1/W4'.delivery_date_calculated
+	toColumn: del_date_calculated.delivery_date_calculated
+
+relationship 1e765306-8076-455b-ad6e-616db24b2d97
+	fromColumn: 'list of orders without order_type'.delivery_date_calculated
+	toColumn: del_date_calculated.delivery_date_calculated
+
+relationship 88415ade-b5c5-49a3-b592-896017befc12
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'count of orders by prediction on order_type'.lodb_order
+	toColumn: 'KPI 2 (delta)'.lodb_order
+
+relationship e7ffb27e-b019-431f-8368-92cdd8177e7b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'count of orders by prediction on order_type'.lodb_order
+	toColumn: 'KPI 1b'.lodb_order
+
+relationship 6b69359d-be25-4f85-937f-baf75df1f024
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'frame to come'.datetime
+	toColumn: LocalDateTable_77f006b3-d4af-4623-9b9d-51ffbab38167.Date
+
+relationship 472e286e-1f91-41c0-9d4f-95a4dd84d24b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'frame to come'.datetime2
+	toColumn: LocalDateTable_3997d2e4-85ba-4867-8241-7424c061da02.Date
+
+relationship 7ab41c09-2b36-484b-bff2-07bc6acaed9f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'delta between actual_end and planned_end'.planned_end
+	toColumn: LocalDateTable_b8fc53f5-61aa-4d92-aacb-c7e2ed5921a3.Date
+
+relationship a1be52f8-9a50-4007-8187-3d57a60a33db
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'delta between actual_end and planned_end'.actual_end
+	toColumn: LocalDateTable_3967ad8e-100d-43ab-8361-7513cbe0433d.Date
+
+relationship 92b4a21f-e71f-40d8-8252-a21e2300946e
+	fromColumn: 'delta between actual_end and planned_end'.lodb_order
+	toColumn: 'KPI 1'.lodb_order
+
+relationship bbb695b3-3716-4261-aac2-0f6ec18eb2be
+	isActive: false
+	fromColumn: 'delta between actual_end and planned_end'.lodb_order
+	toColumn: 'KPI 1b'.lodb_order
+
+relationship 417f848f-f992-4c86-90df-11edb9505416
+	isActive: false
+	fromColumn: 'delta between actual_end and planned_end'.lodb_order
+	toColumn: 'KPI 2 (delta)'.lodb_order
+
+relationship 07b21a0b-e19d-416f-acb0-fb44fc6d69f0
+	fromColumn: 'cout of order by event 2'.state
+	toColumn: loh_state.state
+
+relationship 327e91d9-c1be-4c5c-acc7-480aaee65043
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Time between two status'.actual_end
+	toColumn: LocalDateTable_afefba02-ad17-48f3-bda6-7ad7efdb484d.Date
+
+relationship 2ccd3d3a-7b6c-4a93-8f2f-967de3f6dfc6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Time between two status'.actual_end2
+	toColumn: LocalDateTable_94aa0e54-a044-41dc-b58c-4d68228822e6.Date
+

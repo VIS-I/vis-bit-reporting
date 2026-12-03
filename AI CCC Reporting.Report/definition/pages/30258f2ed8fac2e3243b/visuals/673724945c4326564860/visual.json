@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "673724945c4326564860",
+  "position": {
+    "x": 625.68266857734261,
+    "y": 599.18796274181989,
+    "z": 6000,
+    "height": 179.34877796353794,
+    "width": 639.949048642624,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Account"
+                    }
+                  },
+                  "Property": "Sales_Organization__c"
+                }
+              },
+              "queryRef": "Account.Sales_Organization__c",
+              "nativeQueryRef": "Sales Org",
+              "displayName": "Sales Org"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Case"
+                    }
+                  },
+                  "Property": "Total Cases"
+                }
+              },
+              "queryRef": "Case.Total Cases",
+              "nativeQueryRef": "Total Cases"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Case"
+                    }
+                  },
+                  "Property": "Closed Cases"
+                }
+              },
+              "queryRef": "Case.Closed Cases",
+              "nativeQueryRef": "Closed Cases"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Case"
+                    }
+                  },
+                  "Property": "Resolution Rate"
+                }
+              },
+              "queryRef": "Case.Resolution Rate",
+              "nativeQueryRef": "Resolution Rate"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Feedback"
+                        }
+                      },
+                      "Property": "CSAT_Score__c"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(Feedback.CSAT_Score__c)",
+              "nativeQueryRef": "Avg CSAT Score",
+              "displayName": "Avg CSAT Score"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Feedback"
+                        }
+                      },
+                      "Property": "CES_Score__c"
+                    }
+                  },
+                  "Function": 1
+                }
+              },
+              "queryRef": "Sum(Feedback.CES_Score__c)",
+              "nativeQueryRef": "Avg CES Score",
+              "displayName": "Avg CES Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Case"
+                    }
+                  },
+                  "Property": "Cases Missing Data Total"
+                }
+              },
+              "queryRef": "Case.Cases Missing Data Total",
+              "nativeQueryRef": "Total Cases Missing Data",
+              "displayName": "Total Cases Missing Data",
+              "format": "#,0"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Account"
+                  }
+                },
+                "Property": "Sales_Organization__c"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "78.85950062041331D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Feedback.CSAT_Score__c)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "71.54332778180678D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Sum(Feedback.CES_Score__c)"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "138.5000004279308D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Case.Cases Missing Data Total"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

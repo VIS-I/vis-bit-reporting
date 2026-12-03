@@ -1,0 +1,98 @@
+table BusinessPartnerAdress
+
+	column business_partner
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: business_partner
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = business_partner
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column street
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = street
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column house_number
+		dataType: string
+		sourceProviderType: nvarchar(10)
+		summarizeBy: none
+		sourceColumn: house_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = house_number
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column zip
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: zip
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = zip
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column state
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = state
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition BusinessPartnerAdress-758cf161-fafb-494b-ae85-5e55e9fc23cc = query
+		mode: directQuery
+		source
+			query = ```
+				select business_partner, street, house_number, zip, state
+				from bp.business_partner_address
+				
+				```
+			dataSource: bfe0f21f-6b0c-4710-a21d-d3b1230c3027
+
+	annotation PBI_Id = 878d79d0-28bd-481d-a264-e9820c977249
+
+	annotation LinkedQueryName = BusinessPartnerAdress
+

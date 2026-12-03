@@ -1,0 +1,13 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.58.5103.501 (PBIDesktop)
+
+ref table 'Number Of Printed Cards'
+ref table 'Number of registered individual cards'
+ref table 'registered orders'
+ref table 'Created manual cards'
+

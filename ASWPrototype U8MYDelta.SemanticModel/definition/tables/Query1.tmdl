@@ -1,0 +1,200 @@
+table Query1
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column side
+		dataType: string
+		sourceProviderType: char
+		summarizeBy: none
+		sourceColumn: side
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = side
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column SSO
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: SSO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = SSO
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column date
+		dataType: dateTime
+		formatString: mm/dd/yyyy
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeCustom"><DateTimes><DateTime LCID="1033" Group="ShortDate" FormatString="MM/dd/yyyy" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = date
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column edi_code
+		dataType: string
+		sourceProviderType: varchar(25)
+		summarizeBy: none
+		sourceColumn: edi_code
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = edi_code
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column product_name
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = product_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column ar_coating
+		dataType: string
+		sourceProviderType: varchar(20)
+		summarizeBy: none
+		sourceColumn: ar_coating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = ar_coating
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column color
+		dataType: string
+		sourceProviderType: varchar(20)
+		summarizeBy: none
+		sourceColumn: color
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = color
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = quantity
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column time
+		dataType: dateTime
+		formatString: h:nn:ss AM/PM
+		sourceProviderType: time
+		summarizeBy: none
+		sourceColumn: time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="LongTime" FormatString="h:mm:ss tt" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####Time
+
+		annotation PBI_NameAtRefresh = time
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column timezone
+		dataType: string
+		sourceProviderType: varchar(10)
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = timezone
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition Query1-96e7e6ce-de89-4511-a22e-fdbf41881e3b = query
+		mode: directQuery
+		source
+			query = ```
+				select lodb_order, side, SSO, [date], CONVERT(time,[date]) AS [time], [timezone], [edi_code], [product_name], [ar_coating], [color], [quantity] from lodb.aws
+				WHERE [SSO] LIKE 'MSO%'
+				
+				```
+			dataSource: b3157d59-63ca-4a57-b04a-20989c6bc63b
+
+	annotation PBI_Id = 81e0ea5f-c670-4d18-8db2-6d835ecea0e0
+
+	annotation LinkedQueryName = Query1
+

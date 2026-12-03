@@ -1,0 +1,420 @@
+table Feedback
+	lineageTag: e4e47973-9d15-45bf-926f-a14a3cfcb70b
+
+	measure 'CES Responses' = ```
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Feedback'[Id]),
+			    NOT ISBLANK('Feedback'[CES_Score__c])
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 8a1dca18-b1fc-4924-aae8-a294d9882c6b
+
+	measure 'CSAT Responses' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Feedback'[Id]),
+			    NOT ISBLANK('Feedback'[CSAT_Score__c])
+			)
+		formatString: 0
+		lineageTag: cfe1b185-1d91-49eb-bf78-346f7e45a734
+
+	measure 'CES Response Rate' =
+			
+			DIVIDE(
+			    [CES Responses],
+			    DISTINCTCOUNT('Feedback'[Id]),
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 79da43e7-105f-4563-a4cb-b49b17528c3e
+
+	measure 'CSAT Response Rate' =
+			
+			DIVIDE(
+			    [CSAT Responses],
+			    DISTINCTCOUNT('Feedback'[Id]),
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b76a24fd-fbd3-43e4-b9f0-7c5e3af9d6a7
+
+	measure 'Average CES' = ```
+			
+			AVERAGE(Feedback[CES_Score__c])
+			
+			```
+		lineageTag: d80d26a9-3517-409d-b7de-cbe96a4587e1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CES Previous 30 Days' =
+			
+			VAR StartDate = TODAY() - 60
+			VAR EndDate = TODAY() - 30
+			RETURN
+			CALCULATE(
+			    [Average CES],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		lineageTag: 042af8da-651c-4051-82e1-c81a247cbf68
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CES Last 30 Days' =
+			
+			VAR StartDate = TODAY() - 30
+			VAR EndDate = TODAY() + 1
+			RETURN
+			CALCULATE(
+			    [Average CES],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		formatString: 0.00
+		lineageTag: 76971703-e548-4651-a609-1c99aa795c7e
+
+	measure 'CES Change' =
+			
+			[CES Last 30 Days] - [CES Previous 30 Days]
+		lineageTag: 8392458c-c10e-459a-b3c3-068f98cb7580
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CES Trend Status' =
+			
+			VAR Change = [CES Change]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(Change), BLANK(),
+			    Change >= -0.2, "🟢",
+			    Change >= -0.4, "🟡",
+			    "🔴"
+			)
+		lineageTag: 18243980-f96d-4d1c-9157-b3a8a94867db
+
+	measure 'Average CSAT' =
+			
+			AVERAGE('Feedback'[CSAT_Score__c])
+		lineageTag: d5375cda-c03f-4610-ac4b-8ffe9cd572ac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CSAT Last 30 Days' =
+			
+			VAR StartDate = TODAY() - 30
+			VAR EndDate = TODAY() + 1
+			RETURN
+			CALCULATE(
+			    [Average CSAT],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		formatString: 0.00
+		lineageTag: 6d9c7587-bf73-4bbc-aebb-2f62e0868bc4
+
+	measure 'CSAT Previous 30 Days' =
+			
+			VAR StartDate = TODAY() - 60
+			VAR EndDate = TODAY() - 30
+			RETURN
+			CALCULATE(
+			    [Average CSAT],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		lineageTag: eaa20faa-1886-4a21-8255-8be72079143d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CSAT Alert' =
+			
+			VAR CurrentScore = [CSAT Last 30 Days]
+			VAR PreviousScore = [CSAT Previous 30 Days]
+			VAR Change = CurrentScore - PreviousScore
+			
+			VAR CSATStatus =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Change), "",
+			        Change >= -0.2, "🟢",
+			        Change >= -0.4, "🟡",
+			        "🔴"
+			    )
+			
+			VAR Direction =
+			    IF(Change >= 0, "↑ +", "↓ ")
+			
+			RETURN
+			IF(
+			    ISBLANK(Change),
+			    BLANK(),
+			    CSATStatus & "  "
+			        & Direction
+			        & FORMAT(Change, "0.00")
+			        & " vs. previous 30 days"
+			)
+		lineageTag: d43184fa-60e0-4d3e-8204-8c10d980b04f
+
+	measure 'CES Alert' =
+			
+			VAR CurrentScore = [CES Last 30 Days]
+			VAR PreviousScore = [CES Previous 30 Days]
+			VAR Change = CurrentScore - PreviousScore
+			
+			VAR CESStatus =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Change), "",
+			        Change >= -0.2, "🟢",
+			        Change >= -0.4, "🟡",
+			        "🔴"
+			    )
+			
+			VAR Direction =
+			    IF(Change >= 0, "↑ +", "↓ ")
+			
+			RETURN
+			IF(
+			    ISBLANK(Change),
+			    BLANK(),
+			    CESStatus & "  "
+			        & Direction
+			        & FORMAT(Change, "0.00")
+			        & " vs. previous 30 days"
+			)
+		lineageTag: a6453a2d-7f48-4286-b6ed-4ad84939fa1b
+
+	measure 'DQ Status' =
+			
+			VAR MissingRate = [Missing %]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MissingRate), BLANK(),
+			    MissingRate < 0.02, "🟢",
+			    MissingRate < 0.05, "🟡",
+			    "🔴"
+			)
+		lineageTag: 06e21fa5-2630-4ba7-895f-2c5c8508c010
+
+	measure 'Missing %' =
+			
+			DIVIDE(
+			    [Missing Cases],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: c368a910-9e12-4841-bb3f-952b9858ce62
+
+	measure 'Missing Cases' =
+			
+			SWITCH(
+			    SELECTEDVALUE('Data Quality Check'[Data Quality Check]),
+			    "Case Details", [Cases Missing Case Details],
+			    "Case Reason", [Cases Missing Case Reason],
+			    "Conversation Type", [Cases Missing Conversation Type],
+			    "Description", [Cases Missing Description],
+			    BLANK()
+			)
+		lineageTag: 6f837856-8f8a-4f76-9dff-81bb85dae33e
+
+	column Id
+		dataType: string
+		lineageTag: 6c4cce0e-bd14-44ef-8243-3a5430f7f2c6
+		summarizeBy: none
+		sourceColumn: Id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: a2b123ea-3f37-4086-9f1c-0fb438ca413d
+		summarizeBy: none
+		sourceColumn: Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9029cfe4-c264-44b3-9274-ecec0c5c6bb9
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		variation Variation
+			isDefault
+			relationship: aa17aea9-455b-4415-92bf-3ad7f9e096c8
+			defaultHierarchy: LocalDateTable_45bc4ef0-a274-44e0-9c4c-5213873ed664.Datumshierarchie
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_code__c
+		dataType: string
+		lineageTag: 06ec4a1f-d6e3-41cb-ae71-426522682250
+		summarizeBy: none
+		sourceColumn: Account_code__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CES_Score__c
+		dataType: double
+		lineageTag: 72b07f09-0c2b-4280-9094-65c193f05ca0
+		summarizeBy: sum
+		sourceColumn: CES_Score__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CSAT_Score__c
+		dataType: double
+		lineageTag: e32e7447-5f7a-4345-b48f-6808b78d5de4
+		summarizeBy: sum
+		sourceColumn: CSAT_Score__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NPS_Score__c
+		dataType: double
+		lineageTag: cd8344a4-5e51-488f-8733-f5d203bb9ee7
+		summarizeBy: sum
+		sourceColumn: NPS_Score__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NPS_Value__c
+		dataType: string
+		lineageTag: 3294dacf-94ef-4d24-ab90-183f29e83393
+		summarizeBy: none
+		sourceColumn: NPS_Value__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interaction_Id_genesys__c
+		dataType: string
+		lineageTag: bd3a51e3-1fab-4cdf-b445-2c974f58289a
+		summarizeBy: none
+		sourceColumn: Interaction_Id_genesys__c
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Genesys_API_Response__c
+		dataType: string
+		lineageTag: ee72f1c5-930f-4000-a360-453b9fe2d1fb
+		summarizeBy: none
+		sourceColumn: Genesys_API_Response__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case__c
+		dataType: string
+		lineageTag: a315bb1e-6780-4fea-a9a2-894945a26ae9
+		summarizeBy: none
+		sourceColumn: Case__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case.Conversation_Type__c'
+		dataType: string
+		lineageTag: 64617593-a748-49dd-8979-d1fb28acd507
+		summarizeBy: none
+		sourceColumn: Case.Conversation_Type__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case.Conversation_By_Channel__c'
+		dataType: string
+		lineageTag: d7e51ee1-2368-44cd-925f-ca52a4c07aab
+		summarizeBy: none
+		sourceColumn: Case.Conversation_By_Channel__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column CES_Score_wording
+		dataType: string
+		lineageTag: e8297280-ef6b-40e4-b49f-c93b4588c51c
+		summarizeBy: none
+		sourceColumn: CES_Score_wording
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSAT_Score_wording
+		dataType: string
+		lineageTag: 8f10daad-8f7b-4c11-a1af-1d762815a1dc
+		summarizeBy: none
+		sourceColumn: CSAT_Score_wording
+		sortByColumn: 'CSAT Sort'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'CSAT Sort'
+		dataType: string
+		lineageTag: cc0d65ef-4d96-4fb6-b645-2d6533cb1989
+		summarizeBy: none
+		sourceColumn: CSAT Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feedback = m
+		mode: import
+		source =
+				let
+				    Quelle = Salesforce.Data("https://login.salesforce.com/", [ApiVersion=48]),
+				    Feedback__c = Quelle{[Name="Feedback__c"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(Feedback__c,{"Id", "Name", "CreatedDate", "Account_code__c", "CES_Score__c", "CSAT_Score__c", "NPS_Score__c", "NPS_Value__c", "Interaction_Id_genesys__c", "Genesys_API_Response__c", "Case__c"}),
+				    #"Merged Queries" = Table.NestedJoin(#"Removed Other Columns", {"Case__c"}, Case, {"Id"}, "Case", JoinKind.Inner),
+				    #"Expanded Case" = Table.ExpandTableColumn(#"Merged Queries", "Case", {"Conversation_Type__c", "Conversation_By_Channel__c"}, {"Case.Conversation_Type__c", "Case.Conversation_By_Channel__c"}),
+				    #"Added Conditional Column" = Table.AddColumn(#"Expanded Case", "CES_Score_wording", each if [CES_Score__c] = 1 then "(1) Extremely dissatisfied" else if [CES_Score__c] = 2 then "(2) Somewhat dissatisfied" else if [CES_Score__c] = 3 then "(3) Neither satisfied nor dissatisfied" else if [CES_Score__c] = 4 then "(4) Somewhat satisfied" else if [CES_Score__c] = 5 then "(5) Extremely satisfied" else null),
+				    #"Added Conditional Column1" = Table.AddColumn(#"Added Conditional Column", "CSAT_Score_wording", each if [CSAT_Score__c] = 1 then " (1) Extremely dissatisfied" else if [CSAT_Score__c] = 2 then "(2) Somewhat dissatisfied" else if [CSAT_Score__c] = 3 then "(3) Neither satisfied nor dissatisfied" else if [CSAT_Score__c] = 4 then "(4) Somewhat satisfied" else if [CSAT_Score__c] = 5 then "(5) Extremely satisfied" else [CSAT_Score__c]),
+				    #"Added Conditional Column2" = Table.AddColumn(#"Added Conditional Column1", "CSAT Sort", each if [CSAT_Score__c] = 1 then 1 else if [CSAT_Score__c] = 2 then 2 else if [CSAT_Score__c] = 3 then 3 else if [CSAT_Score__c] = 4 then 4 else if [CSAT_Score__c] = 5 then 5 else null)
+				in
+				    #"Added Conditional Column2"
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

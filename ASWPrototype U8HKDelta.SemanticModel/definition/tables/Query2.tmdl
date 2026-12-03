@@ -1,0 +1,49 @@
+table Query2
+
+	column use_case_id
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: use_case_id
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = use_case_id
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = status
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition Query2-b732cda5-68f7-4633-822b-70675793dbea = query
+		mode: directQuery
+		source
+			query = ```
+				  select * from lodb.use_case_status
+				where [use_case_id] = 1
+				```
+			dataSource: b3157d59-63ca-4a57-b04a-20989c6bc63b
+
+	annotation PBI_Id = ac110d1c-9248-4830-90fc-d1ec195f2b91
+
+	annotation LinkedQueryName = Query2
+

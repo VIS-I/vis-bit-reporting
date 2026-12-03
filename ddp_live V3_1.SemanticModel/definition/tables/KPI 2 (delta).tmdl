@@ -1,0 +1,199 @@
+table 'KPI 2 (delta)'
+
+	measure 'Good | -1 day or faster' = calculate(Count('KPI 2 (delta)'[dax_delta]), 'KPI 2 (delta)'[dax_delta] <= 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure Sum_lodb = Count('KPI 2 (delta)'[lodb_order])
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure percent_good = [Good | -1 day or faster] / ([Good | -1 day or faster]+[Slower than 1 day])
+		formatString: 0 %;-0 %;0 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="0" />
+
+	measure 'Faster than 1 day' = calculate(Count('KPI 2 (delta)'[dax_delta]), 'KPI 2 (delta)'[dax_delta] < -1)
+		formatString: 0
+		isHidden
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure 'Slower than 1 day' = calculate(Count('KPI 2 (delta)'[dax_delta]), 'KPI 2 (delta)'[dax_delta] > 1)
+		formatString: 0
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	measure percent_slower = [Slower than 1 day] / [Sum_lodb]
+		formatString: 0 %;-0 %;0 %
+
+		annotation Format = <Format Format="Percentage" Accuracy="0" />
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column orig_planned_end
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: orig_planned_end
+
+		variation Variation
+			isDefault
+			relationship: 1d441f67-81f5-487f-af4b-e588ba304abe
+			defaultHierarchy: LocalDateTable_a842a6a5-3b87-4f63-be71-646686e6596a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = orig_planned_end
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column real_end
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: real_end
+
+		variation Variation
+			isDefault
+			relationship: 4ef27604-81b5-4c48-8309-10a59bb65272
+			defaultHierarchy: LocalDateTable_c685b0be-89cd-4cb2-acea-9a4718880c17.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = real_end
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delta
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column predictions
+		dataType: int64
+		formatString: 0
+		sourceProviderType: tinyint
+		summarizeBy: sum
+		sourceColumn: predictions
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = predictions
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lab
+		dataType: string
+		sourceProviderType: varchar(50)
+		summarizeBy: none
+		sourceColumn: lab
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = lab
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column raw_delta
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: raw_delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = raw_delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column dax_delta = IF('KPI 2 (delta)'[delta] >= 0 && 'KPI 2 (delta)'[raw_delta] > 0, 'KPI 2 (delta)'[delta] + 1, 'KPI 2 (delta)'[delta])
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+	partition 'KPI 2 (delta)-bad5c63c-7462-441e-a8c0-9eb424dda1fb' = query
+		mode: import
+		source
+			query = SELECT * FROM [KPI 2 (delta)]
+			dataSource: 896ab038-c0a2-419b-b9ae-a8a6bb957117
+
+	annotation PBI_Id = a13e8d0a-d68e-44f4-b119-e1588c88947c
+
+	annotation LinkedQueryName = KPI 2 (delta)
+

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "beb50a20ebb76c09b681",
+  "displayName": "7 - Alerts and Data Quality",
+  "displayOption": "FitToPage",
+  "height": 2500,
+  "width": 1280
+}

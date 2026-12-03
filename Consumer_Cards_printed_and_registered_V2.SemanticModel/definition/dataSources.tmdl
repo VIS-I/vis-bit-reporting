@@ -1,0 +1,5 @@
+dataSource a8d419d0-08f3-44fa-bdbf-230b376fcbe9 = provider
+	connectionString: data source=lodbprdsqlsvr.database.windows.net;initial catalog=lodbprdsqldb;persist security info=True;encrypt=True;trustservercertificate=False
+	impersonationMode: impersonateCurrentUser
+	provider: System.Data.SqlClient
+

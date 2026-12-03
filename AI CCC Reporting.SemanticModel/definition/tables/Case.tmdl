@@ -1,0 +1,548 @@
+table Case
+	lineageTag: b7bf90a5-09c2-47c7-b344-83bd83e01218
+
+	measure 'Total Cases' =
+			
+			DISTINCTCOUNT('Case'[Id])
+		formatString: #,0
+		lineageTag: 7ec3fe43-f513-4558-8fa0-d26bb1c94090
+
+	measure 'Closed Cases' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    'Case'[Status] IN {"Closed", "Review & Closed"}
+			)
+		formatString: #,0
+		lineageTag: 9b27276b-39c3-4544-910d-813f1c1e4b7f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Resolution Rate' =
+			
+			DIVIDE(
+			    [Closed Cases],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: fe75e8da-8e3f-4a8f-96e9-ad1ad8980616
+
+	measure 'Auto Wrap-up Success Rate' =
+			
+			DIVIDE(
+			    [Successful Auto Wrap-ups],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7a084e77-4624-4672-8ceb-71ad723f8f71
+
+	measure 'Successful Auto Wrap-ups' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    NOT(ISBLANK('Case'[Case_Description__c])),
+			    'Case'[Case_Description__c] <> ""
+			)
+		formatString: 0.00
+		lineageTag: 00c0faf6-ccd1-4a93-91bb-70b870f68c59
+
+	measure 'Cases Missing Case Details' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        (
+			            ISBLANK('Case'[Details_Case_Reason__c])
+			            || 'Case'[Details_Case_Reason__c] = ""
+			        )
+			        &&
+			        NOT(
+			            'Case'[Case_Reason__c] IN {
+			                "Marketing",
+			                "Complaint",
+			                "Order",
+			                "Application Support"
+			            }
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 0cb5db7a-b6d7-43b3-a233-5000ba0e598c
+
+	measure 'Cases Missing Description' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        ISBLANK('Case'[Case_Description__c])
+			            || 'Case'[Case_Description__c] = ""
+			    )
+			)
+		formatString: 0
+		lineageTag: 903d97e3-2626-4383-a34d-6e3fe366a507
+
+	measure 'Cases Missing Account ID' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        ISBLANK('Case'[AccountId])
+			            || 'Case'[AccountId] = ""
+			    )
+			)
+		formatString: 0
+		lineageTag: cfc79fee-0eca-4d21-a790-a00e36492ed2
+
+	measure 'Cases Missing Conversation Type' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        ISBLANK('Case'[Conversation_Type__c])
+			            || 'Case'[Conversation_Type__c] = ""
+			    )
+			)
+		formatString: 0
+		lineageTag: 51348baf-fb4f-48e8-8223-18dfa6524d21
+
+	measure 'Cases Missing Data Total' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        ISBLANK('Case'[Case_Reason__c])
+			        ||
+			        ISBLANK('Case'[Case_Description__c])
+			        ||
+			        ISBLANK('Case'[Conversation_Type__c])
+			        ||
+			        ISBLANK('Case'[AccountId])
+			        ||
+			        ISBLANK(RELATED('Account'[Name]))
+			        ||
+			        (
+			            ISBLANK('Case'[Details_Case_Reason__c])
+			            &&
+			            NOT(
+			                'Case'[Case_Reason__c] IN {
+			                    "Marketing",
+			                    "Complaint",
+			                    "Order",
+			                    "Application Support"
+			                }
+			            )
+			        )
+			    )
+			)
+		formatString: 0
+		lineageTag: 2b57d24e-e301-4ee6-ac70-1691aadce74d
+
+	measure 'Cases Missing Case Reason' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT('Case'[Id]),
+			    FILTER(
+			        'Case',
+			        ISBLANK('Case'[Case_Reason__c])
+			            || 'Case'[Case_Reason__c] = ""
+			    )
+			)
+		formatString: 0
+		lineageTag: 351fd2ae-9ebb-4a1f-85ff-57fe06e170b2
+
+	measure '% Cases Missing Case Details' =
+			
+			DIVIDE(
+			    [Cases Missing Case Details],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 72cacba4-12fb-4eb6-a817-a383aea32a51
+
+	measure '% Cases Missing Account ID' =
+			
+			DIVIDE(
+			    [Cases Missing Account ID],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ed77b12f-e36f-4bae-8ebd-6f2f1ec0998e
+
+	measure '% Cases Missing Case Reason' =
+			
+			DIVIDE(
+			    [Cases Missing Case Reason],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ef0c07aa-68e3-46da-b0e1-39481418a7eb
+
+	measure '% Cases Missing Conversation Type' =
+			
+			DIVIDE(
+			    [Cases Missing Conversation Type],
+			    [Total Cases],
+			    0
+			)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 57db5955-e51c-4bd3-9d56-691577ae4f18
+
+	measure '% Cases Missing Description' =
+			
+			DIVIDE(
+			    [Cases Missing Description],
+			    [Total Cases],
+			    0
+			)
+		lineageTag: 544adba2-adec-4b0e-ae0e-65be7a34be87
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Case Reason Status' =
+			
+			VAR MissingRate = [% Cases Missing Case Reason]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MissingRate), BLANK(),
+			    MissingRate < 0.02, "🟢",
+			    MissingRate < 0.05, "🟡",
+			    "🔴"
+			)
+		lineageTag: 1786b472-8b9c-4f7c-ae8f-3ce6358231a4
+
+	measure 'Conversation Type Status' =
+			
+			VAR MissingRate = [% Cases Missing Conversation Type]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MissingRate), BLANK(),
+			    MissingRate < 0.02, "🟢",
+			    MissingRate < 0.05, "🟡",
+			    "🔴"
+			)
+		lineageTag: f1547449-0b5e-4d56-a7cd-bd84f1605b5c
+
+	measure 'Description Status' =
+			
+			VAR MissingRate = [% Cases Missing Description]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MissingRate), BLANK(),
+			    MissingRate < 0.02, "🟢",
+			    MissingRate < 0.05, "🟡",
+			    "🔴"
+			)
+		lineageTag: 94200738-47c7-4487-af73-fda2ebf122dc
+
+	measure 'Case Details Status' =
+			
+			VAR MissingRate = [% Cases Missing Case Details]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(MissingRate), BLANK(),
+			    MissingRate < 0.02, "🟢",
+			    MissingRate < 0.05, "🟡",
+			    "🔴"
+			)
+		lineageTag: bccc81af-1bb0-426c-9a26-1edf4b1909c3
+
+	measure 'Cases Last 30 Days' =
+			
+			VAR StartDate = TODAY() - 30
+			VAR EndDate = TODAY() + 1
+			RETURN
+			CALCULATE(
+			    [Total Cases],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		formatString: 0
+		lineageTag: 1f1857a8-2fc7-4412-9914-60c36057b06b
+
+	measure 'Cases Previous 30 Days' =
+			
+			VAR StartDate = TODAY() - 60
+			VAR EndDate = TODAY() - 30
+			RETURN
+			CALCULATE(
+			    [Total Cases],
+			    FILTER(
+			        ALL('Case'[Case Created Date]),
+			        'Case'[Case Created Date] >= StartDate
+			            && 'Case'[Case Created Date] < EndDate
+			    )
+			)
+		formatString: 0
+		lineageTag: c8289b63-2ae9-4fe7-9219-239153d72f13
+
+	measure 'Case Volume Alert' =
+			
+			VAR CurrentCases = [Cases Last 30 Days]
+			VAR PreviousCases = [Cases Previous 30 Days]
+			
+			VAR Change =
+			    DIVIDE(
+			        CurrentCases - PreviousCases,
+			        PreviousCases
+			    )
+			
+			VAR CaseStatus =
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(Change), "",
+			        ABS(Change) < 0.15, "🟢",
+			        ABS(Change) < 0.30, "🟡",
+			        "🔴"
+			    )
+			
+			VAR Direction =
+			    IF(Change >= 0, "↑ +", "↓ ")
+			
+			RETURN
+			IF(
+			    ISBLANK(Change),
+			    BLANK(),
+			    CaseStatus & "  "
+			        & Direction
+			        & FORMAT(Change, "0.0%")
+			        & " vs. previous 30 days"
+			)
+		lineageTag: 8b378d9d-a53d-4d2c-bd7d-61f26e758681
+
+	column Id
+		dataType: string
+		lineageTag: cf7c0466-0d45-41c3-8299-47743647bd3b
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column CaseNumber
+		dataType: string
+		lineageTag: 1e6022f9-ee9f-44b7-929b-7a6b3d447916
+		summarizeBy: none
+		sourceColumn: CaseNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reason
+		dataType: string
+		lineageTag: de287f5e-4111-49f6-be91-394ba6e7ec21
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Origin
+		dataType: string
+		lineageTag: 88954c87-8846-49fc-bbff-8fbb0435643e
+		summarizeBy: none
+		sourceColumn: Origin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 79bf8545-addb-4c61-8a41-257ae1955f9d
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Case Created Date'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 27f1122e-a6f3-4222-a9d5-20399e26468b
+		summarizeBy: none
+		sourceColumn: Case Created Date
+
+		variation Variation
+			isDefault
+			relationship: ffdcd276-b784-4e63-90bf-a05fe3ba3f5d
+			defaultHierarchy: LocalDateTable_f83276c5-b4c9-4980-a276-36f2d3de61ba.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Reason__c
+		dataType: string
+		lineageTag: 6c4990ed-6c34-4f44-9cee-ec6be56f27d3
+		summarizeBy: none
+		sourceColumn: Case_Reason__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Details_Case_Reason__c
+		dataType: string
+		lineageTag: 06143d50-34c5-4924-8c6d-7f58e8d4b313
+		summarizeBy: none
+		sourceColumn: Details_Case_Reason__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outbound_Call__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ddc35788-6fee-4c34-a626-2c6686f3e960
+		summarizeBy: none
+		sourceColumn: Outbound_Call__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Description__c
+		dataType: string
+		lineageTag: a305ff63-d20e-40b4-bd40-795bc64de89a
+		summarizeBy: none
+		sourceColumn: Case_Description__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voice_Call__c
+		dataType: string
+		lineageTag: 6ab9011e-3af5-4495-9545-57cac169c11f
+		summarizeBy: none
+		sourceColumn: Voice_Call__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Owner_Name__c
+		dataType: string
+		lineageTag: db115839-c529-4264-bfee-55f19b5654f6
+		summarizeBy: none
+		sourceColumn: Case_Owner_Name__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversation_Type__c
+		dataType: string
+		lineageTag: b86d9b3c-984a-4254-a35c-493c7c3a1729
+		summarizeBy: none
+		sourceColumn: Conversation_Type__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Experience__c
+		dataType: string
+		lineageTag: 5d42f110-890c-4f68-a9d7-e7f0fae4dc77
+		summarizeBy: none
+		sourceColumn: Experience__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Conversation_By_Channel__c
+		dataType: string
+		lineageTag: c5f1d0b2-0177-414a-80c7-c4ff39a00817
+		summarizeBy: none
+		sourceColumn: Conversation_By_Channel__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interaction_Id__c
+		dataType: string
+		lineageTag: 29e62982-5e8d-4ed7-bca2-668ebe1cecf5
+		summarizeBy: none
+		sourceColumn: Interaction_Id__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountId
+		dataType: string
+		lineageTag: 184861a8-bc6c-4b20-af7c-a3957e0fce04
+		summarizeBy: none
+		sourceColumn: AccountId
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Quality Status' =
+			
+			IF(
+			    ISBLANK('Case'[Case_Reason__c])
+			    ||
+			    ISBLANK('Case'[Case_Description__c])
+			    ||
+			    ISBLANK('Case'[Conversation_Type__c])
+			    ||
+			    ISBLANK('Case'[AccountId])
+			    ||
+			    ISBLANK(RELATED('Account'[Name]))
+			    ||
+			    (
+			        ISBLANK('Case'[Details_Case_Reason__c])
+			        &&
+			        NOT(
+			            'Case'[Case_Reason__c] IN {
+			                "Marketing",
+			                "Complaint",
+			                "Order",
+			                "Application Support"
+			            }
+			        )
+			    ),
+			    "Missing Data",
+			    "Complete"
+			)
+		lineageTag: dce303eb-3929-41b3-a3d5-099cda113c01
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: b1460eb1-68af-4697-80d5-f93d191851a5
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_Number__c
+		dataType: string
+		lineageTag: 9fe036b2-1cf9-4113-bec7-481277f751b5
+		summarizeBy: none
+		sourceColumn: Account_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_affiliation__c
+		dataType: string
+		lineageTag: 30154318-fb69-496d-91d5-2165675657a3
+		summarizeBy: none
+		sourceColumn: Account_affiliation__c
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Case = m
+		mode: import
+		source =
+				let
+				    Quelle = Salesforce.Data("https://login.salesforce.com/", [ApiVersion=48]),
+				    Case1 = Quelle{[Name="Case"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(Case1,{"Id", "CaseNumber", "AccountId", "Status", "Reason", "Origin", "Description", "CreatedDate", "Case_Reason__c", "Details_Case_Reason__c", "Account_Number__c", "Outbound_Call__c", "Case_Description__c", "Account_affiliation__c", "Voice_Call__c", "Case_Owner_Name__c", "Conversation_Type__c", "Experience__c", "Conversation_By_Channel__c", "Interaction_Id__c"}),
+				    #"Umbenannte Spalten" = Table.RenameColumns(#"Removed Other Columns",{{"CreatedDate", "Case Created Date"}}),
+				    #"Filtered Rows" = Table.SelectRows(#"Umbenannte Spalten", each ([Origin] = "Chat" or [Origin] = "Phone")),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each [Case Created Date] >= #datetime(2026, 8, 24, 0, 0, 0)),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each ([Case_Owner_Name__c] <> "QA UK") and ([Interaction_Id__c] <> null) and ([Outbound_Call__c] = false)),
+				    #"Filtered Rows3" = Table.SelectRows(#"Filtered Rows2", each true),
+				    #"Merged Queries" = Table.NestedJoin(#"Filtered Rows3", {"AccountId"}, Account, {"Id"}, "Account", JoinKind.Inner)
+				in
+				    #"Merged Queries"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

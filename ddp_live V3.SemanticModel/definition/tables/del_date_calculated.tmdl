@@ -1,0 +1,43 @@
+table del_date_calculated
+
+	column delivery_date_calculated
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_date_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = delivery_date_calculated
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = Column1
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition del_date_calculated-113ed2c9-44f4-4902-ba9a-13f1ae1b0fa8 = query
+		mode: import
+		source
+			query = SELECT * FROM [del_date_calculated]
+			dataSource: 042413e4-341c-4084-880f-d3513d125971
+
+	annotation PBI_Id = 113fc972-3f13-4f06-8678-86a1ded0ed61
+
+	annotation LinkedQueryName = del_date_calculated
+

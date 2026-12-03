@@ -1,0 +1,93 @@
+table 'list of orders without Z1/W4'
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column sales_org
+		dataType: string
+		sourceProviderType: varchar(4)
+		summarizeBy: none
+		sourceColumn: sales_org
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = sales_org
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lab_id_rx
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lab_id_rx
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = lab_id_rx
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delivery_date_calculated
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_date_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = delivery_date_calculated
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'list of orders without Z1/W4-20200db6-d7a9-4191-afab-28c9ab1ac6be' = query
+		mode: import
+		source
+			query = SELECT * FROM [list of orders without Z1/W4]
+			dataSource: 28d3b4f5-cdc4-4f24-86f8-8fef9486458d
+
+	annotation PBI_Id = 94d9f4ab-5f7e-415c-949d-adad10bcf90d
+
+	annotation LinkedQueryName = list of orders without Z1/W4
+

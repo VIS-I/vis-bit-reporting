@@ -1,0 +1,27 @@
+table 'Data Quality Check'
+	lineageTag: 606071f3-8bfc-4476-a766-893ea9612e84
+
+	column 'Data Quality Check'
+		lineageTag: 87efad8a-8a49-4d93-81a7-fa7b34fd762e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data Quality Check]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Quality Check' = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				    "Data Quality Check", STRING,
+				    {
+				        {"Case Details"},
+				        {"Case Reason"},
+				        {"Conversation Type"},
+				        {"Description"}
+				    }
+				)
+
+	annotation PBI_Id = 15bfb9379cb44b0fbfbbec09b911134c
+

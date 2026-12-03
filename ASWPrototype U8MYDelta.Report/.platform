@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ASWPrototype U8MYDelta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "14eea636-1976-8abe-403f-e5cfd7be7b19"
+  }
+}

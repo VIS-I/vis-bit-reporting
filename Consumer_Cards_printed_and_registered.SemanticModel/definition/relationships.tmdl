@@ -1,0 +1,18 @@
+relationship 7545b11e-5376-4b98-956b-dc59899cf9d1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Registered orders'.datetime
+	toColumn: LocalDateTable_0b86626e-bb1f-4db1-879b-b3d82f114786.Date
+
+relationship cf75fa5e-a5b3-4346-9b43-b5b57be73544
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Registered orders'.datetime2
+	toColumn: LocalDateTable_926d1260-550f-40e8-a633-bdb75b8780d5.Date
+
+relationship 1d7fc827-aa36-4fcb-bc0f-e8e102930cb9
+	fromColumn: 'Registered orders'.customer_language
+	toColumn: 'Number of Printed Cards'.customer_language
+
+relationship 820a58bd-a71d-4624-8269-7ba7bffaba29
+	fromColumn: 'Registered orders'.customer_language
+	toColumn: 'Number of registered individual cards'.customer_language
+

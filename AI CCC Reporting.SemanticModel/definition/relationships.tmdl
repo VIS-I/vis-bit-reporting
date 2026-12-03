@@ -1,0 +1,42 @@
+relationship ffdcd276-b784-4e63-90bf-a05fe3ba3f5d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Case.'Case Created Date'
+	toColumn: LocalDateTable_f83276c5-b4c9-4980-a276-36f2d3de61ba.Date
+
+relationship aa17aea9-455b-4415-92bf-3ad7f9e096c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Feedback.CreatedDate
+	toColumn: LocalDateTable_45bc4ef0-a274-44e0-9c4c-5213873ed664.Date
+
+relationship 7f41dad8-1cd4-40dd-99c9-d1be2728e072
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Voice Call'.CreatedDate
+	toColumn: LocalDateTable_b799babb-5de3-42d0-b219-19edf2e7fd42.Date
+
+relationship 0ba4e777-dc3a-4b00-99a3-89674ad60299
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Experience.CreatedDate
+	toColumn: LocalDateTable_680bca29-2b1f-4af3-add4-e208b2e7fd72.Date
+
+relationship 8442d734-5f76-e823-de90-4b51ddbb9c91
+	fromColumn: Experience.genesysps__Case__c
+	toColumn: Case.Id
+
+relationship AutoDetected_23836eed-c213-4e36-b6e2-950d7387e249
+	crossFilteringBehavior: bothDirections
+	fromColumn: Case.AccountId
+	toColumn: Account.Id
+
+relationship 6fcabac2-4cd4-e244-042a-04f6d97bb47f
+	fromColumn: Feedback.Case__c
+	toColumn: Case.Id
+
+relationship 4ab234d6-ffda-254e-e988-28a3facf5428
+	fromColumn: 'Voice Call'.Related_Case__c
+	toColumn: Case.Id
+
+relationship 9ef1dbf6-c0eb-4600-be48-4a041738e90b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Last Updated'.LastUpdated
+	toColumn: LocalDateTable_9ff83696-deab-4455-af0d-94bcb2157fb4.Date
+

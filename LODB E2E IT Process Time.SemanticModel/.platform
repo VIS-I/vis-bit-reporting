@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "LODB E2E IT Process Time"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2f535f4b-5cf6-956e-4e7e-c581028f26dd"
+  }
+}

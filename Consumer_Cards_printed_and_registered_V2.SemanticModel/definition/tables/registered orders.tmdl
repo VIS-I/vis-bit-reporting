@@ -1,0 +1,145 @@
+table 'registered orders'
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column document
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: document
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = document
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_language
+		dataType: string
+		sourceProviderType: varchar(2)
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_number_sold_to
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: customer_number_sold_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = customer_number_sold_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_name
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime
+		dataType: dateTime
+		isNullable: false
+		formatString: dd-mmm-yy h:nn:ss
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: datetime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeCustom"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="dd-MMM-yy H:mm:ss" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Link = CONCATENATE("https://loi.lodb.org/#/order/detail/",'Registered orders'[lodb_order])
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+	hierarchy 'lodb_order Hierarchy'
+
+		level lodb_order
+			column: lodb_order
+
+		level customer_language
+			column: customer_language
+
+	partition 'registered orders-5a019301-c359-44bf-8030-c19d30d9540e' = query
+		mode: directQuery
+		source
+			query = ```
+				select los.lodb_order, lodm.document, locc.customer_language, locc.customer_number_sold_to, locc.customer_name, datetime
+				from lodb.lens_order_customer loc
+				join lodb.lens_order_status los
+				on loc.message = los.message
+				join lodb.lens_order_consumer_card locc
+				on loc.lodb_order = locc.lodb_order
+				join lodb.lens_order_document_map lodm
+				on loc.message = lodm.message
+				where customer_role = 8 and
+				loc.lodb_order in (
+				select lodb_order
+				from lodb.lens_order_status
+				where status_local = 'CM')
+				
+				```
+			dataSource: a8d419d0-08f3-44fa-bdbf-230b376fcbe9
+
+	annotation PBI_Id = dbcd1723-e868-46ca-b8d2-e43de439bec5
+
+	annotation LinkedQueryName = registered orders
+

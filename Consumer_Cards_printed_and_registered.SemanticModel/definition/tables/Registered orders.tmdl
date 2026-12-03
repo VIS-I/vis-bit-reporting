@@ -1,0 +1,137 @@
+table 'Registered orders'
+
+	column datetime
+		dataType: dateTime
+		formatString: dd-mmm-yy h:nn:ss
+		summarizeBy: none
+		sourceColumn: datetime
+
+		variation Variation
+			isDefault
+			relationship: 7545b11e-5376-4b98-956b-dc59899cf9d1
+			defaultHierarchy: LocalDateTable_0b86626e-bb1f-4db1-879b-b3d82f114786.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeCustom"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="dd-MMM-yy H:mm:ss" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column document
+		dataType: string
+		summarizeBy: none
+		sourceColumn: document
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = document
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_language
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_number_sold_to
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: customer_number_sold_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = customer_number_sold_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime2
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: datetime2
+
+		variation Variation
+			isDefault
+			relationship: cf75fa5e-a5b3-4346-9b43-b5b57be73544
+			defaultHierarchy: LocalDateTable_926d1260-550f-40e8-a633-bdb75b8780d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Link = CONCATENATE("https://loi.lodb.org/#/order/detail/",'Registered orders'[lodb_order])
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Registered orders-c6f393a2-b0d2-419d-b5ea-dfc33d6c8db8' = query
+		mode: import
+		source
+			query = SELECT * FROM [Registered orders]
+			dataSource: 5fc4e164-d1e7-4e5c-b617-b6e5f6b0446a
+
+	annotation PBI_Id = 14eab7a5-8c47-4540-b5ae-a1b6f74fd775
+
+	annotation LinkedQueryName = Registered orders
+

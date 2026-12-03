@@ -1,0 +1,88 @@
+table 'Voice Call'
+	lineageTag: dc088476-6cca-47f7-a731-b9d89398333a
+
+	column Id
+		dataType: string
+		lineageTag: b6b723ad-8fa6-4f80-9983-7ed50049f1cd
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreatedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9316d726-0386-4d1b-b73e-d46f204759c9
+		summarizeBy: none
+		sourceColumn: CreatedDate
+
+		variation Variation
+			isDefault
+			relationship: 7f41dad8-1cd4-40dd-99c9-d1be2728e072
+			defaultHierarchy: LocalDateTable_b799babb-5de3-42d0-b219-19edf2e7fd42.Datumshierarchie
+
+		annotation SummarizationSetBy = Automatic
+
+	column Case_Id__c
+		dataType: string
+		lineageTag: 15d675a7-bbb1-436c-867a-af52a77c6fc1
+		summarizeBy: none
+		sourceColumn: Case_Id__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Interaction_URL__c
+		dataType: string
+		lineageTag: cc884760-9048-4f19-bdf0-44b1ddfee473
+		summarizeBy: none
+		sourceColumn: Interaction_URL__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountId__c
+		dataType: string
+		lineageTag: fffc63a5-54a7-4323-8d51-181aeeeaf14e
+		summarizeBy: none
+		sourceColumn: AccountId__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_Number__c
+		dataType: string
+		lineageTag: 16bc27a6-a364-4b7d-adef-096756aa6ccc
+		summarizeBy: none
+		sourceColumn: Account_Number__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Abandoned__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c5522987-0611-4503-a44b-65fac3272eb2
+		summarizeBy: none
+		sourceColumn: Is_Abandoned__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Related_Case__c
+		dataType: string
+		lineageTag: da3b345f-4cf4-44ce-8239-04bb69b4e928
+		summarizeBy: none
+		sourceColumn: Related_Case__c
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Voice Call' = m
+		mode: import
+		source =
+				let
+				    Source = Salesforce.Data("https://login.salesforce.com/", [ApiVersion=48, CreateNavigationProperties=true]),
+				    VoiceCall = Source{[Name="VoiceCall"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(VoiceCall,{"Id", "CreatedDate", "Case_Id__c", "Related_Case__c", "Interaction_URL__c", "AccountId__c", "Account_Number__c", "Is_Abandoned__c"})
+				in
+				    #"Removed Other Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Exception
+

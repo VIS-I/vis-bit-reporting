@@ -1,0 +1,168 @@
+table Query1
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lodb_order_item
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order_item
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order_item
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column message
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(50)
+		summarizeBy: none
+		sourceColumn: message
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = message
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column system
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: system
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = system
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_local
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: status_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = status_local
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = Date
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column timezone
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(10)
+		summarizeBy: none
+		sourceColumn: timezone
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = timezone
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column description
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = description
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition Query1-f7786cd5-186e-4ded-930d-930210182dce = query
+		mode: directQuery
+		source
+			query = ```
+				select lodb_order, lodb_order_item, message, los.system, status_local, CONVERT(date, datetime) As Date, timezone, 
+				(case
+				when los.system = 1 THEN 'SAP P31'
+				when los.system = 9 THEN 'DERx manual workstation 1 noQR cards'
+				when los.system = 70 THEN 'DERx manual workstation 2 noQR cards'
+				when los.system = 79 THEN 'DERx manual workstation 1 QR cards'
+				when los.system = 80 THEN 'DERx manual workstation 2 QR cards'
+				when los.system = 81 THEN 'DERx packaging machine'
+				when los.system = 71 THEN 'HURx'
+				when los.system = 107 THEN 'PTRx'
+				when los.system = 82 THEN 'CNRx'
+				END) as 'description'
+				from lodb.lens_order_status los
+				join lodb.system_text st
+				on los.system = st.system
+				where (los.system in (select los.system from lodb.system where system_type = 6) or los.system = 1) 
+				and [status_local] in ('CCDS','CCP','NQCP')
+				```
+			dataSource: 3d104057-4f25-4afa-b1a0-3f43241d1528
+
+	annotation PBI_Id = 7c3f6e92-2465-4aa0-b3f0-86e37704e596
+
+	annotation LinkedQueryName = Query1
+

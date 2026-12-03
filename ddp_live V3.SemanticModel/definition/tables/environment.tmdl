@@ -1,0 +1,27 @@
+table environment
+
+	column environment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: environment
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = environment
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition environment-3ebe8b82-5073-4c8b-885a-c9903cdde7e5 = query
+		mode: import
+		source
+			query = SELECT * FROM [environment]
+			dataSource: 6d897a08-3464-499b-bea6-dd0ff4d9f91e
+
+	annotation PBI_Id = bf15613c-e3d5-4f22-9bf0-5af60ddae15e
+
+	annotation LinkedQueryName = environment
+

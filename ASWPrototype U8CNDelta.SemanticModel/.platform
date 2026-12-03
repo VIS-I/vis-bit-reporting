@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ASWPrototype U8CNDelta"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "10025e1f-a80f-aa5c-4ac7-a40bb418714f"
+  }
+}

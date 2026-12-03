@@ -1,0 +1,25 @@
+relationship cb0676ac-9c83-472f-b99a-48a774e8cc79
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'LODB E2E Process'.Step0RequestTimestamp
+	toColumn: LocalDateTable_33b676a0-1086-4ea7-89f3-35e6bacc20c4.Date
+
+relationship 42f990f5-06fd-48ad-a115-7c40dfc6f578
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'LODB E2E Process'.Step2ProcessedTimestamp
+	toColumn: LocalDateTable_50c65091-b45d-4e01-88fe-142e67290ce5.Date
+
+relationship e954d68d-40bc-410b-a8cb-8aca4ca86b74
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'LODB E2E Process'.Step0ProcessedTimestamp
+	toColumn: LocalDateTable_7319967e-3dfc-418f-b06a-af906a4c2402.Date
+
+relationship 59f827ca-a359-4f72-90df-8dcba0b15339
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'LODB E2E Process'.Step2ReceivedTimestamp
+	toColumn: LocalDateTable_b710d0a1-9aaf-4b6e-a02a-eb44df7258d8.Date
+
+relationship 9ab3a854-301f-4c2b-add4-59c4b54e6cbf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'LODB E2E Process'.CurrentTime
+	toColumn: LocalDateTable_ed4f1d2f-fc0b-4a35-9b10-342dc8a5f876.Date
+

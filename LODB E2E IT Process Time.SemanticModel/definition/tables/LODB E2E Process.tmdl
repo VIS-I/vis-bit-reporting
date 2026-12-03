@@ -1,0 +1,261 @@
+table 'LODB E2E Process'
+
+	column Step0RequestTimestamp
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Step0RequestTimestamp
+
+		variation Variation
+			isDefault
+			relationship: cb0676ac-9c83-472f-b99a-48a774e8cc79
+			defaultHierarchy: LocalDateTable_33b676a0-1086-4ea7-89f3-35e6bacc20c4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = Step0RequestTimestamp
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column operationName
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operationName
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = operationName
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column eventID
+		dataType: string
+		summarizeBy: none
+		sourceColumn: eventID
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = eventID
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Step2ProcessedTimestamp
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Step2ProcessedTimestamp
+
+		variation Variation
+			isDefault
+			relationship: 42f990f5-06fd-48ad-a115-7c40dfc6f578
+			defaultHierarchy: LocalDateTable_50c65091-b45d-4e01-88fe-142e67290ce5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = Step2ProcessedTimestamp
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column operationName1
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operationName1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = operationName1
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column eventID1
+		dataType: string
+		summarizeBy: none
+		sourceColumn: eventID1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = eventID1
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column SecondsStep0ToStep2 = DATEDIFF('LODB E2E Process'[Step0RequestTimestamp], 'LODB E2E Process'[Step2ProcessedTimestamp], SECOND)
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	column Step0ProcessedTimestamp
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Step0ProcessedTimestamp
+
+		variation Variation
+			isDefault
+			relationship: e954d68d-40bc-410b-a8cb-8aca4ca86b74
+			defaultHierarchy: LocalDateTable_7319967e-3dfc-418f-b06a-af906a4c2402.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = Step0ProcessedTimestamp
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Step2ReceivedTimestamp
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: Step2ReceivedTimestamp
+
+		variation Variation
+			isDefault
+			relationship: 59f827ca-a359-4f72-90df-8dcba0b15339
+			defaultHierarchy: LocalDateTable_b710d0a1-9aaf-4b6e-a02a-eb44df7258d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = Step2ReceivedTimestamp
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column operationName2
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operationName2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = operationName2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column eventID2
+		dataType: string
+		summarizeBy: none
+		sourceColumn: eventID2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = eventID2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column operationName3
+		dataType: string
+		summarizeBy: none
+		sourceColumn: operationName3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = operationName3
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column eventID3
+		dataType: string
+		summarizeBy: none
+		sourceColumn: eventID3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = eventID3
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column SecondsStep0StartToStep0Finish = DATEDIFF('LODB E2E Process'[Step0RequestTimestamp], 'LODB E2E Process'[Step0ProcessedTimestamp], SECOND)
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	column SecondsStep2StartToStep2Finish = DATEDIFF('LODB E2E Process'[Step2ReceivedTimestamp], 'LODB E2E Process'[Step2ProcessedTimestamp], SECOND)
+		formatString: 0
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+	column CurrentTime
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: CurrentTime
+
+		variation Variation
+			isDefault
+			relationship: 9ab3a854-301f-4c2b-add4-59c4b54e6cbf
+			defaultHierarchy: LocalDateTable_ed4f1d2f-fc0b-4a35-9b10-342dc8a5f876.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = CurrentTime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'LODB E2E Process-46dc1faf-6830-49d0-83ec-d244d4537410' = query
+		mode: import
+		source
+			query = SELECT * FROM [LODB E2E Process]
+			dataSource: 8436e5d7-6b5e-4268-b940-e119f6bead96
+
+	annotation PBI_Id = bf8ad146-09f8-4b30-8ee2-6ca73fcdeec3
+
+	annotation LinkedQueryName = LODB E2E Process
+

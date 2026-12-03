@@ -1,0 +1,35 @@
+table 'Created manual cards'
+
+	column 'Manual Created Cards'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Created manual cards-491a8d8e-0311-4042-849d-2038392f6b62' = query
+		mode: directQuery
+		source
+			query =
+				select los.lodb_order
+				from lodb.lens_order_status los
+				join lodb.lens_order_customer loc
+				on loc.message = los.message
+				where status_local = 'MCCDS' and customer_role = 8
+			dataSource: a8d419d0-08f3-44fa-bdbf-230b376fcbe9
+
+	annotation PBI_Id = ac92ea6e-5054-4227-9261-f1f3845a7077
+
+	annotation LinkedQueryName = Created manual cards
+

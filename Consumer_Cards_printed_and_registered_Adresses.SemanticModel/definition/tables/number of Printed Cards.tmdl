@@ -1,0 +1,52 @@
+table 'number of Printed Cards'
+
+	column customer_language
+		dataType: string
+		sourceProviderType: varchar(2)
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'number of Printed Cards-23a1e35b-414e-42bc-b6f5-91b0796db8a6' = query
+		mode: directQuery
+		source
+			query = ```
+				select customer_language, lodb_order
+				from lodb.lens_order_consumer_card
+				where consumer_card_type = 1
+				
+				
+				```
+			dataSource: bfe0f21f-6b0c-4710-a21d-d3b1230c3027
+
+	annotation PBI_Id = 8867f7d4-7b4c-4ffe-9bc1-5bd41b2ba10d
+
+	annotation LinkedQueryName = number of Printed Cards
+

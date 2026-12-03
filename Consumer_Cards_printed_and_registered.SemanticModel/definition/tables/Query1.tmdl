@@ -1,0 +1,28 @@
+table Query1
+
+	column Column1
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = Column1
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition Query1-55662065-d0c7-4d0d-a06a-2f939786b3f6 = query
+		mode: import
+		source
+			query = SELECT * FROM [Query1]
+			dataSource: 6afb5043-fa96-49dc-9356-7ec1a8376137
+
+	annotation PBI_Id = 250c22dd-d096-4f99-9a75-69824696bc4b
+
+	annotation LinkedQueryName = Query1
+

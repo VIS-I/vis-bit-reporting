@@ -1,0 +1,44 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.67.5404.801 (19.03)
+
+ref table 'list of orders without Z1/W4'
+ref table 'list of orders without order_type'
+ref table 'status in order_type which triggers new pred'
+ref table 'count of orders by prediction on order_type'
+ref table 'cout of order by event 2'
+ref table 'KPI 2 (delta)'
+ref table DateTableTemplate_6e7fdbf1-91f8-4ed9-9af3-992f4b28de0c
+ref table LocalDateTable_a842a6a5-3b87-4f63-be71-646686e6596a
+ref table LocalDateTable_c685b0be-89cd-4cb2-acea-9a4718880c17
+ref table 'KPI 1'
+ref table LocalDateTable_65cb8d8e-fed1-4d79-a15e-024957052e9a
+ref table LocalDateTable_994a2af4-5ae3-484f-a05b-a4ae51e4bc92
+ref table 'KPI 3'
+ref table LocalDateTable_7622d810-e151-4c25-8294-865d687e11da
+ref table LocalDateTable_ae691ba7-c3f5-479e-93db-6b3862e53986
+ref table 'KPI 1b'
+ref table LocalDateTable_b9a0453f-7f50-409b-9285-b8d41a535128
+ref table LocalDateTable_88265ad8-3e22-402f-8219-aaeb8bdfb6cb
+ref table LocalDateTable_eca908db-1e19-468d-a4e4-dca8526c05ca
+ref table LocalDateTable_b6aaeedd-829d-40d0-aded-60ca262ec266
+ref table del_date_calculated
+ref table loh_state
+ref table 'Average of delta between actual_end and planned_end'
+ref table 'frame to come'
+ref table LocalDateTable_77f006b3-d4af-4623-9b9d-51ffbab38167
+ref table LocalDateTable_3997d2e4-85ba-4867-8241-7424c061da02
+ref table 'delta between actual_end and planned_end'
+ref table LocalDateTable_b8fc53f5-61aa-4d92-aacb-c7e2ed5921a3
+ref table LocalDateTable_3967ad8e-100d-43ab-8361-7513cbe0433d
+ref table 'Time between two status'
+ref table LocalDateTable_afefba02-ad17-48f3-bda6-7ad7efdb484d
+ref table LocalDateTable_94aa0e54-a044-41dc-b58c-4d68228822e6
+ref table environment
+
+ref cultureInfo en-US
+

@@ -1,0 +1,134 @@
+table 'Time between two status'
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_to
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: status_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = status_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column actual_end
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: actual_end
+
+		variation Variation
+			isDefault
+			relationship: 327e91d9-c1be-4c5c-acc7-480aaee65043
+			defaultHierarchy: LocalDateTable_afefba02-ad17-48f3-bda6-7ad7efdb484d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = actual_end
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column actual_end2
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: actual_end2
+
+		variation Variation
+			isDefault
+			relationship: 2ccd3d3a-7b6c-4a93-8f2f-967de3f6dfc6
+			defaultHierarchy: LocalDateTable_94aa0e54-a044-41dc-b58c-4d68228822e6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = actual_end2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delta
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_from
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: status_from
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = status_from
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Time between two status-ea0182e6-16c6-4da1-ab69-bf7333ccfdbc' = query
+		mode: import
+		source
+			query = SELECT * FROM [Time between two status]
+			dataSource: bbd57213-7f8d-4661-9ab2-82bd3c92f651
+
+	annotation PBI_Id = f2f5b73b-a9c2-46bb-9ede-a7f426670cdf
+
+	annotation LinkedQueryName = Time between two status
+

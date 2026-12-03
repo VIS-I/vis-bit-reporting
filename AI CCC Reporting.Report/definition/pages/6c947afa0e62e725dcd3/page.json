@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "6c947afa0e62e725dcd3",
+  "displayName": "Case Raw Data",
+  "displayOption": "FitToPage",
+  "height": 1400,
+  "width": 1280,
+  "pageBinding": {
+    "name": "20db9ff6931c8c7c6912",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "193L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

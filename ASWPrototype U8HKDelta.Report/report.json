@@ -1,0 +1,90 @@
+{
+  "config": "{\"version\":\"3.6\",\"activeSectionIndex\":0,\"baseTheme\":\"CY17SU10\"}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "1200px-Zeiss_logo.svg9404916386561271.png",
+            "path": "1200px-Zeiss_logo.svg9404916386561271.png",
+            "type": 100
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    },
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "CY17SU10",
+            "path": "BaseThemes/CY17SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"04968f461865297ded00\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"z\":1,\"width\":1279.1236330498177,\"height\":33.244228432563794}}],\"singleVisual\":{\"visualType\":\"textbox\",\"objects\":{\"general\":[{\"properties\":{\"paragraphs\":[{\"textRuns\":[{\"value\":\"Order Confirmation Report V3\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\t\\tU8HK Delta Report\",\"textStyle\":{\"fontWeight\":\"bold\",\"fontFamily\":\"Arial\",\"fontSize\":\"16px\"}}]}]}}]}}}",
+          "filters": "[]",
+          "height": 33.24,
+          "width": 1279.12,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"32d93b8f246157df48f8\",\"layouts\":[{\"id\":0,\"position\":{\"x\":205.58930741190767,\"y\":122.47873633049818,\"z\":3,\"width\":1068.1895504252734,\"height\":587.8979343863913}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Query1.SSO\"},{\"queryRef\":\"Query1.date\"},{\"queryRef\":\"Query1.time\"},{\"queryRef\":\"Query1.timezone\"},{\"queryRef\":\"Query1.edi_code\"},{\"queryRef\":\"Query1.product_name\"},{\"queryRef\":\"Query1.ar_coating\"},{\"queryRef\":\"Query1.color\"},{\"queryRef\":\"Query1.side\"},{\"queryRef\":\"Sum(Query1.quantity)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query1\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"SSO\"},\"Name\":\"Query1.SSO\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"date\"},\"Name\":\"Query1.date\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"edi_code\"},\"Name\":\"Query1.edi_code\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"product_name\"},\"Name\":\"Query1.product_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"ar_coating\"},\"Name\":\"Query1.ar_coating\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"color\"},\"Name\":\"Query1.color\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"side\"},\"Name\":\"Query1.side\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"quantity\"},\"Name\":\"Sum(Query1.quantity)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"time\"},\"Name\":\"Query1.time\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"timezone\"},\"Name\":\"Query1.timezone\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"date\"}}}]},\"columnProperties\":{\"Query1.SSO\":{\"displayName\":\"HSO\"}},\"objects\":{\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'13'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 587.89,
+          "width": 1068.18,
+          "x": 205.58,
+          "y": 122.47,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"6887a05c4dea5f24a549\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1103.18347509113,\"y\":0,\"z\":2,\"width\":176.71931956257595,\"height\":101.48238153098421}}],\"singleVisual\":{\"visualType\":\"image\",\"objects\":{\"general\":[{\"properties\":{\"imageUrl\":{\"expr\":{\"ResourcePackageItem\":{\"PackageName\":\"RegisteredResources\",\"PackageType\":1,\"ItemName\":\"1200px-Zeiss_logo.svg9404916386561271.png\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 101.48,
+          "width": 176.71,
+          "x": 1103.18,
+          "y": 0.00,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"6a6fdb4a91a79fe0ac14\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20.121506682867558,\"y\":130.35236938031593,\"z\":4,\"width\":172.34507897934387,\"height\":100.6075334143378}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"Query1.date\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query1\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"date\"},\"Name\":\"Query1.date\"}]},\"columnProperties\":{\"Query1.date\":{\"displayName\":\"Date\"}}}}",
+          "filters": "[]",
+          "height": 100.60,
+          "width": 172.34,
+          "x": 20.12,
+          "y": 130.35,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"dbf078db98ba26e09428\",\"layouts\":[{\"id\":0,\"position\":{\"x\":981.5795868772783,\"y\":0,\"z\":5,\"width\":118.97934386391252,\"height\":55.9902794653706}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Application Status\",\"fontColor\":\"#000000\",\"fontSize\":\"10\",\"fontFamily\":\"Arial\"},\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"Min(Query2.status)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query2\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"status\"}},\"Function\":3},\"Name\":\"Min(Query2.status)\"}]},\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"labels\":[{\"properties\":{\"fontFamily\":{\"expr\":{\"Literal\":{\"Value\":\"'Arial'\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 55.99,
+          "width": 118.97,
+          "x": 981.57,
+          "y": 0.00,
+          "z": 5.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

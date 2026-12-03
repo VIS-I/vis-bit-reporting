@@ -1,0 +1,33 @@
+table 'Number of registered individual cards'
+
+	column 'Registered Cards'
+		dataType: string
+		sourceProviderType: varchar(2)
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Number of registered individual cards-4314a6a1-7440-4906-b9cb-6d8cc714242a' = query
+		mode: directQuery
+		source
+			query =
+				select customer_language
+				from lodb.lens_order_customer loc
+				join lodb.lens_order_consumer_card locc
+				on loc.lodb_order = locc.lodb_order
+				where customer_role = 8 and consumer_card_type = 1
+			dataSource: a8d419d0-08f3-44fa-bdbf-230b376fcbe9
+
+	annotation PBI_Id = b8f0c2f9-b7eb-4ff6-baa3-cf0b8d6be133
+
+	annotation LinkedQueryName = Number of registered individual cards
+

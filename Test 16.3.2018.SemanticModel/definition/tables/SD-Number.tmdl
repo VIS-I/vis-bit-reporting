@@ -1,0 +1,59 @@
+table SD-Number
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column SD-Number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SD-Number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = SD-Number
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column 'Query1.lodb_order'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: Query1.lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = Query1.lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition SD-Number-8d75686b-b036-438a-a7d9-9416456326a9 = query
+		mode: import
+		source
+			query = SELECT * FROM [SD-Number]
+			dataSource: b1517f51-bb3b-4e3d-bbeb-9e6c0e2af644
+
+	annotation PBI_Id = f9de73f6-2692-4707-9684-da4042f9ee78
+
+	annotation LinkedQueryName = SD-Number
+

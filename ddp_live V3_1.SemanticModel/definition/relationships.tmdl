@@ -1,0 +1,10 @@
+relationship 1d441f67-81f5-487f-af4b-e588ba304abe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 2 (delta)'.orig_planned_end
+	toColumn: LocalDateTable_a842a6a5-3b87-4f63-be71-646686e6596a.Date
+
+relationship 4ef27604-81b5-4c48-8309-10a59bb65272
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'KPI 2 (delta)'.real_end
+	toColumn: LocalDateTable_c685b0be-89cd-4cb2-acea-9a4718880c17.Date
+

@@ -1,0 +1,94 @@
+table 'cout of order by event 2'
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column event
+		dataType: int64
+		formatString: 0
+		sourceProviderType: tinyint
+		summarizeBy: sum
+		sourceColumn: event
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = event
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column state
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = state
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column plant_text
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant_text
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = plant_text
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'cout of order by event 2-72489578-f648-4e75-9181-1123127fcd54' = query
+		mode: import
+		source
+			query = SELECT * FROM [cout of order by event 2]
+			dataSource: e5e49a0e-4335-4abc-87c8-958f0595ae2c
+
+	annotation PBI_Id = b3cd37e2-945b-4786-af7a-79872d0e709c
+
+	annotation LinkedQueryName = cout of order by event 2
+

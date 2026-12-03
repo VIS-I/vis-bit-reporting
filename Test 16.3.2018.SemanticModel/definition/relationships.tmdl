@@ -1,0 +1,6 @@
+relationship d99e29cc-7e6e-450f-ac18-dde340e88bd1
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Query1.lodb_order
+	toColumn: SD-Number.lodb_order
+

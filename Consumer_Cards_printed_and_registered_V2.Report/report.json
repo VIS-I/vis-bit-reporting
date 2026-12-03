@@ -1,0 +1,160 @@
+{
+  "config": "{\"version\":\"3.12\",\"activeSectionIndex\":0,\"baseTheme\":\"CY18SU04\",\"defaultDrillFilterOtherVisuals\":true}",
+  "layoutOptimization": 0,
+  "pods": [
+    {
+      "boundSection": "ReportSection",
+      "name": "Pod"
+    },
+    {
+      "boundSection": "ReportSection882f11826fb35d1151be",
+      "name": "Pod1"
+    },
+    {
+      "boundSection": "ReportSectionce441b3a710e04d96750",
+      "name": "Pod2"
+    }
+  ],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "CY18SU04",
+            "path": "BaseThemes/CY18SU04.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Gesamt",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"184e42768004a0873639\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20.121506682867558,\"y\":6.1239368165249095,\"z\":1,\"width\":1069.9392466585664,\"height\":468.04374240583235}}],\"singleVisual\":{\"border\":{\"show\":false},\"stylePresetName\":\"Sparse\",\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"},{\"queryRef\":\"registered orders.customer_name\"},{\"queryRef\":\"Sum(registered orders.customer_number_sold_to)\"},{\"queryRef\":\"Sum(registered orders.lodb_order)\"},{\"queryRef\":\"registered orders.datetime\"},{\"queryRef\":\"registered orders.document\"},{\"queryRef\":\"registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(registered orders.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"registered orders.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(registered orders.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"registered orders.Link\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}},\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"199D\"}}}},\"selector\":{\"metadata\":\"registered orders.datetime\"}}]}}}",
+          "filters": "[]",
+          "height": 468.04,
+          "width": 1069.93,
+          "x": 20.12,
+          "y": 6.12,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"874520bc4dd6970fd240\",\"layouts\":[{\"id\":0,\"position\":{\"x\":285.2004860267315,\"y\":510.0364520048603,\"z\":4,\"width\":279.07654921020657,\"height\":203.83961117861483}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Count of registered Orders\",\"fontSize\":\"15\"},\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5},\"Name\":\"registered orders.customer_language\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'18'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 203.83,
+          "width": 279.07,
+          "x": 285.20,
+          "y": 510.03,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"992b3fe7bd2e0a79c617\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16.622114216281897,\"y\":503.037667071689,\"z\":3,\"width\":263.3292831105711,\"height\":203.83961117861483}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number Of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(Number Of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number Of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"Number Of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Printed Cards\"}},\"Function\":5},\"Name\":\"Sum(Number Of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"cardTitle\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'16'\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 203.83,
+          "width": 263.32,
+          "x": 16.62,
+          "y": 503.03,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"facf41d424304955a551\",\"layouts\":[{\"id\":0,\"position\":{\"x\":580.0243013365736,\"y\":514.4106925880924,\"z\":2,\"width\":347.314702308627,\"height\":153.97326852976914}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Manual Created Cards\",\"fontSize\":\"14\"},\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Sum(Created manual cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"c\",\"Entity\":\"Created manual cards\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Manual Created Cards\"}},\"Function\":2},\"Name\":\"Sum(Created manual cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"c\"}},\"Property\":\"Manual Created Cards\"}},\"Function\":2}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'18'\"}}}}}],\"categoryLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}},\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 153.97,
+          "width": 347.31,
+          "x": 580.02,
+          "y": 514.41,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Germany",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection882f11826fb35d1151be",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"184e42768004a0873639\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20.121506682867558,\"y\":6.1239368165249095,\"z\":1,\"width\":933.4629404617255,\"height\":468.04374240583235}}],\"singleVisual\":{\"border\":{\"show\":false},\"stylePresetName\":\"Sparse\",\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"},{\"queryRef\":\"registered orders.customer_name\"},{\"queryRef\":\"Sum(registered orders.customer_number_sold_to)\"},{\"queryRef\":\"Sum(registered orders.lodb_order)\"},{\"queryRef\":\"registered orders.datetime\"},{\"queryRef\":\"registered orders.document\"},{\"queryRef\":\"registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(registered orders.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"registered orders.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(registered orders.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"registered orders.Link\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}},\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 468.04,
+          "width": 933.46,
+          "x": 20.12,
+          "y": 6.12,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"840e9792273d0d11255a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":285.2004860267315,\"y\":510.0364520048603,\"z\":4,\"width\":279.07654921020657,\"height\":203.83961117861483}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Count of registered Orders\",\"fontSize\":\"15\"},\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5},\"Name\":\"registered orders.customer_language\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'18'\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+          "height": 203.83,
+          "width": 279.07,
+          "x": 285.20,
+          "y": 510.03,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"992b3fe7bd2e0a79c617\",\"layouts\":[{\"id\":0,\"position\":{\"x\":16.622114216281897,\"y\":503.037667071689,\"z\":3,\"width\":245.8323207776428,\"height\":203.83961117861483}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number Of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(Number Of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number Of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"Number Of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Printed Cards\"}},\"Function\":2},\"Name\":\"Sum(Number Of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"cardTitle\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'16'\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Number Of Printed Cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number Of Printed Cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 203.83,
+          "width": 245.83,
+          "x": 16.62,
+          "y": 503.03,
+          "z": 3.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Netherlands",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionce441b3a710e04d96750",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"184e42768004a0873639\",\"layouts\":[{\"id\":0,\"position\":{\"x\":20.121506682867558,\"y\":6.1239368165249095,\"z\":1,\"width\":933.4629404617255,\"height\":468.04374240583235}}],\"singleVisual\":{\"border\":{\"show\":false},\"stylePresetName\":\"Sparse\",\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"},{\"queryRef\":\"registered orders.customer_name\"},{\"queryRef\":\"Sum(registered orders.customer_number_sold_to)\"},{\"queryRef\":\"Sum(registered orders.lodb_order)\"},{\"queryRef\":\"registered orders.datetime\"},{\"queryRef\":\"registered orders.document\"},{\"queryRef\":\"registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(registered orders.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"registered orders.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(registered orders.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"registered orders.Link\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"values\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}},\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 468.04,
+          "width": 933.46,
+          "x": 20.12,
+          "y": 6.12,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"825b7f74b976498377ec\",\"layouts\":[{\"id\":0,\"position\":{\"x\":285.2004860267315,\"y\":510.0364520048603,\"z\":4,\"width\":279.07654921020657,\"height\":203.83961117861483}}],\"singleVisual\":{\"title\":{\"show\":true,\"text\":\"Count of registered Orders\",\"fontSize\":\"15\"},\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"registered orders.customer_language\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5},\"Name\":\"registered orders.customer_language\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}],\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'18'\"}}}}}]}}}",
+          "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+          "height": 203.83,
+          "width": 279.07,
+          "x": 285.20,
+          "y": 510.03,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"a78014fbce9d8b03e475\",\"layouts\":[{\"id\":0,\"position\":{\"x\":26.622114216281897,\"y\":513.0376670716889,\"z\":3,\"width\":263.3292831105711,\"height\":203.83961117861483}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number Of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(Number Of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number Of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"Number Of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Printed Cards\"}},\"Function\":5},\"Name\":\"Sum(Number Of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"cardTitle\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'16'\"}}}}}],\"categoryLabels\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Number Of Printed Cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number Of Printed Cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 203.83,
+          "width": 263.32,
+          "x": 26.62,
+          "y": 513.03,
+          "z": 3.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.61.5192.601 (18.08)
+
+ref table Query1
+ref table Query2
+
+ref cultureInfo en-US
+

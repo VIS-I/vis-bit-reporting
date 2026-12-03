@@ -1,0 +1,148 @@
+table 'frame to come'
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column system
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: system
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = system
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_local
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_local
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = status_local
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column system2
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: system2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = system2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_local2
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status_local2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = status_local2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: datetime
+
+		variation Variation
+			isDefault
+			relationship: 6b69359d-be25-4f85-937f-baf75df1f024
+			defaultHierarchy: LocalDateTable_77f006b3-d4af-4623-9b9d-51ffbab38167.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime2
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: datetime2
+
+		variation Variation
+			isDefault
+			relationship: 472e286e-1f91-41c0-9d4f-95a4dd84d24b
+			defaultHierarchy: LocalDateTable_3997d2e4-85ba-4867-8241-7424c061da02.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime2
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delta
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'frame to come-1386da06-c081-4be0-abb3-b46d13e64065' = query
+		mode: import
+		source
+			query = SELECT * FROM [frame to come]
+			dataSource: dd2ce240-cef9-47bd-9149-31e06f3d0003
+
+	annotation PBI_Id = 7cb6316f-6fc9-4380-a9dd-e20cc9418ec2
+
+	annotation LinkedQueryName = frame to come
+

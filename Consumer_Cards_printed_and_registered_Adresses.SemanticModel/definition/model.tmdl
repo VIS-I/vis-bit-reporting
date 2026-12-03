@@ -1,0 +1,17 @@
+model Model
+	defaultMode: directQuery
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.72.5556.701 (19.08)
+
+ref table 'number of Printed Cards'
+ref table 'Manual registered Cards'
+ref table 'Registered Cards'
+ref table BusinessPartnerAdress
+ref table 'Registered Numbers_Adress'
+ref table 'Registered Numbers_Adress_Name'
+
+ref cultureInfo en-US
+

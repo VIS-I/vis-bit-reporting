@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.58.5103.501 (PBIDesktop)
+
+ref table 'LODB E2E Process'
+ref table DateTableTemplate_b557d752-91b5-4634-a451-16c9bda5533f
+ref table LocalDateTable_33b676a0-1086-4ea7-89f3-35e6bacc20c4
+ref table LocalDateTable_50c65091-b45d-4e01-88fe-142e67290ce5
+ref table LocalDateTable_7319967e-3dfc-418f-b06a-af906a4c2402
+ref table LocalDateTable_b710d0a1-9aaf-4b6e-a02a-eb44df7258d8
+ref table LocalDateTable_ed4f1d2f-fc0b-4a35-9b10-342dc8a5f876
+

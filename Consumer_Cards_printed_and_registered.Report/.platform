@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Consumer_Cards_printed_and_registered"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2a9050d3-1809-82a7-4e1c-1c3a2dd9ca64"
+  }
+}

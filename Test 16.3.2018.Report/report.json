@@ -1,0 +1,73 @@
+{
+  "config": "{\"version\":\"3.6\",\"activeSectionIndex\":0,\"baseTheme\":\"CY17SU10\"}",
+  "filters": "[]",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "CY17SU10",
+            "path": "BaseThemes/CY17SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    },
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "PBI_CV_73744D90_4DC9_4F18_8BA5_EE8FA5C98035.pbiviz.json",
+            "path": "PBI_CV_73744D90_4DC9_4F18_8BA5_EE8FA5C98035.pbiviz.json",
+            "type": 5
+          }
+        ],
+        "name": "PBI_CV_73744D90_4DC9_4F18_8BA5_EE8FA5C98035",
+        "type": 0
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Page 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"c8013c7572127c925665\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":0,\"width\":100,\"height\":40,\"z\":4}}],\"singleVisual\":{\"visualType\":\"basicShape\",\"visualLink\":{\"show\":true,\"type\":\"Back\"},\"objects\":{\"general\":[{\"properties\":{\"shapeType\":{\"expr\":{\"Literal\":{\"Value\":\"'arrowbutton'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 40.00,
+          "width": 100.00,
+          "x": 0.00,
+          "y": 0.00,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"cbaffbfc2ec77f274cd2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":19.246658566221143,\"y\":7.87363304981774,\"z\":1,\"width\":959.7083839611179,\"height\":310.57108140947753}}],\"singleVisual\":{\"border\":{\"show\":true},\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Query1.customer_name\"},{\"queryRef\":\"Query1.country_code (groups) 2\"},{\"queryRef\":\"Query1.customer_number\"},{\"queryRef\":\"SD-Number.SD-Number\"},{\"queryRef\":\"Min(Query1.lodb_order)\"},{\"queryRef\":\"Query1.consumer_card_nr\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query1\"},{\"Name\":\"s\",\"Entity\":\"SD-Number\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"consumer_card_nr\"},\"Name\":\"Query1.consumer_card_nr\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"lodb_order\"},\"Name\":\"Min(Query1.lodb_order)\"},{\"GroupRef\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"country_code (groups) 2\",\"GroupedColumns\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"country_code\"}}]},\"Name\":\"Query1.country_code (groups) 2\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"customer_name\"},\"Name\":\"Query1.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"customer_number\"},\"Name\":\"Query1.customer_number\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"s\"}},\"Property\":\"SD-Number\"}},\"Function\":3},\"Name\":\"SD-Number.SD-Number\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"lodb_order\"}},\"Function\":3}}}]},\"showAllRoles\":[\"Values\"]}}",
+          "filters": "[{\"expression\":{\"GroupRef\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Query1\"}},\"Property\":\"country_code (groups) 2\",\"GroupedColumns\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Query1\"}},\"Property\":\"country_code\"}}]}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query1\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"country_code (groups) 2\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE & LU'\"}}],[{\"Literal\":{\"Value\":\"'NL'\"}}],[{\"Literal\":{\"Value\":\"'(Blank)'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 310.57,
+          "width": 959.70,
+          "x": 19.24,
+          "y": 7.87,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"d6e55afd334f07759ed7\",\"layouts\":[{\"id\":0,\"position\":{\"x\":985.0789793438639,\"y\":6.998784933171325,\"z\":3,\"width\":290.44957472660997,\"height\":312.3207776427704}}],\"singleVisual\":{\"border\":{\"show\":true},\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Query1.country_code (groups)\"},{\"queryRef\":\"Count(Query1.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"q\",\"Entity\":\"Query1\"}],\"Select\":[{\"GroupRef\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"country_code (groups)\",\"GroupedColumns\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"country_code\"}}]},\"Name\":\"Query1.country_code (groups)\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"q\"}},\"Property\":\"lodb_order\"}},\"Function\":2},\"Name\":\"Count(Query1.lodb_order)\"}]},\"objects\":{}}}",
+          "filters": "[]",
+          "height": 312.32,
+          "width": 290.44,
+          "x": 985.07,
+          "y": 6.99,
+          "z": 3.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

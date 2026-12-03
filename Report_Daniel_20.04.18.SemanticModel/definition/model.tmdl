@@ -1,0 +1,15 @@
+model Model
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.52.4921.461 (PBIDesktop)
+
+ref table 'Number of Printed Cards'
+ref table DateTableTemplate_95d0b393-4d9d-41cd-b9b8-4a35a320998f
+ref table 'Number of Manual Cards'
+ref table 'Number of registered individual cards'
+ref table 'Registered orders'
+ref table LocalDateTable_48c3904a-1183-4a88-96ba-3a890010dd9a
+ref table Query1
+

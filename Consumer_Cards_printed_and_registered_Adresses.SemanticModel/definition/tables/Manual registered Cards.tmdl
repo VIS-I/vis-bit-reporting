@@ -1,0 +1,37 @@
+table 'Manual registered Cards'
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Manual registered Cards-4b1f87d9-2d6a-4b15-9189-3d13e8611d3e' = query
+		mode: directQuery
+		source
+			query = ```
+				select los.lodb_order
+				from lodb.lens_order_status los
+				join lodb.lens_order_customer loc
+				on loc.message = los.message
+				where status_local = 'MCCDS' and customer_role = 8
+				
+				```
+			dataSource: bfe0f21f-6b0c-4710-a21d-d3b1230c3027
+
+	annotation PBI_Id = 669be22a-96d2-4f76-a499-665a8dc1b075
+
+	annotation LinkedQueryName = Manual registered Cards
+

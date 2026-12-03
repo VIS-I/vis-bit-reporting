@@ -1,0 +1,115 @@
+table 'list of orders without order_type'
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column sales_org
+		dataType: string
+		sourceProviderType: varchar(4)
+		summarizeBy: none
+		sourceColumn: sales_org
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = sales_org
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: de8ed972-8c74-4f06-b9b0-3502a2eaea55
+			defaultHierarchy: LocalDateTable_88265ad8-3e22-402f-8219-aaeb8bdfb6cb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = date
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column lab_id_rx
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lab_id_rx
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = lab_id_rx
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delivery_date_calculated
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_date_calculated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = delivery_date_calculated
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'list of orders without order_type-c6c3d749-db07-4175-bd15-bca69ac8b0dc' = query
+		mode: import
+		source
+			query = SELECT * FROM [list of orders without order_type]
+			dataSource: 673185de-2c24-49a4-b4c1-1a20e0ca2237
+
+	annotation PBI_Id = 6c7a0ed8-ce59-47c6-a2ef-17e70bc3b9f3
+
+	annotation LinkedQueryName = list of orders without order_type
+

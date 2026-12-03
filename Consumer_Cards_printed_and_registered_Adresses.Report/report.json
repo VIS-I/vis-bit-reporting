@@ -1,0 +1,164 @@
+{
+  "config": "{\"version\":\"3.24\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY18SU04\",\"version\":\"3.18\",\"type\":2}},\"activeSectionIndex\":0,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true},\"objects\":{\"outspacePane\":[{\"properties\":{\"expanded\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "pods": [
+    {
+      "boundSection": "ReportSectionef53ab60adabb1bab627",
+      "config": "{}",
+      "name": "Pod"
+    },
+    {
+      "boundSection": "ReportSection6a695d0ca96799e76b07",
+      "config": "{}",
+      "name": "Pod1"
+    },
+    {
+      "boundSection": "ReportSection0c43ba0aece342882c91",
+      "config": "{}",
+      "name": "Pod2"
+    }
+  ],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY18SU04",
+            "path": "BaseThemes/CY18SU04.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Netherlands",
+      "displayOption": 1,
+      "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered Numbers_Adress_Name\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+      "height": 720.00,
+      "name": "ReportSection0c43ba0aece342882c91",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"12fba48ccc801b75000c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":8,\"y\":24,\"z\":0,\"width\":1248,\"height\":440}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered Numbers_Adress_Name.customer_language\"},{\"queryRef\":\"Registered Numbers_Adress_Name.customer_name\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"queryRef\":\"Registered Numbers_Adress_Name.first_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.last_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.zip\"},{\"queryRef\":\"Registered Numbers_Adress_Name.city\"},{\"queryRef\":\"Registered Numbers_Adress_Name.street\"},{\"queryRef\":\"Registered Numbers_Adress_Name.house_number\"},{\"queryRef\":\"Registered Numbers_Adress_Name.datetime\"},{\"queryRef\":\"Registered Numbers_Adress_Name.document\"},{\"queryRef\":\"Registered Numbers_Adress_Name.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"city\"},\"Name\":\"Registered Numbers_Adress_Name.city\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered Numbers_Adress_Name.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered Numbers_Adress_Name.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"Registered Numbers_Adress_Name.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered Numbers_Adress_Name.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"house_number\"},\"Name\":\"Registered Numbers_Adress_Name.house_number\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered Numbers_Adress_Name.Link\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"street\"},\"Name\":\"Registered Numbers_Adress_Name.street\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"zip\"},\"Name\":\"Registered Numbers_Adress_Name.zip\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"first_name\"},\"Name\":\"Registered Numbers_Adress_Name.first_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"last_name\"},\"Name\":\"Registered Numbers_Adress_Name.last_name\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"first_name\"}}}]},\"columnProperties\":{\"Registered Numbers_Adress_Name.first_name\":{\"displayName\":\"Customer_First_Name\"},\"Registered Numbers_Adress_Name.last_name\":{\"displayName\":\"Customer_Last_Name\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"189.11926864067925D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_name\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"139.2109703898117D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.street\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"112.0182839830195D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.city\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"83.03684980007398D\"}}}},\"selector\":{\"metadata\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"48.53220834581036D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.house_number\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"50.66047806098184D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.zip\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"93.43122368815064D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_language\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"67.04585087456624D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.first_name\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"83.93586514241426D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.last_name\"}}],\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'11'\"}}}}}],\"total\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}}}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'Sparse'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered Numbers_Adress_Name\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 440.00,
+          "width": 1248.00,
+          "x": 8.00,
+          "y": 24.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"19002ff69c255d0724e3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":296,\"y\":488,\"z\":2000,\"width\":200,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'25'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of registered orders'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 200.00,
+          "width": 200.00,
+          "x": 296.00,
+          "y": 488.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"6b42b8e3cb04b845184e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":488,\"z\":1000,\"width\":300,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"number of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(number of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"number of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"number of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"Sum(number of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of Printed Cards'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"number of Printed Cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"number of Printed Cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 200.00,
+          "width": 300.00,
+          "x": 0.00,
+          "y": 488.00,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Germany",
+      "displayOption": 1,
+      "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered Numbers_Adress_Name\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+      "height": 720.00,
+      "name": "ReportSection6a695d0ca96799e76b07",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"12fba48ccc801b75000c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":8,\"y\":24,\"z\":0,\"width\":1248,\"height\":440}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered Numbers_Adress_Name.customer_language\"},{\"queryRef\":\"Registered Numbers_Adress_Name.customer_name\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"queryRef\":\"Registered Numbers_Adress_Name.first_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.last_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.zip\"},{\"queryRef\":\"Registered Numbers_Adress_Name.city\"},{\"queryRef\":\"Registered Numbers_Adress_Name.street\"},{\"queryRef\":\"Registered Numbers_Adress_Name.house_number\"},{\"queryRef\":\"Registered Numbers_Adress_Name.datetime\"},{\"queryRef\":\"Registered Numbers_Adress_Name.document\"},{\"queryRef\":\"Registered Numbers_Adress_Name.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"city\"},\"Name\":\"Registered Numbers_Adress_Name.city\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered Numbers_Adress_Name.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered Numbers_Adress_Name.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"Registered Numbers_Adress_Name.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered Numbers_Adress_Name.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"house_number\"},\"Name\":\"Registered Numbers_Adress_Name.house_number\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered Numbers_Adress_Name.Link\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"street\"},\"Name\":\"Registered Numbers_Adress_Name.street\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"zip\"},\"Name\":\"Registered Numbers_Adress_Name.zip\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"last_name\"},\"Name\":\"Registered Numbers_Adress_Name.last_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"first_name\"},\"Name\":\"Registered Numbers_Adress_Name.first_name\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"}}}]},\"columnProperties\":{\"Registered Numbers_Adress_Name.first_name\":{\"displayName\":\"Customer_First_Name\"},\"Registered Numbers_Adress_Name.last_name\":{\"displayName\":\"Customer_Last_Name\"}},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"231.39437388807667D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_name\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"139.2109703898117D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.street\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"112.0182839830195D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.city\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"83.03684980007398D\"}}}},\"selector\":{\"metadata\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"48.53220834581036D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.house_number\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"60.84416339328178D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_language\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"80.53220834581036D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.first_name\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"64.55977523735712D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.last_name\"}}],\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'11'\"}}}}}],\"total\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}}}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'Sparse'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered Numbers_Adress_Name\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 440.00,
+          "width": 1248.00,
+          "x": 8.00,
+          "y": 24.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"19002ff69c255d0724e3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":296,\"y\":488,\"z\":2000,\"width\":200,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'25'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of registered orders'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 200.00,
+          "width": 200.00,
+          "x": 296.00,
+          "y": 488.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"6b42b8e3cb04b845184e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":488,\"z\":1000,\"width\":300,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"number of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(number of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"number of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"number of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"Sum(number of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of Printed Cards'\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"number of Printed Cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"number of Printed Cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 200.00,
+          "width": 300.00,
+          "x": 0.00,
+          "y": 488.00,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Gesamt",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionef53ab60adabb1bab627",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"12fba48ccc801b75000c\",\"layouts\":[{\"id\":0,\"position\":{\"x\":8,\"y\":24,\"z\":0,\"width\":1248,\"height\":440}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered Numbers_Adress_Name.customer_language\"},{\"queryRef\":\"Registered Numbers_Adress_Name.customer_name\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"queryRef\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"queryRef\":\"Registered Numbers_Adress_Name.first_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.last_name\"},{\"queryRef\":\"Registered Numbers_Adress_Name.zip\"},{\"queryRef\":\"Registered Numbers_Adress_Name.city\"},{\"queryRef\":\"Registered Numbers_Adress_Name.street\"},{\"queryRef\":\"Registered Numbers_Adress_Name.house_number\"},{\"queryRef\":\"Registered Numbers_Adress_Name.datetime\"},{\"queryRef\":\"Registered Numbers_Adress_Name.document\"},{\"queryRef\":\"Registered Numbers_Adress_Name.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"city\"},\"Name\":\"Registered Numbers_Adress_Name.city\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered Numbers_Adress_Name.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered Numbers_Adress_Name.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"},\"Name\":\"Registered Numbers_Adress_Name.datetime\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered Numbers_Adress_Name.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"house_number\"},\"Name\":\"Registered Numbers_Adress_Name.house_number\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered Numbers_Adress_Name.Link\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"},\"Name\":\"Sum(Registered Numbers_Adress_Name.lodb_order)\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"street\"},\"Name\":\"Registered Numbers_Adress_Name.street\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"zip\"},\"Name\":\"Registered Numbers_Adress_Name.zip\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"last_name\"},\"Name\":\"Registered Numbers_Adress_Name.last_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"first_name\"},\"Name\":\"Registered Numbers_Adress_Name.first_name\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"datetime\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"columnWidth\":[{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"212.8990153423403D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_name\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"139.2109703898117D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.street\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"112.0182839830195D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.city\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"83.03684980007398D\"}}}},\"selector\":{\"metadata\":\"Sum(Registered Numbers_Adress_Name.customer_number_sold_to)\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"48.53220834581036D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.house_number\"}},{\"properties\":{\"value\":{\"expr\":{\"Literal\":{\"Value\":\"59.963432033961006D\"}}}},\"selector\":{\"metadata\":\"Registered Numbers_Adress_Name.customer_language\"}}],\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'11'\"}}}}}],\"total\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'12'\"}}}}}],\"grid\":[{\"properties\":{\"gridVertical\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"gridHorizontal\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]},\"vcObjects\":{\"stylePreset\":[{\"properties\":{\"name\":{\"expr\":{\"Literal\":{\"Value\":\"'Sparse'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 440.00,
+          "width": 1248.00,
+          "x": 8.00,
+          "y": 24.00,
+          "z": 0.00
+        },
+        {
+          "config": "{\"name\":\"19002ff69c255d0724e3\",\"layouts\":[{\"id\":0,\"position\":{\"x\":296,\"y\":488,\"z\":2000,\"width\":200,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered Numbers_Adress_Name\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"CountNonNull(Registered Numbers_Adress_Name.lodb_order)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"lodb_order\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'25'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Coundt of registered orders'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 200.00,
+          "width": 200.00,
+          "x": 296.00,
+          "y": 488.00,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"1c5a101610b9b31a3843\",\"layouts\":[{\"id\":0,\"position\":{\"x\":488,\"y\":488,\"z\":3000,\"width\":200,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"CountNonNull(Manual registered Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"m\",\"Entity\":\"Manual registered Cards\"}],\"Select\":[{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"CountNonNull(Manual registered Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"m\"}},\"Property\":\"lodb_order\"}},\"Function\":5}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'25'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of Manual Created Cards'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 200.00,
+          "width": 200.00,
+          "x": 488.00,
+          "y": 488.00,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"6b42b8e3cb04b845184e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":488,\"z\":1000,\"width\":300,\"height\":200}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"number of Printed Cards.customer_language\"},{\"queryRef\":\"Sum(number of Printed Cards.lodb_order)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"number of Printed Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"},\"Name\":\"number of Printed Cards.customer_language\"},{\"Aggregation\":{\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"lodb_order\"}},\"Function\":5},\"Name\":\"Sum(number of Printed Cards.lodb_order)\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"dataLabels\":[{\"properties\":{\"fontSize\":{\"expr\":{\"Literal\":{\"Value\":\"'15'\"}}}}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"text\":{\"expr\":{\"Literal\":{\"Value\":\"'Count of Printed Cards'\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 200.00,
+          "width": 300.00,
+          "x": 0.00,
+          "y": 488.00,
+          "z": 1000.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

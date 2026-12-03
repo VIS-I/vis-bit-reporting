@@ -1,0 +1,11 @@
+model Model
+	culture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBIDesktopVersion = 2.52.4921.461 (PBIDesktop)
+
+ref table Query1
+ref table DateTableTemplate_0a281464-b0f6-4338-9777-6ce7c4d017b2
+ref table SD-Number
+

@@ -1,0 +1,164 @@
+table Query1
+
+	column lodb_order
+		dataType: string
+		summarizeBy: none
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column country_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: country_code
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = country_code
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Query1","TableItemName":"country_code (groups)","ObjectType":4},"LinkType":"UsedInGroup"},{"LinkTarget":{"TableName":"Query1","TableItemName":"country_code (groups) 2","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column consumer_card_nr
+		dataType: string
+		summarizeBy: none
+		sourceColumn: consumer_card_nr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = consumer_card_nr
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column 'country_code (groups)' =
+			SWITCH(
+			  TRUE,
+			  ISBLANK('Query1'[country_code]),
+			  "(Blank)",
+			  'Query1'[country_code] IN {"DE",
+			    "LU"},
+			  "DE & LU",
+			  'Query1'[country_code]
+			)
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Query1"
+				          }
+				        },
+				        "Property": "country_code"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"q","Entity":"Query1"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"q"}},"Property":"country_code"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"DE & LU","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"q"}},"Property":"country_code"}}],"Values":[[{"Literal":{"Value":"'DE'"}}],[{"Literal":{"Value":"'LU'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+	column 'country_code (groups) 2' =
+			SWITCH(
+			  TRUE,
+			  ISBLANK('Query1'[country_code]),
+			  "(Blank)",
+			  'Query1'[country_code] IN {"DE",
+			    "LU"},
+			  "DE & LU",
+			  'Query1'[country_code]
+			)
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Query1"
+				          }
+				        },
+				        "Property": "country_code"
+				      }
+				    }
+				  ]
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"q","Entity":"Query1"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"q"}},"Property":"country_code"}}],"GroupItems":[{"DisplayName":"(Blank)","BlankDefaultPlaceholder":true},{"DisplayName":"DE & LU","Expression":{"In":{"Expressions":[{"Column":{"Expression":{"SourceRef":{"Source":"q"}},"Property":"country_code"}}],"Values":[[{"Literal":{"Value":"'DE'"}}],[{"Literal":{"Value":"'LU'"}}]]}}}]}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+	column customer_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = customer_number
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition Query1-9ad4fa08-22c2-4dd8-bcac-56f584aa3ce8 = query
+		mode: import
+		source
+			query = SELECT * FROM [Query1]
+			dataSource: 8b859fbd-c0fd-4b67-b0f9-6bebb537aae5
+
+	annotation PBI_Id = a192f1a6-b2a8-42a0-b811-22a0c91303dd
+
+	annotation LinkedQueryName = Query1
+

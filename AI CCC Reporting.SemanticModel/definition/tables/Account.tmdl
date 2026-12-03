@@ -1,0 +1,69 @@
+table Account
+	lineageTag: dae96810-9856-43b6-a5cd-1a6d60b5885c
+
+	column Id
+		dataType: string
+		lineageTag: 6682efee-40b8-416e-8869-589e76e4ea3f
+		summarizeBy: none
+		sourceColumn: Id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		dataType: string
+		lineageTag: 91bc7163-27b0-4d24-8448-d93d69516a8d
+		summarizeBy: none
+		sourceColumn: Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumber
+		dataType: string
+		lineageTag: 0b465c8b-102d-4da9-bfb3-e4ff9a3101dd
+		summarizeBy: none
+		sourceColumn: AccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sales_Organization__c
+		dataType: string
+		lineageTag: b91035ad-6135-4402-a24b-c0ff0b59c269
+		summarizeBy: none
+		sourceColumn: Sales_Organization__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Account_Name_3__c
+		dataType: string
+		lineageTag: f4388ffa-9df6-4bad-afb2-6be94e7f5900
+		summarizeBy: none
+		sourceColumn: Account_Name_3__c
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pilot_Customer__c
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1049ea4c-6cc3-4f79-8a30-83345b20f60e
+		summarizeBy: none
+		sourceColumn: Pilot_Customer__c
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Account = m
+		mode: import
+		source =
+				let
+				    Quelle = Salesforce.Data("https://login.salesforce.com/", [ApiVersion=48]),
+				    Account1 = Quelle{[Name="Account"]}[Data],
+				    #"Removed Other Columns" = Table.SelectColumns(Account1,{"Id", "Name", "AccountNumber", "Sales_Organization__c", "Account_Name_3__c", "Pilot_Customer__c"}),
+				    #"Filtered Rows" = Table.SelectRows(#"Removed Other Columns", each ([Sales_Organization__c] = "0301")),
+				    #"Filtered Rows1" = Table.SelectRows(#"Filtered Rows", each not Text.Contains([Name], "test")),
+				    #"Filtered Rows2" = Table.SelectRows(#"Filtered Rows1", each ([Pilot_Customer__c] = true))
+				in
+				    #"Filtered Rows2"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Consumer_Cards_printed_and_registered_V2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e2184f6-4940-ba7a-4417-2fed04813422"
+  }
+}

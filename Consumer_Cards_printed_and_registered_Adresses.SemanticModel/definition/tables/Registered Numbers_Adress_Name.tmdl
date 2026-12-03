@@ -1,0 +1,262 @@
+table 'Registered Numbers_Adress_Name'
+
+	column lodb_order
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column datetime
+		dataType: dateTime
+		isNullable: false
+		formatString: dd-mmm-yy h:nn:ss
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: datetime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeCustom"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="dd-MMM-yy H:mm:ss" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = datetime
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column document
+		dataType: string
+		isNullable: false
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: document
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = document
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_language
+		dataType: string
+		sourceProviderType: varchar(2)
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_number_sold_to
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: customer_number_sold_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = customer_number_sold_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column customer_name
+		dataType: string
+		sourceProviderType: varchar(255)
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column business_partner
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: business_partner
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = business_partner
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column city
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = city
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column zip
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: zip
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = zip
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column street
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: street
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = street
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column house_number
+		dataType: string
+		sourceProviderType: nvarchar(10)
+		summarizeBy: none
+		sourceColumn: house_number
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = house_number
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column first_name
+		dataType: string
+		isNullable: false
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = first_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column last_name
+		dataType: string
+		sourceProviderType: nvarchar(255)
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = last_name
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column Link = CONCATENATE("https://loi.lodb.org/#/order/detail/",'Registered Numbers_Adress_Name'[lodb_order])
+		dataCategory: WebUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+	partition 'Registered Numbers_Adress_Name-f648acf1-c657-45d4-840e-643600127ea0' = query
+		mode: directQuery
+		source
+			query = ```
+				select los.lodb_order, los.datetime, lodm.document, locc.customer_language, locc.customer_number_sold_to, locc.customer_name, bp.business_partner, bpa.city, bpa.zip, bpa.street, bpa.house_number, bpi.first_name, bpi.last_name
+				from lodb.lens_order_customer loc
+				join lodb.lens_order_status los
+				on loc.message = los.message
+				join lodb.lens_order_consumer_card locc
+				on loc.lodb_order = locc.lodb_order
+				join lodb.lens_order_document_map lodm
+				on loc.message = lodm.message
+				left join bp.business_partner bp
+				on loc.business_partner = bp.business_partner
+				left join bp.business_partner_address bpa
+				on loc.business_partner = bpa.business_partner
+				left join bp.business_partner_individual bpi
+				on loc.business_partner = bpi.business_partner
+				where customer_role = 8 and
+				loc.lodb_order in (
+				select lodb_order
+				from lodb.lens_order_status
+				where status_local = 'CM')
+				
+				
+				
+				```
+			dataSource: bfe0f21f-6b0c-4710-a21d-d3b1230c3027
+
+	annotation PBI_Id = 417657f6-2de3-42b6-bb62-cca4cb7bc93d
+
+	annotation LinkedQueryName = Registered Numbers_Adress_Name
+

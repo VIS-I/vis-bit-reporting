@@ -1,0 +1,277 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "43f36eedf7208afeafdd",
+  "position": {
+    "x": 30.000000000000004,
+    "y": 1195.7142857142858,
+    "z": 15000,
+    "height": 471.42857142857144,
+    "width": 1210,
+    "tabOrder": 13000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "Id"
+                }
+              },
+              "queryRef": "Feedback.Id",
+              "nativeQueryRef": "Feedback ID",
+              "displayName": "Feedback ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Case"
+                    }
+                  },
+                  "Property": "Id"
+                }
+              },
+              "queryRef": "Case.Id",
+              "nativeQueryRef": "Case ID",
+              "displayName": "Case ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "Interaction_Id_genesys__c"
+                }
+              },
+              "queryRef": "Feedback.Interaction_Id_genesys__c",
+              "nativeQueryRef": "Interaction ID Genesys",
+              "displayName": "Interaction ID Genesys"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Account"
+                    }
+                  },
+                  "Property": "Sales_Organization__c"
+                }
+              },
+              "queryRef": "Account.Sales_Organization__c",
+              "nativeQueryRef": "Sales Org",
+              "displayName": "Sales Org"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "Case.Conversation_By_Channel__c"
+                }
+              },
+              "queryRef": "Feedback.Case.Conversation_By_Channel__c",
+              "nativeQueryRef": "Contact Mode",
+              "displayName": "Contact Mode"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "Case.Conversation_Type__c"
+                }
+              },
+              "queryRef": "Feedback.Case.Conversation_Type__c",
+              "nativeQueryRef": "Conversation Type",
+              "displayName": "Conversation Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "CSAT_Score_wording"
+                }
+              },
+              "queryRef": "Feedback.CSAT_Score_wording",
+              "nativeQueryRef": "CSAT Score",
+              "displayName": "CSAT Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "CES_Score_wording"
+                }
+              },
+              "queryRef": "Feedback.CES_Score_wording",
+              "nativeQueryRef": "CES Score",
+              "displayName": "CES Score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Feedback"
+                    }
+                  },
+                  "Property": "CreatedDate"
+                }
+              },
+              "queryRef": "Feedback.CreatedDate",
+              "nativeQueryRef": "Created Date",
+              "displayName": "Created Date"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Feedback"
+                  }
+                },
+                "Property": "CreatedDate"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "52.00813439343453D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Account.Sales_Organization__c"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "61.85714502789606D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Feedback.Case.Conversation_By_Channel__c"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "149.83442689286784D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Feedback.CSAT_Score_wording"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "149.85714690395773D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Feedback.CES_Score_wording"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.00000075072413D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Feedback.CreatedDate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "124.71428685671404D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Feedback.Case.Conversation_Type__c"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

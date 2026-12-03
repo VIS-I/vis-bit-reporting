@@ -1,0 +1,101 @@
+table 'cout of order by event 2'
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		summarizeBy: sum
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		sourceProviderType: smallint
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column event
+		dataType: int64
+		formatString: 0
+		sourceProviderType: tinyint
+		summarizeBy: sum
+		sourceColumn: event
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = event
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetime
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: d2c397c6-287d-4428-9988-deffad1180db
+			defaultHierarchy: LocalDateTable_eca908db-1e19-468d-a4e4-dca8526c05ca.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = date
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column state
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = state
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'cout of order by event 2-72489578-f648-4e75-9181-1123127fcd54' = query
+		mode: import
+		source
+			query = SELECT * FROM [cout of order by event 2]
+			dataSource: 72c83de5-e9a8-4f3a-8f7c-d9c5fa734c6a
+
+	annotation PBI_Id = b3cd37e2-945b-4786-af7a-79872d0e709c
+
+	annotation LinkedQueryName = cout of order by event 2
+

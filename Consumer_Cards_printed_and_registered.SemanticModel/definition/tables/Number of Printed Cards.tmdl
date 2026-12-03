@@ -1,0 +1,43 @@
+table 'Number of Printed Cards'
+
+	column customer_language
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_language
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="Text" />
+
+		annotation DataTypeAtRefresh = String#####not a type
+
+		annotation PBI_NameAtRefresh = customer_language
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column 'Printed Cards'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Printed Cards
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = Printed Cards
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Number of Printed Cards-9dc155da-1f57-4c79-9746-d21b04edf84b' = query
+		mode: import
+		source
+			query = SELECT * FROM [Number of Printed Cards]
+			dataSource: f7eb193b-0e57-4d3b-914e-13218d02657b
+
+	annotation PBI_Id = a8273206-8342-4d43-b038-19db02c708fe
+
+	annotation LinkedQueryName = Number of Printed Cards
+

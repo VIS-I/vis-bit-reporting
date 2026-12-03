@@ -1,0 +1,133 @@
+{
+  "config": "{\"version\":\"3.6\",\"activeSectionIndex\":0,\"baseTheme\":\"CY17SU10\"}",
+  "layoutOptimization": 0,
+  "pods": [
+    {
+      "boundSection": "ReportSection",
+      "name": "Pod"
+    },
+    {
+      "boundSection": "ReportSectionc2fdc656e7dcb987a6a6",
+      "name": "Pod1"
+    },
+    {
+      "boundSection": "ReportSectionbfe57361438d54a2a723",
+      "name": "Pod2"
+    }
+  ],
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "items": [
+          {
+            "name": "CY17SU10",
+            "path": "BaseThemes/CY17SU10.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Deutschland",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSection",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"4b883d41d48a9ee60dee\",\"layouts\":[{\"id\":0,\"position\":{\"x\":23.620899149453223,\"y\":6.998784933171325,\"z\":1,\"width\":279.951397326853,\"height\":97.10814094775213}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number of Printed Cards.customer_language\"},{\"queryRef\":\"Number of Printed Cards.Printed Cards\"},{\"queryRef\":\"Number of registered individual cards.Registered Cards\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n1\",\"Entity\":\"Number of Printed Cards\"},{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"},\"Name\":\"Number of Printed Cards.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"Printed Cards\"},\"Name\":\"Number of Printed Cards.Printed Cards\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Registered Cards\"},\"Name\":\"Number of registered individual cards.Registered Cards\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"}}}]}}}",
+          "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Number of registered individual cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+          "height": 97.10,
+          "width": 279.95,
+          "x": 23.62,
+          "y": 6.99,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"cd58ba839532502bcbb2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":310.57108140947753,\"y\":7.87363304981774,\"z\":2,\"width\":968.5525516403403,\"height\":326.31834750911304}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered orders.customer_language\"},{\"queryRef\":\"Registered orders.customer_name\"},{\"queryRef\":\"Registered orders.customer_number_sold_to\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"queryRef\":\"Registered orders.document\"},{\"queryRef\":\"Registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Registered orders.customer_number_sold_to\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Quarter\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Day\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered orders.Link\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"}}}]},\"objects\":{\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 326.31,
+          "width": 968.55,
+          "x": 310.57,
+          "y": 7.87,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Gesamt",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionbfe57361438d54a2a723",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"4b883d41d48a9ee60dee\",\"layouts\":[{\"id\":0,\"position\":{\"x\":23.620899149453223,\"y\":6.998784933171325,\"z\":1,\"width\":279.951397326853,\"height\":279.951397326853}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number of Printed Cards.customer_language\"},{\"queryRef\":\"Number of Printed Cards.Printed Cards\"},{\"queryRef\":\"Number of registered individual cards.Registered Cards\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n1\",\"Entity\":\"Number of Printed Cards\"},{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"},\"Name\":\"Number of Printed Cards.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"Printed Cards\"},\"Name\":\"Number of Printed Cards.Printed Cards\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Registered Cards\"},\"Name\":\"Number of registered individual cards.Registered Cards\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"}}}]}}}",
+          "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Number of registered individual cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}],[{\"Literal\":{\"Value\":\"'DE'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+          "height": 279.95,
+          "width": 279.95,
+          "x": 23.62,
+          "y": 6.99,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"b44d7fc531c4edbbe233\",\"layouts\":[{\"id\":0,\"position\":{\"x\":19.246658566221143,\"y\":199.46537059538275,\"z\":3,\"width\":279.951397326853,\"height\":54.24058323207777}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number of Manual Cards.Column1\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number of Manual Cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Column1\"},\"Name\":\"Number of Manual Cards.Column1\"}]},\"columnProperties\":{\"Number of Manual Cards.Column1\":{\"displayName\":\"Number of Manual Created Cards\"}}}}",
+          "filters": "[]",
+          "height": 54.24,
+          "width": 279.95,
+          "x": 19.24,
+          "y": 199.46,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"cd58ba839532502bcbb2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":306.1968408262455,\"y\":9.623329283110571,\"z\":2,\"width\":747.1202916160389,\"height\":326.31834750911304}}],\"singleVisual\":{\"title\":{\"show\":true},\"aspectRatio\":{\"show\":false},\"border\":{\"show\":false},\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered orders.customer_language\"},{\"queryRef\":\"Registered orders.customer_name\"},{\"queryRef\":\"Registered orders.customer_number_sold_to\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"queryRef\":\"Registered orders.document\"},{\"queryRef\":\"Registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Registered orders.customer_number_sold_to\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Quarter\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Day\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered orders.Link\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}}]},\"objects\":{\"columnFormatting\":[{\"properties\":{\"styleTotal\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}},\"styleHeader\":{\"expr\":{\"Literal\":{\"Value\":\"false\"}}}},\"selector\":{\"metadata\":\"Registered orders.Link\"}}],\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 326.31,
+          "width": 747.12,
+          "x": 306.19,
+          "y": 9.62,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "Niederlande",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "ReportSectionc2fdc656e7dcb987a6a6",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"4b883d41d48a9ee60dee\",\"layouts\":[{\"id\":0,\"position\":{\"x\":23.620899149453223,\"y\":6.998784933171325,\"z\":1,\"width\":279.951397326853,\"height\":279.951397326853}}],\"singleVisual\":{\"visualType\":\"multiRowCard\",\"projections\":{\"Values\":[{\"queryRef\":\"Number of Printed Cards.customer_language\"},{\"queryRef\":\"Number of Printed Cards.Printed Cards\"},{\"queryRef\":\"Number of registered individual cards.Registered Cards\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"n1\",\"Entity\":\"Number of Printed Cards\"},{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"},\"Name\":\"Number of Printed Cards.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"Printed Cards\"},\"Name\":\"Number of Printed Cards.Printed Cards\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"Registered Cards\"},\"Name\":\"Number of registered individual cards.Registered Cards\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n1\"}},\"Property\":\"customer_language\"}}}]}}}",
+          "filters": "[{\"name\":\"Filter\",\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Number of registered individual cards\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"n\",\"Entity\":\"Number of registered individual cards\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"n\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":1}]",
+          "height": 279.95,
+          "width": 279.95,
+          "x": 23.62,
+          "y": 6.99,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"cd58ba839532502bcbb2\",\"layouts\":[{\"id\":0,\"position\":{\"x\":310.57108140947753,\"y\":7.87363304981774,\"z\":2,\"width\":720,\"height\":140.8505467800729}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"Registered orders.customer_language\"},{\"queryRef\":\"Registered orders.customer_name\"},{\"queryRef\":\"Registered orders.customer_number_sold_to\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"queryRef\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"queryRef\":\"Registered orders.document\"},{\"queryRef\":\"Registered orders.Link\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered orders\"}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"},\"Name\":\"Registered orders.customer_language\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_name\"},\"Name\":\"Registered orders.customer_name\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_number_sold_to\"},\"Name\":\"Registered orders.customer_number_sold_to\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Year\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Quarter\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Quarter\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Month\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Name\":\"Variation\",\"Property\":\"datetime\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Day\"},\"Name\":\"Registered orders.datetime.Variation.Date Hierarchy.Day\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"document\"},\"Name\":\"Registered orders.document\"},{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"Link\"},\"Name\":\"Registered orders.Link\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}}]},\"objects\":{\"values\":[{\"properties\":{\"urlIcon\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}]}}}",
+          "filters": "[{\"expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"Registered orders\"}},\"Property\":\"customer_language\"}},\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"r\",\"Entity\":\"Registered orders\"}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"r\"}},\"Property\":\"customer_language\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'NL'\"}}]]}}}]},\"type\":\"Categorical\",\"howCreated\":0}]",
+          "height": 140.85,
+          "width": 720.00,
+          "x": 310.57,
+          "y": 7.87,
+          "z": 2.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

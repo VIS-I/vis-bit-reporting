@@ -1,0 +1,92 @@
+table 'Average of delta between actual_end and planned_end'
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delta
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column 'count of orders'
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: count of orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = count of orders
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_to
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: status_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = status_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'Average of delta between actual_end and planned_end-2402079a-aea8-437c-9675-e8c6c9bdb1bb' = query
+		mode: import
+		source
+			query = SELECT * FROM [Average of delta between actual_end and planned_end]
+			dataSource: c3a3836f-bb25-4bac-bacc-8f75160d1909
+
+	annotation PBI_Id = b571b46a-ee30-44c8-aa58-04656d07ebbe
+
+	annotation LinkedQueryName = Average of delta between actual_end and planned_end
+

@@ -1,0 +1,134 @@
+table 'delta between actual_end and planned_end'
+
+	column lodb_order
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: lodb_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = lodb_order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column status_to
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: status_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = status_to
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column order_type
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: order_type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = order_type
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column planned_end
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: planned_end
+
+		variation Variation
+			isDefault
+			relationship: 7ab41c09-2b36-484b-bff2-07bc6acaed9f
+			defaultHierarchy: LocalDateTable_b8fc53f5-61aa-4d92-aacb-c7e2ed5921a3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = planned_end
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column actual_end
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: actual_end
+
+		variation Variation
+			isDefault
+			relationship: a1be52f8-9a50-4007-8187-3d57a60a33db
+			defaultHierarchy: LocalDateTable_3967ad8e-100d-43ab-8361-7513cbe0433d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="DateTimeGeneralPattern"><DateTimes><DateTime LCID="1033" Group="GeneralDateTimeLong" FormatString="G" /></DateTimes></Format>
+
+		annotation DataTypeAtRefresh = DateTime#####not a type
+
+		annotation PBI_NameAtRefresh = actual_end
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	column delta
+		dataType: int64
+		formatString: 0
+		summarizeBy: sum
+		sourceColumn: delta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation Format = <Format Format="NumberWhole" Accuracy="0" />
+
+		annotation DataTypeAtRefresh = Int64#####not a type
+
+		annotation PBI_NameAtRefresh = delta
+
+		annotation PBI_WasHiddenAtRefresh = False
+
+	partition 'delta between actual_end and planned_end-d9371420-e0cf-46e0-9d7d-d25dbc52fc60' = query
+		mode: import
+		source
+			query = SELECT * FROM [delta between actual_end and planned_end]
+			dataSource: 1e4e33db-ccb2-4e52-921c-9282b6e7f5a2
+
+	annotation PBI_Id = ff0a7bc0-6fc6-4d3c-b29e-4547c0f8c6fa
+
+	annotation LinkedQueryName = delta between actual_end and planned_end
+
