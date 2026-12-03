@@ -228,7 +228,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calendar week'"
+                  "Value": "'Last week of period'"
                 }
               }
             }

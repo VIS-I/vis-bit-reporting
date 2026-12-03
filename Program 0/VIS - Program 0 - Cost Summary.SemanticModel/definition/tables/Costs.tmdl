@@ -141,39 +141,54 @@ table Costs
 		lineageTag: 902eb4c9-763a-4b55-952d-5f8321aebbe2
 
 	measure WeeklyEffectiveCost =
+			VAR Span = COALESCE(SELECTEDVALUE(WeekSpan[Weeks]), 1)
 			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
+			VAR FirstLoadedDate = CALCULATE(MIN(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
 			VAR LastLoadedDate = CALCULATE(MAX(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
-			VAR WeekEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			VAR PeriodStart = WeekStart - 7 * (Span - 1)
+			VAR PeriodEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			VAR PreviousStart = PeriodStart - 7 * Span
+			VAR PreviousEnd = PeriodEnd - 7 * Span
 			RETURN
 				IF(NOT ISBLANK(WeekStart),
 					CALCULATE(SUM(Costs[EffectiveCost]),
 						REMOVEFILTERS(Costs[x_ChargeWeek], Costs[x_ChargeMonth], Costs[x_ReportingDate], Costs[ChargePeriodEnd]),
-						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= WeekStart && Costs[ChargePeriodStart] < WeekEnd)))
+						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= PeriodStart && Costs[ChargePeriodStart] < PeriodEnd)))
 		formatString: #,0.00
 		displayFolder: Weekly comparison
 		lineageTag: 8855cee2-99f8-4753-8d2e-4e01467d3f50
 
 	measure PreviousWeekEffectiveCost =
+			VAR Span = COALESCE(SELECTEDVALUE(WeekSpan[Weeks]), 1)
 			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
 			VAR FirstLoadedDate = CALCULATE(MIN(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
 			VAR LastLoadedDate = CALCULATE(MAX(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
-			VAR WeekEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			VAR PeriodStart = WeekStart - 7 * (Span - 1)
+			VAR PeriodEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			VAR PreviousStart = PeriodStart - 7 * Span
+			VAR PreviousEnd = PeriodEnd - 7 * Span
 			RETURN
-				IF(NOT ISBLANK(WeekStart) && WeekStart - 7 >= INT(FirstLoadedDate),
+				IF(NOT ISBLANK(WeekStart) && PreviousStart >= INT(FirstLoadedDate),
 					CALCULATE(SUM(Costs[EffectiveCost]),
 						REMOVEFILTERS(Costs[x_ChargeWeek], Costs[x_ChargeMonth], Costs[x_ReportingDate], Costs[ChargePeriodEnd]),
-						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= WeekStart - 7 && Costs[ChargePeriodStart] < WeekEnd - 7)))
+						FILTER(ALL(Costs[ChargePeriodStart]), Costs[ChargePeriodStart] >= PreviousStart && Costs[ChargePeriodStart] < PreviousEnd)))
 		formatString: #,0.00
 		displayFolder: Weekly comparison
 		lineageTag: 2799d19c-ad0e-45b2-95f5-09a986b3a964
 
 	measure WeeklyEffectiveCostChange =
+			VAR Span = COALESCE(SELECTEDVALUE(WeekSpan[Weeks]), 1)
 			VAR WeekStart = COALESCE(SELECTEDVALUE(CalendarWeeks[WeekStart]), MAX(CalendarWeeks[WeekStart]))
 			VAR FirstLoadedDate = CALCULATE(MIN(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR LastLoadedDate = CALCULATE(MAX(Costs[ChargePeriodStart]), REMOVEFILTERS(Costs))
+			VAR PeriodStart = WeekStart - 7 * (Span - 1)
+			VAR PeriodEnd = MIN(WeekStart + 7, INT(LastLoadedDate) + 1)
+			VAR PreviousStart = PeriodStart - 7 * Span
+			VAR PreviousEnd = PeriodEnd - 7 * Span
 			VAR CurrentCost = [WeeklyEffectiveCost]
 			VAR PreviousCost = [PreviousWeekEffectiveCost]
 			RETURN
-				IF(NOT ISBLANK(WeekStart) && WeekStart - 7 >= INT(FirstLoadedDate)
+				IF(NOT ISBLANK(WeekStart) && PreviousStart >= INT(FirstLoadedDate)
 					&& (NOT ISBLANK(CurrentCost) || NOT ISBLANK(PreviousCost)),
 					COALESCE(CurrentCost, 0) - COALESCE(PreviousCost, 0))
 		formatString: +#,0.00;-#,0.00;0.00
